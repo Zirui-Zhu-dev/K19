@@ -1,10 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c45s63w807lc3"]
 
 [ext_resource type="Script" uid="uid://dj2wxurg8jwny" path="res://Scenes/Main.cs" id="1_main"]
+[ext_resource type="PackedScene" path="res://Scenes/FirstPersonPlayer.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://b6x4xrxk3hagg" path="res://Scenes/WalkTest.tscn" id="3_room"]
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=2127792419]
 script = ExtResource("1_main")
 
-[node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(0, 1.65, 0)
-current = true
+[node name="WalkTest" parent="." unique_id=685933281 instance=ExtResource("3_room")]
+
+[node name="Player" parent="." unique_id=1259628101 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 4)

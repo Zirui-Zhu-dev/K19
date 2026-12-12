@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://b6x4xrxk3hagg"]
+
+[sub_resource type="Environment" id="Ambient"]
+background_mode = 1
+background_color = Color(0.25, 0.32, 0.36, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.82, 0.9, 1, 1)
+ambient_light_energy = 0.48
+ssao_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="Deck"]
+albedo_color = Color(0.23, 0.29, 0.31, 1)
+
+[sub_resource type="StandardMaterial3D" id="Wall"]
+albedo_color = Color(0.72, 0.77, 0.73, 1)
+
+[sub_resource type="StandardMaterial3D" id="Trim"]
+albedo_color = Color(0.08, 0.24, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="Paint"]
+albedo_color = Color(0.98, 0.57, 0.14, 1)
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.13, 0.18, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="Light"]
+albedo_color = Color(1, 0.97, 0.86, 1)
+emission_enabled = true
+emission = Color(1, 0.96, 0.83, 1)
+emission_energy_multiplier = 2.0
+
+[node name="WalkTest" type="Node3D" unique_id=2045347996]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=845466510]
+environment = SubResource("Ambient")
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1609030488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+use_collision = true
+size = Vector3(8, 0.2, 16)
+material = SubResource("Deck")
+
+[node name="Ceiling" type="CSGBox3D" parent="." unique_id=1638219053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
+use_collision = true
+size = Vector3(8, 0.2, 16)
+material = SubResource("Wall")
+
+[node name="Left" type="CSGBox3D" parent="." unique_id=2047220115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 1.8, 0)
+use_collision = true
+size = Vector3(0.2, 3.6, 16)
+material = SubResource("Wall")
+
+[node name="LeftBase" type="CSGBox3D" parent="." unique_id=941006707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.98, 0.58, 0)
+size = Vector3(0.04, 1.16, 16)
+material = SubResource("Trim")
+
+[node name="LeftLine" type="CSGBox3D" parent="." unique_id=1365005620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.002, 0)
+size = Vector3(0.06, 0.004, 16)
+material = SubResource("Paint")
+
+[node name="LeftEnd" type="CSGBox3D" parent="." unique_id=384614037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -8.1)
+use_collision = true
+size = Vector3(8, 3.6, 0.2)
+material = SubResource("Trim")
+
+[node name="LeftPanel" type="CSGBox3D" parent="." unique_id=378245120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.34, -7.96)
+size = Vector3(2.3, 2.68, 0.08)
+material = SubResource("Steel")
+
+[node name="LeftStripe" type="CSGBox3D" parent="." unique_id=1018215476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -7.93)
+size = Vector3(2.3, 0.09, 0.09)
+material = SubResource("Paint")
+
+[node name="LeftCrate" type="CSGBox3D" parent="." unique_id=1486166827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.6, -2)
+use_collision = true
+size = Vector3(1.35, 1.2, 1.35)
+material = SubResource("Steel")
+
+[node name="LeftBand" type="CSGBox3D" parent="." unique_id=2027738776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1, -2)
+size = Vector3(1.36, 0.09, 1.36)
+material = SubResource("Paint")
+
+[node name="LeftNumber" type="Label3D" parent="." unique_id=356133017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -7.9)
+text = "01"
+font_size = 160
+
+[node name="Right" type="CSGBox3D" parent="." unique_id=1560329190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 1.8, 0)
+use_collision = true
+size = Vector3(0.2, 3.6, 16)
+material = SubResource("Wall")
+
+[node name="RightBase" type="CSGBox3D" parent="." unique_id=170368694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.98, 0.58, 0)
+size = Vector3(0.04, 1.16, 16)
+material = SubResource("Trim")
+
+[node name="RightLine" type="CSGBox3D" parent="." unique_id=1025392466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.002, 0)
+size = Vector3(0.06, 0.004, 16)
+material = SubResource("Paint")
+
+[node name="RightEnd" type="CSGBox3D" parent="." unique_id=1536401824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 8.1)
+use_collision = true
+size = Vector3(8, 3.6, 0.2)
+material = SubResource("Trim")
+
+[node name="RightPanel" type="CSGBox3D" parent="." unique_id=1214662896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.34, 7.96)
+size = Vector3(2.3, 2.68, 0.08)
+material = SubResource("Steel")
+
+[node name="RightStripe" type="CSGBox3D" parent="." unique_id=855610124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 7.93)
+size = Vector3(2.3, 0.09, 0.09)
+material = SubResource("Paint")
+
+[node name="RightCrate" type="CSGBox3D" parent="." unique_id=456498473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.6, 2)
+use_collision = true
+size = Vector3(1.35, 1.2, 1.35)
+material = SubResource("Steel")
+
+[node name="RightBand" type="CSGBox3D" parent="." unique_id=198215409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1, 2)
+size = Vector3(1.36, 0.09, 1.36)
+material = SubResource("Paint")
+
+[node name="RightNumber" type="Label3D" parent="." unique_id=1156712771]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.65, 7.9)
+text = "02"
+font_size = 160
+
+[node name="Lamp0" type="CSGBox3D" parent="." unique_id=507628179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, -6)
+size = Vector3(2, 0.08, 0.3)
+material = SubResource("Light")
+
+[node name="Light0" type="OmniLight3D" parent="." unique_id=317571694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.22, -6)
+light_color = Color(1, 0.94, 0.83, 1)
+light_energy = 1.15
+shadow_enabled = true
+omni_range = 6.0
+
+[node name="Lamp1" type="CSGBox3D" parent="." unique_id=1770475519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, -2)
+size = Vector3(2, 0.08, 0.3)
+material = SubResource("Light")
+
+[node name="Light1" type="OmniLight3D" parent="." unique_id=927357220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.22, -2)
+light_color = Color(1, 0.94, 0.83, 1)
+light_energy = 1.15
+shadow_enabled = true
+omni_range = 6.0
+
+[node name="Lamp2" type="CSGBox3D" parent="." unique_id=1620318909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, 2)
+size = Vector3(2, 0.08, 0.3)
+material = SubResource("Light")
+
+[node name="Light2" type="OmniLight3D" parent="." unique_id=1324607358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.22, 2)
+light_color = Color(1, 0.94, 0.83, 1)
+light_energy = 1.15
+shadow_enabled = true
+omni_range = 6.0
+
+[node name="Lamp3" type="CSGBox3D" parent="." unique_id=1195332557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, 6)
+size = Vector3(2, 0.08, 0.3)
+material = SubResource("Light")
+
+[node name="Light3" type="OmniLight3D" parent="." unique_id=705546649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.22, 6)
+light_color = Color(1, 0.94, 0.83, 1)
+light_energy = 1.15
+shadow_enabled = true
+omni_range = 6.0
