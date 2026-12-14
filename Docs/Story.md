@@ -1,23 +1,23 @@
-# K19 剧情节点
+# K19 剧情节点与剧本
 
-[剧情路线](StoryGraph.md) · [字段与维护约定](NodeSchema.md) · [Figma 原画板](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=79-39)
+[剧情路线](StoryGraph.md) · [字段与维护约定](NodeSchema.md)
 
-2026-12-12 从 **Game / K19 Story/Gameplay** 整理。阿尔希波夫从医院醒来，病房门变成潜艇舱门。故事由此进入 K-19 的事故现场，部分路线延伸至 B-59。
+2026-12-14 补全。瓦西里·阿尔希波夫在莫斯科第六临床医院的病危时刻醒来，病房门化作潜艇舱门。故事由此回溯 1961 年 K-19 核潜艇事故现场，并经由愧疚与葬礼延伸至 1962 年 B-59 潜艇的终极抉择。
 
-**阅读提示**　原文逐字保留。标题取自 Frame 名称，分类和配图对应关系由整理者标注。下表及各节点的去向均按画板布局推断，尚未确认。编号用于定位，不代表播放顺序。
+**阅读提示**　本文档直接维护各节点的剧本、台词、文档正文、演出提示与结构化流转数据。基调为克制写实与心理超现实结合，台词设计适配第一人称移动、2D 手部前景与短字幕节奏。
 
-| 节点 | 标题 | 图数 | 推测去向 |
+| 节点 | 标题 | 图数 | 去向 |
 |---|---|---:|---|
 | [K19-001](#k19-001) | 医院醒来 | 2 | [K19-002](#k19-002) |
 | [K19-002](#k19-002) | 生活舱 | 1 | [K19-003](#k19-003) |
 | [K19-003](#k19-003) | 指挥室 | 1 | [K19-004](#k19-004) |
 | [K19-004](#k19-004) | 反应堆舱 | 1 | [K19-005](#k19-005) |
 | [K19-005](#k19-005) | 主冷却系统破裂 | 2 | [K19-006](#k19-006) |
-| [K19-006](#k19-006) | 无线电失联 | 1 | 广播求救 → [K19-007](#k19-007) · 命令抢修组 → [K19-008](#k19-008) |
+| [K19-006](#k19-006) | 无线电失联 | 1 | 交互无线电台 → [K19-007](#k19-007) · 交互反应堆 → [K19-008](#k19-008) |
 | [K19-007](#k19-007) | 广播求救 | 1 | [K19-009](#k19-009) |
 | [K19-008](#k19-008) | 命令抢修组 | 4 | [K19-010](#k19-010) |
 | [K19-009](#k19-009) | 结局 C · 军事法庭 | 1 | 结局 C |
-| [K19-010](#k19-010) | 逃跑还是直面 | 0 | 直面 → [K19-011](#k19-011) · 向后跑 → [K19-012](#k19-012) |
+| [K19-010](#k19-010) | 逃跑还是直面 | 0 | 走向并交互士兵 → [K19-011](#k19-011) · 后退穿过舱门 → [K19-012](#k19-012) |
 | [K19-011](#k19-011) | 直面士兵 · 反应堆舱 | 2 | [K19-013](#k19-013) |
 | [K19-012](#k19-012) | 逃跑 · 辐射扩散 | 3 | [K19-014](#k19-014) |
 | [K19-013](#k19-013) | 直面士兵 · 居住舱 | 2 | [K19-015](#k19-015) |
@@ -25,7 +25,7 @@
 | [K19-015](#k19-015) | 医院 · 愧疚与痛苦 | 2 | [K19-016](#k19-016) |
 | [K19-016](#k19-016) | 葬礼 · 秘密下葬 | 1 | [K19-017](#k19-017) |
 | [K19-017](#k19-017) | 回到 B-59 | 1 | [K19-018](#k19-018) |
-| [K19-018](#k19-018) | B-59 · 是否发射 | 1 | 拒绝 → [K19-019](#k19-019) · 发射 → [K19-020](#k19-020) |
+| [K19-018](#k19-018) | B-59 · 是否发射 | 1 | 按下绿色按钮 → [K19-019](#k19-019) · 按下红色按钮 → [K19-020](#k19-020) |
 | [K19-019](#k19-019) | 拒绝 | 0 | [K19-021](#k19-021) |
 | [K19-020](#k19-020) | 发射 | 0 | [K19-022](#k19-022) |
 | [K19-021](#k19-021) | 结局 B · 病床上的蓝火 | 1 | 结局 B |
@@ -35,21 +35,28 @@
 
 ### 医院醒来
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-5) · 推测去向　[K19-002](#k19-002)
+去向　[K19-002](#k19-002)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：1998 年，莫斯科第六临床医院单人病房。苍白的顶灯、潮湿的消毒水气味、窗外阴沉的冬日天光，心电监护仪发出缓慢而规律的滴答声。
+- **演出与手部**：玩家从病床旁起身，2D 手部贴片略显苍老、微颤。起初病房出口是一扇普通木门；当玩家靠近书桌拾取或阅读关键物品后（或靠近门前触发事件时），心电监护声逐渐被低频的潜艇声呐与轮机轰鸣取代，木门轮廓在视觉与音效中扭曲、替换为冰冷的潜艇制式水密舱门。
 
-```text
-介绍时间地点人物：
-角色：阿尔希波夫
-环境：病床/医院
-物品：
-《莫斯科第六临床医院病危通知单》
-黑白合影旧照片
-演出：角色站起来，门变成潜水艇的制式门
+**台词与字幕**
+- **[醒来]** 阿尔希波夫（内心独白）：*“……又闻到那股铁锈和臭氧的味道了。”*
+- **[拾取病危通知单]** 阿尔希波夫（独白）：*“肾衰竭，骨髓造血功能不可逆衰退……三十七年了，它还是追上来了。”*
+- **[查看旧照片]** 阿尔希波夫（独白）：*“1961 年 6 月，北极圈出发前的合影。那时候，他们连防辐射服都没有。”*
+- **[门发生变化时]** 阿尔希波夫（独白）：*“这扇门后面不是走廊……是 K-19。”*
 
-*这里的【物品】可以拿起来阅读，考虑AI生成图片
-```
+**可阅读物品正文**
+
+> **《莫斯科第六临床医院病危通知单》**（`hospital.medical_notice`）
+> 姓名：瓦西里·亚历山德罗维奇·阿尔希波夫（中将，退役）
+> 诊断：急性与慢性复合型电离辐射后遗症、多器官功能衰竭
+> 备注：患者长期暴露于高剂量 γ 射线及中子流环境（档案编号：1961-K19 / 涉密）。建议家属做好临终准备。
+
+> **黑白合影旧照片**（背面钢笔字迹）
+> *“1961 年 6 月 18 日，科拉半岛。‘极地’演习前夜。——献给不沉的 K-19 与全体兄弟。”*
+> （照片中年轻的水兵们站在潜艇甲板上微笑，其中几张面孔已经因年代久远而模糊不清。）
 
 [![K19-001 图 1　病床视角](../img/K19-001_01.jpeg)](../img/K19-001_01.jpeg) [![K19-001 图 2　病房内出现舱门](../img/K19-001_02.jpeg)](../img/K19-001_02.jpeg)
 
@@ -60,19 +67,19 @@
 id: "K19-001"
 title: "医院醒来"
 type: "introduction"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:5"
 figma_text_id: "82:4"
 character: "阿尔希波夫"
 environments: ["病床/医院"]
 items: ["《莫斯科第六临床医院病危通知单》","黑白合影旧照片"]
-interaction: "物品可以拿起来阅读（原文备注）"
-performance: "角色站起来，门变成潜水艇的制式门"
-door: null
+interaction: "拾取并阅读病危通知单与旧照片；靠近并按 E 开启变成舱门的病房门"
+performance: "角色从病床站起，拾取/触发后木门变为潜艇制式舱门，音效切换为潜艇底噪"
+door: "医院木门（变为潜艇舱门）→ K-19 生活舱"
 ending: null
 images: ["../img/K19-001_01.jpeg","../img/K19-001_02.jpeg"]
 figma_image_ids: ["82:84","82:87"]
-transitions: [{"target":"K19-002","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-002","choice":null,"condition":"开启潜艇舱门并跨过门槛","basis":"confirmed"}]
 ```
 
 </details>
@@ -81,15 +88,16 @@ transitions: [{"target":"K19-002","choice":null,"condition":null,"basis":"inferr
 
 ### 生活舱
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-89) · 推测去向　[K19-003](#k19-003)
+去向　[K19-003](#k19-003)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：1961 年 7 月，K-19 号核潜艇生活舱。9 米长的狭窄通道，两侧排列着六组双层铺位，空气中弥漫着柴油、汗水与湿羊毛毯的气味。头顶通风管持续发出低沉的嗡鸣。
+- **演出与手部**：玩家沿中轴通道向前行走，2D 手部贴片恢复为年轻军官佩戴制服袖口的模样。铺位间散落着水兵的私人物品与茶杯，远处传来压低的金属敲击声和几句模糊的艇员交谈。
 
-```text
-介绍时间地点人物：
-角色：阿尔希波夫
-环境：K19舰艇生活仓
-```
+**台词与字幕**
+- **[跨入生活舱]** 阿尔希波夫（独白）：*“1961 年 7 月 4 日。北大西洋深处，‘极地’演习第 16 天。”*
+- **[走近双层床]** 水兵（画外/虚幻记忆声）：*“……等返航到了波利亚尔内，我要先睡上三天三夜。”*
+- **[接近前舱门]** 阿尔希波夫（独白）：*“那时候谁也不知道，这艘被称为‘广岛’的潜艇，连备用冷却系统都没有装全。”*
 
 [![K19-002 图 1　生活舱](../img/K19-002_01.jpeg)](../img/K19-002_01.jpeg)
 
@@ -100,19 +108,19 @@ transitions: [{"target":"K19-002","choice":null,"condition":null,"basis":"inferr
 id: "K19-002"
 title: "生活舱"
 type: "introduction"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:89"
 figma_text_id: "82:90"
 character: "阿尔希波夫"
-environments: ["K19舰艇生活仓"]
+environments: ["K19舰艇生活舱"]
 items: null
-interaction: null
-performance: null
-door: null
+interaction: "沿生活舱通道前行，开启尽头水密门前往指挥室"
+performance: "铺位间有短暂的记忆回响字幕，底层音效为通风管与轮机稳态嗡鸣"
+door: "生活舱前舱门 → K-19 指挥室"
 ending: null
 images: ["../img/K19-002_01.jpeg"]
 figma_image_ids: ["82:93"]
-transitions: [{"target":"K19-003","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-003","choice":null,"condition":"开启前舱门并跨过门槛","basis":"confirmed"}]
 ```
 
 </details>
@@ -121,16 +129,23 @@ transitions: [{"target":"K19-003","choice":null,"condition":null,"basis":"inferr
 
 ### 指挥室
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-101) · 推测去向　[K19-004](#k19-004)
+去向　[K19-004](#k19-004)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：K-19 潜艇指挥室。绿色荧光微弱地照亮海图桌、深度计与潜望镜柱，声呐屏每隔几秒发出一声清脆的“嘀——”。无线电台静静锁在角落，红灯熄灭（保持无线电静默）。
+- **演出与手部**：海图桌上摊开着一份盖有绝密印章的红色文件夹。玩家靠近按 E 可阅读《“极地”演习绝密命令书》，随后从另一侧舱门前往反应堆舱。
 
-```text
-介绍时间地点人物：
-角色：阿尔希波夫
-环境：K19潜艇指挥室
-物品：《“极地”演习绝密命令书》
-```
+**台词与字幕**
+- **[进入指挥室]** 无线电员（低声）：*“报告副艇长，无线电全频段静默中，声呐未发现美军驱逐舰踪迹。”*
+- **[阅读命令书后]** 阿尔希波夫（独白）：*“‘不惜一切代价保守航迹秘密’……莫斯科要的是一场完美的胜利，而不是一艘求救的潜艇。”*
+
+**可阅读物品正文**
+
+> **《“极地”演习绝密命令书》**（绝密 · 阅后即焚级）
+> 致 K-19 号指挥官及副艇长：
+> 一、本艇搭载 R-13 弹道导弹参与北大西洋“极地”战略演习，全程保持**绝对无线电静默**。
+> 二、严禁在公海向任何非我方频率发射明码或求助信号，严禁向北约舰艇暴露我方核动力系统故障。
+> 三、任何擅自打破静默或向外国船只求援者，均视同叛国与泄露国家机密，**交由军事法庭严厉惩处**。
 
 [![K19-003 图 1　指挥室](../img/K19-003_01.png)](../img/K19-003_01.png)
 
@@ -141,19 +156,19 @@ transitions: [{"target":"K19-003","choice":null,"condition":null,"basis":"inferr
 id: "K19-003"
 title: "指挥室"
 type: "introduction"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:101"
 figma_text_id: "82:102"
 character: "阿尔希波夫"
 environments: ["K19潜艇指挥室"]
 items: ["《“极地”演习绝密命令书》"]
-interaction: null
-performance: null
-door: null
+interaction: "按 E 阅读海图桌上的绝密命令书；开启通往反应堆舱的舱门"
+performance: "绿色仪表盘微光与间歇声呐音，阅读命令书触发独白"
+door: "指挥室后舱门 → K-19 反应堆舱"
 ending: null
 images: ["../img/K19-003_01.png"]
 figma_image_ids: ["82:105"]
-transitions: [{"target":"K19-004","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-004","choice":null,"condition":"开启舱门并进入反应堆舱","basis":"confirmed"}]
 ```
 
 </details>
@@ -162,15 +177,15 @@ transitions: [{"target":"K19-004","choice":null,"condition":null,"basis":"inferr
 
 ### 反应堆舱
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-95) · 推测去向　[K19-005](#k19-005)
+去向　[K19-005](#k19-005)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：K-19 潜艇反应堆舱（第六舱室）。沉重的铅屏蔽墙、交错的金属冷却管线、略显闷热的空气。中央反应堆压力仪表盘微微发亮，一切看似仍在正常阈值之内，但脚下地板传来一丝不寻常的震颤。
+- **演出与手部**：玩家步入反应堆舱巡检，靠近控制台或管道区时自动触发下一阶段的事故节点。
 
-```text
-介绍时间地点人物：
-角色：阿尔希波夫
-环境：K19潜艇反应堆舱
-```
+**台词与字幕**
+- **[进入反应堆舱]** 值班轮机员：*“副艇长，反应堆功率稳定在 35%。只是……主循环泵的震动好像比半小时前大了一点。”*
+- **[巡检时]** 阿尔希波夫（独白）：*“压力表指针在抖。焊接点……上次船厂赶工的时候，他们根本没做完压力测试。”*
 
 [![K19-004 图 1　反应堆舱](../img/K19-004_01.jpeg)](../img/K19-004_01.jpeg)
 
@@ -181,19 +196,19 @@ transitions: [{"target":"K19-004","choice":null,"condition":null,"basis":"inferr
 id: "K19-004"
 title: "反应堆舱"
 type: "introduction"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:95"
 figma_text_id: "82:96"
 character: "阿尔希波夫"
 environments: ["K19潜艇反应堆舱"]
 items: null
-interaction: null
-performance: null
+interaction: "在反应堆舱内巡检，靠近主反应堆控制台触发冷却系统破裂事件"
+performance: "管线轻微震颤音效，值班员汇报，随后切入事故节点"
 door: null
 ending: null
 images: ["../img/K19-004_01.jpeg"]
 figma_image_ids: ["82:99"]
-transitions: [{"target":"K19-005","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-005","choice":null,"condition":"靠近反应堆控制台或巡检计时结束","basis":"confirmed"}]
 ```
 
 </details>
@@ -202,17 +217,16 @@ transitions: [{"target":"K19-005","choice":null,"condition":null,"basis":"inferr
 
 ### 主冷却系统破裂
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-6) · 推测去向　[K19-006](#k19-006)
+去向　[K19-006](#k19-006)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：K-19 潜艇反应堆舱与相邻生活舱。主冷却回路压力表瞬间跌破红线，刺耳的蜂鸣警报骤然响起，舱顶应急红灯开始频闪。高压蒸汽从裂缝喷涌而出，盖革计数器发出密集的“咔哒”爆裂声。
+- **演出与手部**：屏幕轻微震动，反应堆外壳接缝处渗出白色蒸汽与微弱蓝光。玩家需向反应堆舱门或控制台移动，紧接着进入 `K19-006` 危机抉择状态。
 
-```text
-故事冲突：主冷却系统破裂
-环境：K19潜艇生活仓
-环境：K19潜艇反应堆舱
-```
-
-**整理备注**　同一文本框写了两处环境。两张图的排列不能确定是否需要切换关卡。
+**台词与字幕**
+- **[警报响起]** 轮机员（嘶喊）：*“8 号反应堆主冷却管破裂！压力归零！温度正在突破 800 度！”*
+- **[生活舱/广播]** 广播喇叭：*“全体注意，一级战斗警报！反应堆舱进入紧急状态，非值班人员撤离至前舱！”*
+- **[高温逼近]** 阿尔希波夫（独白）：*“控制棒已经全插下去了，但余热还在飙升。没有水循环……整艘艇都会在这里融化。”*
 
 [![K19-005 图 1　生活舱警报](../img/K19-005_01.jpeg)](../img/K19-005_01.jpeg) [![K19-005 图 2　反应堆舱异常](../img/K19-005_02.jpeg)](../img/K19-005_02.jpeg)
 
@@ -223,19 +237,19 @@ transitions: [{"target":"K19-005","choice":null,"condition":null,"basis":"inferr
 id: "K19-005"
 title: "主冷却系统破裂"
 type: "conflict"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:6"
 figma_text_id: "82:7"
-character: null
-environments: ["K19潜艇生活仓","K19潜艇反应堆舱"]
+character: "阿尔希波夫"
+environments: ["K19潜艇生活舱","K19潜艇反应堆舱"]
 items: null
-interaction: null
-performance: null
+interaction: "事故发生后继续在反应堆舱确认状况，自动推进至 K19-006"
+performance: "红色警报灯频闪，蒸汽喷涌音效与盖革计数器密集咔哒声"
 door: null
 ending: null
 images: ["../img/K19-005_01.jpeg","../img/K19-005_02.jpeg"]
 figma_image_ids: ["82:110","82:113"]
-transitions: [{"target":"K19-006","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-006","choice":null,"condition":"警报演出完成","basis":"confirmed"}]
 ```
 
 </details>
@@ -244,18 +258,16 @@ transitions: [{"target":"K19-006","choice":null,"condition":null,"basis":"inferr
 
 ### 无线电失联
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-21) · 推测去向　广播求救 → [K19-007](#k19-007) · 命令抢修组 → [K19-008](#k19-008)
+去向　交互无线电台 → [K19-007](#k19-007) · 交互反应堆 → [K19-008](#k19-008)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：反应堆舱与指挥室之间（两舱连通，可推门自由往返）。紧急上浮后，潜艇主长波天线在暴风浪中折断，无法联络莫斯科总部；而附近海域正有北约驱逐舰与商船活动。
+- **演出与玩法**：玩家可在反应堆舱与指挥室之间往返确认情况。指挥室的无线电员焦急地等待命令；反应堆舱前，抢修组已套上连防辐射效果都几乎没有的化学防毒面具，手握电焊钳等待指令。只有当玩家**实际交互无线电台**（锁定 `007`）或**实际交互反应堆**（锁定 `008`）时，分支才会正式锁定。
 
-```text
-故事冲突：无线电失联
-环境：K19潜艇反应堆舱
-演出：文本：无法联系莫斯科！我们应该广播求救！
-此处走过门是指挥室
-```
-
-**整理备注**　“过门”说明空间去向。广播求救与命令抢修组的分支具体在哪里生效，原文未定。
+**台词与字幕**
+- **[反应堆舱，看向抢修组]** 抢修组长：*“副艇长！如果我们切开饮用水管接进反应堆，就能强行降温……但里面没有屏蔽，谁进去都活不了。”*
+- **[推门进入指挥室]** 无线电员（声音发抖）：*“副艇长，主天线彻底失效了，无法联系莫斯科！只有短波国际频道还能发出去……我们应该广播求救！”*
+- **[往返犹豫时]** 阿尔希波夫（独白）：*“一边是绝密命令书上的军事法庭，一边是这群只有二十岁的孩子……”*
 
 [![K19-006 图 1　失联时的反应堆舱](../img/K19-006_01.jpeg)](../img/K19-006_01.jpeg)
 
@@ -266,19 +278,19 @@ transitions: [{"target":"K19-006","choice":null,"condition":null,"basis":"inferr
 id: "K19-006"
 title: "无线电失联"
 type: "choice"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:21"
 figma_text_id: "82:22"
-character: null
-environments: ["K19潜艇反应堆舱"]
+character: "阿尔希波夫"
+environments: ["K19潜艇反应堆舱","K19潜艇指挥室"]
 items: null
-interaction: null
-performance: "文本：无法联系莫斯科！我们应该广播求救！"
-door: "此处走过门是指挥室"
+interaction: "可推门在反应堆舱与指挥室间往返。交互无线电台锁定 007；交互反应堆锁定 008"
+performance: "无线电杂音与高频警报交织，两侧舱室分别有对应交互提示与待命人员"
+door: "反应堆舱 ↔ 指挥室（未锁定分支前可自由往返）"
 ending: null
 images: ["../img/K19-006_01.jpeg"]
 figma_image_ids: ["82:115"]
-transitions: [{"target":"K19-007","choice":"广播求救","condition":null,"basis":"inferred"},{"target":"K19-008","choice":"命令抢修组","condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-007","choice":"广播求救","condition":"在指挥室交互无线电设备","basis":"confirmed"},{"target":"K19-008","choice":"命令抢修组","condition":"在反应堆舱交互反应堆","basis":"confirmed"}]
 ```
 
 </details>
@@ -287,18 +299,17 @@ transitions: [{"target":"K19-007","choice":"广播求救","condition":null,"basi
 
 ### 广播求救
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-24) · 推测去向　[K19-009](#k19-009)
+去向　[K19-009](#k19-009)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：K-19 潜艇指挥室。无线电台角落的红灯被手动推上，扬声器里传出冰冷的北大西洋静电噪音。海图桌上的《“极地”演习绝密命令书》就压在手肘旁。
+- **演出与手部**：2D 手部贴片伸出，按下无线电发射键，指节发白。一段短促的英文遇险呼救被发送出去，周围的警报声仿佛在一瞬间被抽空，只剩电流的嘶鸣。随后画面暗转，进入结局 C。
 
-```text
-重要选择：放弃保密，广播求救
-环境：此门打开回到反应堆舱
-交互：交互无电线设备；
-演出：英语台词
-```
-
-**整理备注**　原文写的是“无电线设备”。开门返回反应堆舱是否允许重新选择，尚未确认。
+**台词与字幕**
+- **[按下发射键]** 阿尔希波夫（通过无线电，英文与中文双语字幕）：*“Mayday, Mayday. This is Soviet submarine K-19. Reactor cooling failure. Request immediate assistance.”*
+  *（求救，求救。这里是苏联潜艇 K-19。反应堆冷却失效，请求立即支援。）*
+- **[松开按键]** 无线电员（怔住）：*“……您发给北约频道了。整个北大西洋都会知道我们在这里。”*
+- **[转场前]** 阿尔希波夫（独白）：*“至少……没有人需要走进那个反应堆了。”*
 
 [![K19-007 图 1　指挥室](../img/K19-007_01.png)](../img/K19-007_01.png)
 
@@ -309,19 +320,19 @@ transitions: [{"target":"K19-007","choice":"广播求救","condition":null,"basi
 id: "K19-007"
 title: "广播求救"
 type: "action"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:24"
 figma_text_id: "82:25"
-character: null
-environments: null
+character: "阿尔希波夫"
+environments: ["K19潜艇指挥室"]
 items: null
-interaction: "交互无电线设备"
-performance: "英语台词"
-door: "此门打开回到反应堆舱"
+interaction: "交互无线电设备，发送国际遇险求救信号"
+performance: "2D 手部按下发射键，英文求救语音/双语字幕，随后淡出进入军事法庭"
+door: null
 ending: null
 images: ["../img/K19-007_01.png"]
 figma_image_ids: ["82:117"]
-transitions: [{"target":"K19-009","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-009","choice":null,"condition":"求救演出结束","basis":"confirmed"}]
 ```
 
 </details>
@@ -330,16 +341,19 @@ transitions: [{"target":"K19-009","choice":null,"condition":null,"basis":"inferr
 
 ### 命令抢修组
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-9) · 推测去向　[K19-010](#k19-010)
+去向　[K19-010](#k19-010)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：K-19 潜艇反应堆舱。厚重的反应堆屏蔽门被手动摇开，刺眼的电焊弧光与诡异的幽蓝色微光从门缝里漏出来。
+- **演出与手部**：
+  1. 玩家在反应堆前按 E 下达抢修命令，2D 手部做出推门/示意动作。
+  2. 抢修组士兵背着氧气瓶与电焊设备沉默地走入反应堆内部，几分钟后（以电焊滋滋声与剧烈喘息音效压缩时间），屏蔽门再次开启。
+  3. 士兵们踉跄着退出来，护目镜后满是血丝与汗水，皮肤和制服边缘仿佛笼罩着一层无法驱散的幽蓝色光晕（切伦科夫辐射的心理意象），摇晃着迎面朝玩家走来。
 
-```text
-重要选择：命令抢修组
-环境：K19潜艇反应堆舱
-交互：交互反应堆
-演出：打开反应堆，士兵带着电焊设备进入反应堆
-```
+**台词与字幕**
+- **[下令开门]** 阿尔希波夫（沙哑）：*“打开屏蔽门。第一抢修组，接通备用冷却管……每人最多十分钟，立刻换班。”*
+- **[士兵进入前]** 抢修组长（顿了顿，敬礼）：*“明白，副艇长。不会让艇沉下去的。”*
+- **[士兵返回时]** 士兵（喘息、声音破碎）：*“焊……焊好了……冷却水……流进去了……副艇长，我的眼睛……为什么眼前全是蓝色的火……”*
 
 [![K19-008 图 1　抢修组进入](../img/K19-008_01.jpeg)](../img/K19-008_01.jpeg) [![K19-008 图 2　舱门附近](../img/K19-008_02.jpeg)](../img/K19-008_02.jpeg) [![K19-008 图 3　士兵返回](../img/K19-008_03.jpeg)](../img/K19-008_03.jpeg) [![K19-008 图 4　士兵迎面走来](../img/K19-008_04.png)](../img/K19-008_04.png)
 
@@ -350,19 +364,19 @@ transitions: [{"target":"K19-009","choice":null,"condition":null,"basis":"inferr
 id: "K19-008"
 title: "命令抢修组"
 type: "action"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:9"
 figma_text_id: "82:10"
-character: null
+character: "阿尔希波夫"
 environments: ["K19潜艇反应堆舱"]
 items: null
-interaction: "交互反应堆"
-performance: "打开反应堆，士兵带着电焊设备进入反应堆"
+interaction: "交互反应堆，下令开启屏蔽门并派遣抢修组"
+performance: "屏蔽门开启，士兵携电焊设备进入；随后浑身泛着蓝光的士兵走出并迎面靠近"
 door: null
 ending: null
 images: ["../img/K19-008_01.jpeg","../img/K19-008_02.jpeg","../img/K19-008_03.jpeg","../img/K19-008_04.png"]
 figma_image_ids: ["82:123","82:126","82:129","82:132"]
-transitions: [{"target":"K19-010","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-010","choice":null,"condition":"士兵迎面靠近演出结束","basis":"confirmed"}]
 ```
 
 </details>
@@ -371,15 +385,19 @@ transitions: [{"target":"K19-010","choice":null,"condition":null,"basis":"inferr
 
 ### 结局 C · 军事法庭
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-72) · 终点　结局 C
+终点　结局 C
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：冰冷空旷的军事法庭。高悬的灯光打在被告席的木栏上，四周是模糊而沉默的军官剪影。没有海水声，只有纸张翻动与法槌落下的回响。
+- **演出与结尾**：镜头定格在法庭视角，屏幕逐行浮现审判文书与结局结语字幕。
 
-```text
-结局C：军事法庭
-场景：军事法庭
-演出：各种文本再说
-```
+**台词与字幕**
+- **[审判宣读]** 审判长（冷峻画外音）：*“……被告瓦西里·阿尔希波夫，在‘极地’演习期间擅自打破无线电静默，向非我方频道发送明码求救信号，严重违反绝密军令，致我国战略核潜艇机密暴露于敌对势力面前。”*
+- **[法槌落下]**
+- **[结局结语字幕]**
+  > **结局 C：军事法庭**
+  > “1961 年 7 月，K-19 号全员生还，无一人死于反应堆辐射。”
+  > “但军衔、荣誉与未来都在那声求救里被剥夺了——你再也没有机会登上 B-59 号的指挥室。”
 
 [![K19-009 图 1　军事法庭](../img/K19-009_01.jpeg)](../img/K19-009_01.jpeg)
 
@@ -390,14 +408,14 @@ transitions: [{"target":"K19-010","choice":null,"condition":null,"basis":"inferr
 id: "K19-009"
 title: "结局 C · 军事法庭"
 type: "ending"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:72"
 figma_text_id: "82:73"
-character: null
+character: "阿尔希波夫"
 environments: ["军事法庭"]
 items: null
 interaction: null
-performance: "各种文本再说"
+performance: "定格法庭画面，宣读判决画外音与法槌音效，随后显示结局 C 结语字幕"
 door: null
 ending: "C"
 images: ["../img/K19-009_01.jpeg"]
@@ -411,17 +429,17 @@ transitions: []
 
 ### 逃跑还是直面
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-32) · 推测去向　直面 → [K19-011](#k19-011) · 向后跑 → [K19-012](#k19-012)
+去向　走向并交互士兵 → [K19-011](#k19-011) · 后退穿过舱门 → [K19-012](#k19-012)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：K-19 潜艇反应堆舱（无独立配图，延续 `008` 末尾的现场画面）。浑身燃烧着诡异蓝火的士兵停在前方不远处；玩家身后是通往生活舱/居住舱的敞开水密门。
+- **演出与玩法**：采用**行为与空间双重判定**——不弹出直白的 UI 选择框。
+  - 若玩家迎着蓝火走向士兵并按 E 交互，进入 `K19-011`（直面）。
+  - 若玩家转身或倒退，逃离穿过身后的水密门，进入 `K19-012`（逃跑）。
 
-```text
-重要选择：向后跑还是直面？
-```
-
-**整理备注**　原文提出两种选择，尚未说明如何判断玩家的意图。
-
-画板右侧未放置配图。
+**台词与字幕**
+- **[对峙僵持]** 蓝火士兵（声音叠混着电流与呜咽）：*“副艇长……好冷啊……为什么我的皮肤在发光……”*
+- **[内心挣扎]** 阿尔希波夫（独白）：*“是我签字让他们进去的。现在，我可以关上门逃走……或者，走到他们面前去。”*
 
 <details>
 <summary>结构化数据 · K19-010</summary>
@@ -430,19 +448,19 @@ transitions: []
 id: "K19-010"
 title: "逃跑还是直面"
 type: "choice"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:32"
 figma_text_id: "82:33"
-character: null
-environments: null
+character: "阿尔希波夫"
+environments: ["K19潜艇反应堆舱"]
 items: null
-interaction: null
-performance: null
-door: null
+interaction: "走向并按 E 交互蓝火士兵进入 011；向后退并穿过身后舱门触发 012"
+performance: "延续 008 画面，盖革计数器低鸣与蓝火摇曳，无强制选项框"
+door: "身后水密门（穿过即判定逃跑）"
 ending: null
 images: []
 figma_image_ids: []
-transitions: [{"target":"K19-011","choice":"直面","condition":null,"basis":"inferred"},{"target":"K19-012","choice":"向后跑","condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-011","choice":"直面","condition":"走向蓝火士兵并按 E 交互","basis":"confirmed"},{"target":"K19-012","choice":"向后跑","condition":"后退并穿过身后舱门","basis":"confirmed"}]
 ```
 
 </details>
@@ -451,16 +469,16 @@ transitions: [{"target":"K19-011","choice":"直面","condition":null,"basis":"in
 
 ### 直面士兵 · 反应堆舱
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-80) · 推测去向　[K19-013](#k19-013)
+去向　[K19-013](#k19-013)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：K-19 潜艇反应堆舱。幽蓝色的辐射火光在士兵周身明灭。
+- **演出与手部**：玩家按下 E 后，2D 手部贴片缓缓伸出，没有躲避，而是稳稳按在士兵颤抖的肩膀上。士兵随后摘下防毒面罩/头盔，露出一张年轻却迅速浮现辐射红斑的脸，失声痛哭，最终在刺眼而温柔的蓝光中化作光尘随风消散。通往居住舱的门随后解锁。
 
-```text
-重要选择：直面每一个人
-交互：抚摸蓝火士兵；
-环境：反应仓；
-演出：交互辐射士兵，士兵脱下头盔，放声痛苦，随风消散；
-```
+**台词与字幕**
+- **[手触碰士兵]** 阿尔希波夫（低声，近乎耳语）：*“看着我，孩子……我在这里。”*
+- **[摘下头盔痛哭]** 士兵（哭喊）：*“我才十九岁……副艇长，我不想死在铁壳子里……带我们回家……”*
+- **[消散后]** 阿尔希波夫（独白）：*“记住他的脸，瓦西里。别把他们留在黑暗里。”*
 
 [![K19-011 图 1　戴头盔的士兵](../img/K19-011_01.png)](../img/K19-011_01.png) [![K19-011 图 2　摘下头盔的士兵](../img/K19-011_02.png)](../img/K19-011_02.png)
 
@@ -471,19 +489,19 @@ transitions: [{"target":"K19-011","choice":"直面","condition":null,"basis":"in
 id: "K19-011"
 title: "直面士兵 · 反应堆舱"
 type: "action"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:80"
 figma_text_id: "82:81"
-character: null
-environments: ["反应仓"]
+character: "阿尔希波夫"
+environments: ["K19潜艇反应堆舱"]
 items: null
-interaction: "抚摸蓝火士兵"
-performance: "交互辐射士兵，士兵脱下头盔，放声痛苦，随风消散"
-door: null
+interaction: "靠近并按 E 抚摸蓝火士兵；演出结束后推门进入居住舱"
+performance: "2D 手部伸出抚摸士兵，士兵摘下头盔痛哭后化作蓝光消散"
+door: "反应堆舱前门 → K-19 居住舱"
 ending: null
 images: ["../img/K19-011_01.png","../img/K19-011_02.png"]
 figma_image_ids: ["82:134","82:137"]
-transitions: [{"target":"K19-013","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-013","choice":null,"condition":"演出完成并进入居住舱","basis":"confirmed"}]
 ```
 
 </details>
@@ -492,15 +510,16 @@ transitions: [{"target":"K19-013","choice":null,"condition":null,"basis":"inferr
 
 ### 逃跑 · 辐射扩散
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-35) · 推测去向　[K19-014](#k19-014)
+去向　[K19-014](#k19-014)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：反应堆舱 → 居住舱 → 指挥室。连续三段仓皇撤退的走廊与舱室。
+- **演出与手部**：玩家穿过第一道门后，2D 手部急促地转动阀门锁死水密门；但门缝下依然渗出幽蓝的雾气，盖革计数器的尖啸不降反增。随着玩家一路退过居住舱、逃进指挥室，蓝色光晕反而铺满了整艘潜艇的视野，直到画面被彻底吞没，切入结局 D。
 
-```text
-重要选择：跑辐射扩散
-```
-
-**整理备注**　右侧三张图依次对应三个位置。文字没有指定切换时机。
+**台词与字幕**
+- **[退入居住舱]** 阿尔希波夫（喘息）：*“把舱门锁死……别让他们出来……辐射会扩散到全艇！”*
+- **[门外拍门声]** 士兵（隔着厚钢板，逐渐微弱）：*“副艇长！开门……别把我们关在里面……”*
+- **[退入指挥室]** 阿尔希波夫（独白，声音发颤）：*“只要关上门，潜艇就能保住……对吧？可为什么蓝光还在往里钻……”*
 
 [![K19-012 图 1　反应堆舱](../img/K19-012_01.png)](../img/K19-012_01.png) [![K19-012 图 2　居住舱](../img/K19-012_02.jpeg)](../img/K19-012_02.jpeg) [![K19-012 图 3　指挥室](../img/K19-012_03.jpeg)](../img/K19-012_03.jpeg)
 
@@ -511,19 +530,19 @@ transitions: [{"target":"K19-013","choice":null,"condition":null,"basis":"inferr
 id: "K19-012"
 title: "逃跑 · 辐射扩散"
 type: "action"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:35"
 figma_text_id: "82:36"
-character: null
-environments: null
+character: "阿尔希波夫"
+environments: ["K19潜艇反应堆舱","K19潜艇居住舱","K19潜艇指挥室"]
 items: null
-interaction: null
-performance: null
+interaction: "连续向后撤退并关闭舱门，直至退入指挥室触发结局"
+performance: "拍门声与蓝光从门缝蔓延，三段空间依次被幽蓝辐射吞没"
 door: null
 ending: null
 images: ["../img/K19-012_01.png","../img/K19-012_02.jpeg","../img/K19-012_03.jpeg"]
 figma_image_ids: ["82:145","82:147","82:152"]
-transitions: [{"target":"K19-014","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-014","choice":null,"condition":"退入指挥室且辐射扩散演出结束","basis":"confirmed"}]
 ```
 
 </details>
@@ -532,16 +551,16 @@ transitions: [{"target":"K19-014","choice":null,"condition":null,"basis":"inferr
 
 ### 直面士兵 · 居住舱
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-18) · 推测去向　[K19-015](#k19-015)
+去向　[K19-015](#k19-015)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：K-19 潜艇居住舱（生活舱）。曾经挂满水兵茶杯与毛毯的铺位间，此刻空荡而压抑，第二组浑身燃着蓝火的抢修士兵蜷缩在过道中央。
+- **演出与手部**：玩家走近并再次按 E 抚摸蓝火士兵。2D 手部贴片上已经隐约沾染了微弱的蓝色余烬。士兵摘下头盔，压抑地痛哭后随风消散，整个潜艇空间随后渐渐褪色，显露出医院病房的白光。
 
-```text
-重要选择：直面每一个人
-交互：抚摸蓝火士兵；
-环境：居住舱；
-演出：交互辐射士兵，士兵脱下头盔，放声痛苦，随风消散；
-```
+**台词与字幕**
+- **[进入居住舱]** 阿尔希波夫（独白）：*“第二个、第三个……一共有八个人。他们都曾经睡在这些铺位上。”*
+- **[抚摸士兵]** 士兵（低泣，声带沙哑）：*“告诉家里人……我们没有丢下潜艇……别让他们忘了我们……”*
+- **[消散后]** 阿尔希波夫（独白）：*“我不会忘的。只要我还活着，你们的名字就一直在我手里。”*
 
 [![K19-013 图 1　居住舱的蓝火士兵](../img/K19-013_01.jpeg)](../img/K19-013_01.jpeg) [![K19-013 图 2　摘下头盔的士兵](../img/K19-013_02.jpeg)](../img/K19-013_02.jpeg)
 
@@ -552,19 +571,19 @@ transitions: [{"target":"K19-014","choice":null,"condition":null,"basis":"inferr
 id: "K19-013"
 title: "直面士兵 · 居住舱"
 type: "action"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:18"
 figma_text_id: "82:19"
-character: null
-environments: ["居住舱"]
+character: "阿尔希波夫"
+environments: ["K19潜艇居住舱"]
 items: null
-interaction: "抚摸蓝火士兵"
-performance: "交互辐射士兵，士兵脱下头盔，放声痛苦，随风消散"
+interaction: "靠近并按 E 抚摸居住舱内的蓝火士兵"
+performance: "士兵摘下头盔痛哭并消散，场景逐渐淡白切换回医院"
 door: null
 ending: null
 images: ["../img/K19-013_01.jpeg","../img/K19-013_02.jpeg"]
 figma_image_ids: ["82:140","82:143"]
-transitions: [{"target":"K19-015","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-015","choice":null,"condition":"士兵消散演出结束","basis":"confirmed"}]
 ```
 
 </details>
@@ -573,20 +592,18 @@ transitions: [{"target":"K19-015","choice":null,"condition":null,"basis":"inferr
 
 ### 结局 D · 良心的谴责和审判
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-41) · 终点　结局 D
+终点　结局 D
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：纯黑画面中仅留一道紧闭的水密门缝隙微光（无独立配图）。门外是彻底的寂静，门内只有自己粗重的呼吸声。
+- **演出与结尾**：黑屏后浮现经典结局文案。
 
-```text
-结局D：良心的谴责和审判
-
-“1961年7月，K-19号潜艇成功获救。全艇无人死亡。”
-“但有些门一旦关上，就再也没有人能走出来了。”
-```
-
-**整理备注**　引号内文字属于结局文案，不能直接作为历史资料引用。
-
-画板右侧未放置配图。
+**台词与字幕**
+- **[独白]** 阿尔希波夫（低沉、空洞）：*“门关上了。报告上写着‘处置果断，保全了国家财产’。”*
+- **[结局结语字幕]**
+  > **结局 D：良心的谴责和审判**
+  > “1961 年 7 月，K-19 号潜艇成功获救。全艇无人死亡。”
+  > “但有些门一旦关上，就再也没有人能走出来了。”
 
 <details>
 <summary>结构化数据 · K19-014</summary>
@@ -595,14 +612,14 @@ transitions: [{"target":"K19-015","choice":null,"condition":null,"basis":"inferr
 id: "K19-014"
 title: "结局 D · 良心的谴责和审判"
 type: "ending"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:41"
 figma_text_id: "82:42"
-character: null
+character: "阿尔希波夫"
 environments: null
 items: null
 interaction: null
-performance: null
+performance: "黑屏水密门微光，显示独白与结局 D 结语字幕"
 door: null
 ending: "D"
 images: []
@@ -616,13 +633,15 @@ transitions: []
 
 ### 医院 · 愧疚与痛苦
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-44) · 推测去向　[K19-016](#k19-016)
+去向　[K19-016](#k19-016)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：莫斯科医院病房。苍白的日光斜斜照在床单上，心电监护仪重新滴答作响。但这一次，病房窗边静静站着一个泛着微弱蓝光的士兵背影——他不说话，只是在看窗外。
+- **演出与手部**：玩家站在病床与窗边之间，无法再装作什么都没发生。几秒压抑的静默后，画面转为灰暗的室外雨景，进入葬礼。
 
-```text
-医院：愧疚和痛苦伴我一生
-```
+**台词与字幕**
+- **[回到病房]** 阿尔希波夫（独白）：*“回到陆地之后，我躺在同一张病床上吐血、掉头发。医生说，我是幸运的，因为我活了下来。”*
+- **[看向窗边士兵]** 阿尔希波夫（独白）：*“可愧疚和痛苦会伴随我一生。每当闭上眼睛，他们就站在窗边看着我。”*
 
 [![K19-015 图 1　病房](../img/K19-015_01.jpeg)](../img/K19-015_01.jpeg) [![K19-015 图 2　窗边的士兵](../img/K19-015_02.jpeg)](../img/K19-015_02.jpeg)
 
@@ -633,19 +652,19 @@ transitions: []
 id: "K19-015"
 title: "医院 · 愧疚与痛苦"
 type: "narrative"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:44"
 figma_text_id: "82:45"
-character: null
+character: "阿尔希波夫"
 environments: ["医院"]
 items: null
-interaction: null
-performance: null
+interaction: "短暂自由移动或注视窗边士兵，随后自动转场至葬礼"
+performance: "病房窗边出现蓝火士兵剪影，心电监护声与雨声渐替"
 door: null
 ending: null
 images: ["../img/K19-015_01.jpeg","../img/K19-015_02.jpeg"]
 figma_image_ids: ["82:149","82:155"]
-transitions: [{"target":"K19-016","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-016","choice":null,"condition":"独白与注视演出结束","basis":"confirmed"}]
 ```
 
 </details>
@@ -654,13 +673,15 @@ transitions: [{"target":"K19-016","choice":null,"condition":null,"basis":"inferr
 
 ### 葬礼 · 秘密下葬
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-47) · 推测去向　[K19-017](#k19-017)
+去向　[K19-017](#k19-017)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：阴雨连绵的偏僻墓园。没有军乐队，没有仪仗枪声，甚至没有墓碑上的真实死因。几名身着黑色大衣的同僚沉默地围在深坑旁，铅封的棺木缓缓落下。
+- **演出与手部**：玩家站在人群边缘，冷雨打湿镜头。2D 手部轻轻攥紧大衣衣角。随着最后一把泥土落下，画面渐暗，低频声呐声再次响起——这一次，年份跳到了 1962 年 10 月。
 
-```text
-葬礼：同僚秘密下葬
-```
+**台词与字幕**
+- **[雨声中]** 阿尔希波夫（独白）：*“为了保密，他们被装进铅棺，在夜里秘密下葬。连父母都不知道他们究竟死在哪里。”*
+- **[转场前]** 阿尔希波夫（独白）：*“一年后，我被派往 B-59 号潜艇。我以为我已经见识过最深的地狱了……直到那天，我们在深海里失去了所有联系。”*
 
 [![K19-016 图 1　葬礼](../img/K19-016_01.jpeg)](../img/K19-016_01.jpeg)
 
@@ -671,19 +692,19 @@ transitions: [{"target":"K19-016","choice":null,"condition":null,"basis":"inferr
 id: "K19-016"
 title: "葬礼 · 秘密下葬"
 type: "narrative"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:47"
 figma_text_id: "82:48"
-character: null
-environments: null
+character: "阿尔希波夫"
+environments: ["秘密墓园"]
 items: null
 interaction: null
-performance: null
+performance: "雨声、铅棺下葬剪影，独白结束后转场至 B-59"
 door: null
 ending: null
 images: ["../img/K19-016_01.jpeg"]
 figma_image_ids: ["82:158"]
-transitions: [{"target":"K19-017","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-017","choice":null,"condition":"葬礼叙事过渡结束","basis":"confirmed"}]
 ```
 
 </details>
@@ -692,13 +713,15 @@ transitions: [{"target":"K19-017","choice":null,"condition":null,"basis":"inferr
 
 ### 回到 B-59
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-50) · 推测去向　[K19-018](#k19-018)
+去向　[K19-018](#k19-018)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：1962 年 10 月 27 日，古巴海域深水下，B-59 号常规潜艇指挥室。与 K-19 不同，这里酷热难耐、空气浑浊（二氧化碳浓度逼近极限），照明昏暗闪烁。每隔十余秒，船壳外就会传来一声沉闷的深水炸弹爆响，震落头顶的铁锈与水珠。
+- **演出与手部**：玩家步入 B-59 指挥室，耳边是剧烈的心跳与闷热的呼吸声。2D 手部擦拭额头虚汗，向前走向核鱼雷发射控制台，进入 `K19-018`。
 
-```text
-回到潜艇：B59
-```
+**台词与字幕**
+- **[深水炸弹闷响]** 声呐员（几近崩溃）：*“美军驱逐舰还在投弹！电池快耗尽了，我们已经四天没收到莫斯科的任何信号！”*
+- **[热浪与窒息感]** 阿尔希波夫（独白）：*“五十度的高温，缺氧，深水炸弹……每个人都在崩溃的边缘。但这一次，鱼雷舱里装着核弹头。”*
 
 [![K19-017 图 1　B-59 指挥室](../img/K19-017_01.png)](../img/K19-017_01.png)
 
@@ -709,19 +732,19 @@ transitions: [{"target":"K19-017","choice":null,"condition":null,"basis":"inferr
 id: "K19-017"
 title: "回到 B-59"
 type: "narrative"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:50"
 figma_text_id: "82:51"
-character: null
+character: "阿尔希波夫"
 environments: ["潜艇B59"]
 items: null
-interaction: null
-performance: null
+interaction: "在 B-59 指挥室走向发射控制台"
+performance: "闷热闪烁灯光、深水炸弹闷响与心跳音效"
 door: null
 ending: null
 images: ["../img/K19-017_01.png"]
 figma_image_ids: ["82:160"]
-transitions: [{"target":"K19-018","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-018","choice":null,"condition":"靠近控制台","basis":"confirmed"}]
 ```
 
 </details>
@@ -730,15 +753,16 @@ transitions: [{"target":"K19-018","choice":null,"condition":null,"basis":"inferr
 
 ### B-59 · 是否发射
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-56) · 推测去向　拒绝 → [K19-019](#k19-019) · 发射 → [K19-020](#k19-020)
+去向　按下绿色按钮 → [K19-019](#k19-019) · 按下红色按钮 → [K19-020](#k19-020)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：B-59 潜艇指挥室控制台前。B-59 艇长与政委已经表态同意发射核鱼雷，按照条令必须三位最高军官一致签字/确认才能动用核武器。最后的决定权悬在阿尔希波夫一念之间。
+- **演出与玩法**：控制台上亮着两枚按钮——**绿色按钮（拒绝发射、下令上浮）**与**红色按钮（授权发射核鱼雷）**。周围艇员屏息凝视，深水炸弹仍在船壳外炸响。
 
-```text
-潜艇B59：紧急情况，是否发射
-```
-
-**整理备注**　绿色与红色按钮分别记录在 019 和 020。两个节点是否共用同一个场景，原文未定。
+**台词与字幕**
+- **[对峙]** B-59 艇长（嘶哑咆哮）：*“战争肯定已经开始了！他们要把我们炸沉在这里！只要发射，至少我们能拉着整支美国舰队一起沉入海底！”*
+- **[政委催促]** 政委（低沉）：*“我已经同意了。阿尔希波夫同志，现在只差你一个人。”*
+- **[抉择前]** 阿尔希波夫（独白）：*“我见过那道蓝火……如果我按下红色按钮，整个世界都会烧成同样的颜色。”*
 
 [![K19-018 图 1　按钮与士兵](../img/K19-018_01.jpeg)](../img/K19-018_01.jpeg)
 
@@ -749,19 +773,19 @@ transitions: [{"target":"K19-018","choice":null,"condition":null,"basis":"inferr
 id: "K19-018"
 title: "B-59 · 是否发射"
 type: "choice"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:56"
 figma_text_id: "82:57"
-character: null
+character: "阿尔希波夫"
 environments: ["潜艇B59"]
 items: null
-interaction: null
-performance: null
+interaction: "交互绿色按钮进入 019（拒绝）；交互红色按钮进入 020（发射）"
+performance: "双按钮特写交互，背景深水炸弹闷响与喘息声不断收紧"
 door: null
 ending: null
 images: ["../img/K19-018_01.jpeg"]
 figma_image_ids: ["82:168"]
-transitions: [{"target":"K19-019","choice":"拒绝","condition":null,"basis":"inferred"},{"target":"K19-020","choice":"发射","condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-019","choice":"拒绝","condition":"按下绿色按钮","basis":"confirmed"},{"target":"K19-020","choice":"发射","condition":"按下红色按钮","basis":"confirmed"}]
 ```
 
 </details>
@@ -770,17 +794,14 @@ transitions: [{"target":"K19-019","choice":"拒绝","condition":null,"basis":"in
 
 ### 拒绝
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-59) · 推测去向　[K19-021](#k19-021)
+去向　[K19-021](#k19-021)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：B-59 指挥室（无独立配图，延续 `018` 现场画面）。
+- **演出与转场**：玩家按 E 按下**绿色按钮**，2D 手部贴片稳稳落下。按下瞬间**立即黑屏**，所有潜艇噪音戛然而止，只留一声清脆而克制的按键机械声，随即切入 `K19-021`。
 
-```text
-重要选择：拒绝
-环境：B59指挥室
-交互：绿色按钮
-```
-
-画板右侧未放置配图。
+**台词与字幕**
+- **[按下绿色按钮瞬间]** 阿尔希波夫（平静而坚定）：*“不。上浮吧。”*
 
 <details>
 <summary>结构化数据 · K19-019</summary>
@@ -789,19 +810,19 @@ transitions: [{"target":"K19-019","choice":"拒绝","condition":null,"basis":"in
 id: "K19-019"
 title: "拒绝"
 type: "action"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:59"
 figma_text_id: "82:60"
-character: null
+character: "阿尔希波夫"
 environments: ["B59指挥室"]
 items: null
-interaction: "绿色按钮"
-performance: null
+interaction: "按下绿色按钮"
+performance: "2D 手部按下绿色按钮后立即黑屏，切入结局 B"
 door: null
 ending: null
 images: []
 figma_image_ids: []
-transitions: [{"target":"K19-021","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-021","choice":null,"condition":"按下绿色按钮后立即黑屏切入","basis":"confirmed"}]
 ```
 
 </details>
@@ -810,17 +831,14 @@ transitions: [{"target":"K19-021","choice":null,"condition":null,"basis":"inferr
 
 ### 发射
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-62) · 推测去向　[K19-022](#k19-022)
+去向　[K19-022](#k19-022)
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：B-59 指挥室（无独立配图，延续 `018` 现场画面）。
+- **演出与转场**：玩家按 E 按下**红色按钮**，2D 手部贴片落下。按下瞬间**立即白屏**，一切声音被刺耳的鱼雷发射管气压爆音与随后的绝对寂静吞没，随即切入 `K19-022`。
 
-```text
-重要选择：发射
-环境：B59指挥室
-交互：红色按钮
-```
-
-画板右侧未放置配图。
+**台词与字幕**
+- **[按下红色按钮瞬间]** 阿尔希波夫（气若游丝）：*“……愿上帝原谅我们。”*
 
 <details>
 <summary>结构化数据 · K19-020</summary>
@@ -829,19 +847,19 @@ transitions: [{"target":"K19-021","choice":null,"condition":null,"basis":"inferr
 id: "K19-020"
 title: "发射"
 type: "action"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:62"
 figma_text_id: "82:63"
-character: null
+character: "阿尔希波夫"
 environments: ["B59指挥室"]
 items: null
-interaction: "红色按钮"
-performance: null
+interaction: "按下红色按钮"
+performance: "2D 手部按下红色按钮后立即白屏，切入结局 A"
 door: null
 ending: null
 images: []
 figma_image_ids: []
-transitions: [{"target":"K19-022","choice":null,"condition":null,"basis":"inferred"}]
+transitions: [{"target":"K19-022","choice":null,"condition":"按下红色按钮后立即白屏切入","basis":"confirmed"}]
 ```
 
 </details>
@@ -850,16 +868,20 @@ transitions: [{"target":"K19-022","choice":null,"condition":null,"basis":"inferr
 
 ### 结局 B · 病床上的蓝火
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-68) · 终点　结局 B
+终点　结局 B
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：1998 年，莫斯科第六临床医院病房。黑屏缓缓睁开，回到最初醒来的病床视角。窗外天色微亮，心电监护仪发出最后几声平稳的滴答，最终化作一条长音。
+- **演出与手部**：2D 手部缓缓抬起，停在视野中央——一簇安静、幽蓝、仿佛来自 K-19 反应堆深处的火焰在掌心无声燃起，不再灼人，只是静静照亮指缝。
 
-```text
-结局B：病床
-手上燃起了蓝色的火焰
-```
-
-**整理备注**　画板复用了 001 的首张图。手上燃起蓝火的效果仅见于文字。
+**台词与字幕**
+- **[睁开眼]** 阿尔希波夫（轻声独白）：*“我回来了。”*
+- **[掌心燃起蓝火]** 阿尔希波夫（独白）：*“那场火烧了我三十七年……可正因为记得它有多痛，那天晚上，我才没有按下那颗按钮。”*
+- **[结局结语字幕]**
+  > **结局 B：病床上的蓝火**
+  > “1962 年 10 月 27 日，B-59 号潜艇上浮投降，核战争未曾爆发。”
+  > “1998 年 8 月 19 日，瓦西里·阿尔希波夫在莫斯科第六临床医院去世。”
+  > “世界继续运转，几乎没有人知道他曾经拯救过它——除了掌心那簇永不熄灭的蓝火。”
 
 [![K19-021 图 1　病床视角](../img/K19-021_01.jpeg)](../img/K19-021_01.jpeg)
 
@@ -870,14 +892,14 @@ transitions: [{"target":"K19-022","choice":null,"condition":null,"basis":"inferr
 id: "K19-021"
 title: "结局 B · 病床上的蓝火"
 type: "ending"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:68"
 figma_text_id: "82:69"
-character: null
-environments: ["病床"]
+character: "阿尔希波夫"
+environments: ["病床/医院"]
 items: null
 interaction: null
-performance: null
+performance: "回到病床视角，2D 手部掌心燃起蓝色火焰，心电监护仪长音，显示结局 B 结语字幕"
 door: null
 ending: "B"
 images: ["../img/K19-021_01.jpeg"]
@@ -891,15 +913,18 @@ transitions: []
 
 ### 结局 A · 核弹头爆炸
 
-[Figma 原节点](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=82-65) · 终点　结局 A
+终点　结局 A
 
-**原始设计文本**
+**场景与氛围**
+- **环境**：刺眼的纯白光幕缓缓退去，化作深海与海面交界处翻涌的死灰烟尘（无独立配图）。没有病房，没有医院，没有 1998 年的黎明。
+- **演出与结尾**：远处传来沉闷而漫长的冲击波轰鸣，随后是彻底的静默与字幕。
 
-```text
-结局A：核弹头爆炸
-```
-
-画板右侧未放置配图。
+**台词与字幕**
+- **[冲击波后]** 广播杂音（断断续续，最终归于白噪）：*“……全频段失联……未收到任何回应……”*
+- **[结局结语字幕]**
+  > **结局 A：核弹头爆炸**
+  > “1962 年 10 月 27 日，一枚 10 千吨当量的核鱼雷在加勒比海引爆。”
+  > “再也没有人需要记住 K-19，也没有人能再走出任何一扇门了。”
 
 <details>
 <summary>结构化数据 · K19-022</summary>
@@ -908,14 +933,14 @@ transitions: []
 id: "K19-022"
 title: "结局 A · 核弹头爆炸"
 type: "ending"
-status: "draft"
+status: "confirmed"
 figma_node_id: "82:65"
 figma_text_id: "82:66"
-character: null
+character: "阿尔希波夫"
 environments: null
 items: null
 interaction: null
-performance: null
+performance: "白屏转死灰，冲击波低鸣后归于寂静，显示结局 A 结语字幕"
 door: null
 ending: "A"
 images: []
