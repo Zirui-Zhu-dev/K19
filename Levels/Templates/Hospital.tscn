@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dvsao3bjy0vbb"]
 
-[ext_resource type="PackedScene" path="res://Levels/Props/HospitalDoor.tscn" id="HospitalDoor"]
-[ext_resource type="PackedScene" path="res://Levels/Props/HospitalBed.tscn" id="HospitalBed"]
 [ext_resource type="PackedScene" path="res://Levels/Props/Desk.tscn" id="Desk"]
+[ext_resource type="PackedScene" path="res://Levels/Props/HospitalBed.tscn" id="HospitalBed"]
+[ext_resource type="PackedScene" path="res://Levels/Props/HospitalDoor.tscn" id="HospitalDoor"]
 
 [sub_resource type="StandardMaterial3D" id="Mint"]
 albedo_color = Color(0.33, 0.53, 0.51, 1)
@@ -30,33 +30,33 @@ use_collision = true
 size = Vector3(6, 0.2, 8)
 material = SubResource("Ivory")
 
-[node name="FrontLeft" type="CSGBox3D" parent="."]
-position = Vector3(-1.825, 1.6, -4.1)
+[node name="FrontLeft" type="CSGBox3D" parent="." unique_id=1636611566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.825, 1.6, -4.1)
+use_collision = true
 size = Vector3(2.35, 3.2, 0.2)
 material = SubResource("Ivory")
-use_collision = true
 
-[node name="TrimLeft" type="CSGBox3D" parent="."]
-position = Vector3(-1.825, 0.56, -4.0795)
+[node name="TrimLeft" type="CSGBox3D" parent="." unique_id=53083493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.825, 0.56, -4.0795)
 size = Vector3(2.35, 1.12, 0.2)
 material = SubResource("Mint")
 
-[node name="FrontRight" type="CSGBox3D" parent="."]
-position = Vector3(1.825, 1.6, -4.1)
+[node name="FrontRight" type="CSGBox3D" parent="." unique_id=107178985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.825, 1.6, -4.1)
+use_collision = true
 size = Vector3(2.35, 3.2, 0.2)
 material = SubResource("Ivory")
-use_collision = true
 
-[node name="TrimRight" type="CSGBox3D" parent="."]
-position = Vector3(1.825, 0.56, -4.0795)
+[node name="TrimRight" type="CSGBox3D" parent="." unique_id=931921242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.825, 0.56, -4.0795)
 size = Vector3(2.35, 1.12, 0.2)
 material = SubResource("Mint")
 
-[node name="Header" type="CSGBox3D" parent="."]
-position = Vector3(0, 2.7, -4.1)
+[node name="Header" type="CSGBox3D" parent="." unique_id=1082384535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -4.1)
+use_collision = true
 size = Vector3(1.3, 1, 0.2)
 material = SubResource("Ivory")
-use_collision = true
 
 [node name="Back" type="CSGBox3D" parent="." unique_id=939569905]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4.1)
@@ -91,14 +91,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0814, 0.56, 0)
 size = Vector3(0.2, 1.12, 8)
 material = SubResource("Mint")
 
-[node name="Door" parent="." instance=ExtResource("HospitalDoor")]
-position = Vector3(0, 0, -4)
+[node name="Bed" parent="." unique_id=212867055 instance=ExtResource("HospitalBed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0, 1.45)
 
-[node name="Bed" parent="." instance=ExtResource("HospitalBed")]
-position = Vector3(-1.75, 0, 1.45)
-
-[node name="Desk" parent="." instance=ExtResource("Desk")]
-position = Vector3(1.88, 0, -1.2)
+[node name="Desk" parent="." unique_id=1908747751 instance=ExtResource("Desk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.88, 0, -1.2)
 
 [node name="Window" type="CSGBox3D" parent="." unique_id=1984867036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.96, 1.9, -0.6)
@@ -137,6 +134,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 2.5)
 
 [node name="Exit" type="Marker3D" parent="." unique_id=1630038001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Door" parent="Exit" unique_id=1823098549 instance=ExtResource("HospitalDoor")]
 
 [node name="SpawnPoints" type="Node3D" parent="." unique_id=975815954]
 

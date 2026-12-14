@@ -10,14 +10,14 @@
 
 | 状态 | 内容 |
 |---|---|
-| 已实现 | Godot 4.7.1 .NET、C#、Forward+。第一人称玩家、病房、潜艇走廊、休息舱三个独立场景、关卡配置、锚点生成、即时切换与回收、编辑器预览、运行时调试、距离交互、物品拾取和自动剧情事件。 |
-| 已确定的方向 | 以走廊和门组织大部分空间。剧情可以换用不同走廊，也可以复用同一模板并修改参数。保留三维白盒，使用节点图片作为初始帧或视觉参考，手部用二维序列帧。 |
+| 已实现 | Godot 4.7.1 .NET、C#、Forward+。第一人称玩家、病房和休息舱两个独立场景、关卡配置、锚点生成、整条测试路线预载、双向开门与连续通行、编辑器预览、运行时调试、距离交互、物品拾取和自动剧情事件。 |
+| 已确定的方向 | 通过门连接剧情空间。剧情可以换用不同房间，也可以复用同一模板并修改参数。保留三维白盒，使用节点图片作为初始帧或视觉参考，手部用二维序列帧。 |
 | 待实现的提案 | 剧情条件、门与空间过渡、演出、实时帧传输、合成和多视图对照。组件名表示职责，可随原型调整。 |
-| 待决定或实测 | 门后空间是否连续可见、往返规则、演出时的控制权、模型支持的控制输入与重置方式。 |
+| 待决定或实测 | LingBot 门后画面连续性、剧情分支的往返规则、演出时的控制权、模型支持的控制输入与重置方式。 |
 
 工程入口为 [Main.tscn](../Scenes/Main.tscn)。[玩家场景](../Scenes/FirstPersonPlayer.tscn)常驻，[旧测试舱](../Scenes/WalkTest.tscn)作为独立参考保留。[当前控制器](../Scenes/FirstPersonPlayer.cs)默认速度 3.2 m/s，眼高 1.65 m，垂直视角限制为 ±85°。Esc 释放鼠标并暂停行走，左键重新捕获。
 
-## 2. 一段走廊如何运行
+## 2. 关卡如何运行
 
 ```mermaid
 flowchart TD
@@ -41,28 +41,33 @@ flowchart TD
 
 ### 已实现的关卡工作流 · 2026-12-14
 
-在 [Main.tscn](../Scenes/Main.tscn) 中，Player、WorldEnvironment、LevelManager 和 LevelDebug 常驻。运行时只激活一段关卡。[LevelManager](../Levels/LevelManager.cs) 按 ID 或调试索引加载配置，生成完整候选场景，检查锚点并放好道具，成功后再替换旧关卡。旧场景先移出场景树，随后由 Godot 释放。玩家移到 Entrance，清空速度与相机俯仰，朝向取自入口，最后发送 `LevelChanged(id)`。
+在 [Main.tscn](../Scenes/Main.tscn) 中，Player、WorldEnvironment、LevelManager 和 LevelDebug 常驻。[LevelManager](../Levels/LevelManager.cs) 在启动时沿 `NextLevelId` 向前、向后查找相连的房间，同步实例化整条测试路线。按[剧情节点](Story.md#k19-001)配置的默认路线为医院 K19-001 ↔ 生活舱 K19-002。两个房间同时可见并保留碰撞，普通交互只在当前房间生效，共用门可从两侧操作。当前支持单链，目标缺失、环路或多个前驱均视作配置错误。
+
+启动和调试跳转会重建路线，校验成功才替换旧实例。玩家在目标房间的 Entrance 出生，重置速度和相机俯仰。`LayoutLoaded` 用于重新绑定交互，`LevelChanged(id)` 用于更新当前房间。正常走过已连接的门时，玩家中心在门洞内越过门槛 5 cm 后才触发后者。判断使用门的局部坐标，正走、倒走、转身返回都保留世界位置、速度、视角和房间状态。
 
 #### 场景编辑与预览
 
-**固定布局在场景树里编辑，剧情差异由配置控制。** 直接打开下表的模板即可查看和移动几何、碰撞、灯具及固定物件。三个模板均为普通 Godot 场景，不依赖代码生成房间。旧的 Corridor.cs 和长宽高生成参数已移除。
+**固定布局在场景树里编辑，剧情差异由配置控制。** 直接打开下表的模板即可查看和移动几何、碰撞、灯具及固定物件。两个模板均为普通 Godot 场景，不依赖代码生成房间。
 
 | 索引与配置 | 直接编辑的场景 | 内容 |
 |---|---|---|
 | 0 · [K19-001](../Levels/Definitions/K19-001.tres) | [Hospital](../Levels/Templates/Hospital.tscn) | 医院病房。独立木门、床与书桌。运行配置在 Desk 生成文档。 |
-| 1 · [DEV-TRANSIT](../Levels/Definitions/Transit.tres) | [Corridor](../Levels/Templates/Corridor.tscn) | 12 m 潜艇走廊。管线、肋架、储物柜与箱子。仅用于空间测试，未指定剧情或初始图。 |
-| 2 · [K19-002](../Levels/Definitions/K19-002.tres) | [RestCabin](../Levels/Templates/RestCabin.tscn) | 9 m 休息舱，剧情中称生活舱。两侧共六组双层床，LeftFar 生成箱子。 |
+| 1 · [K19-002](../Levels/Definitions/K19-002.tres) | [RestCabin](../Levels/Templates/RestCabin.tscn) | 9 m 休息舱，剧情中称生活舱。两侧共六组双层床，LeftFar 生成箱子。 |
 
-1. 编辑布局时双击模板。潜艇场景中的 Shell 是墙、顶和地面，Ends 是两端舱壁，Structure、Deck、Utilities、Furniture 分别放肋架、地板、灯和管线、固定陈设。将 [Props](../Levels/Props) 里的场景拖入对应分组即可复用。修改源 Prefab 会影响所有实例，调整单个实例的位置只影响当前布局。
+1. 编辑布局时双击模板。潜艇场景中的 Shell 是墙、顶和地面，EntrySocket/Cap 与 Exit/Forward 是两端舱壁，Structure、Deck、Utilities、Furniture 分别放肋架、地板、灯和管线、固定陈设。将 [Props](../Levels/Props) 里的场景拖入对应分组即可复用。修改源 Prefab 会影响所有实例，调整单个实例的位置只影响当前布局。
 2. 检查整关时用 Godot 4.7.1 .NET 编译 C#，打开 [Main.tscn](../Scenes/Main.tscn)，选中 LevelManager。Preview Index 控制编辑器预览，Start Index 控制 F5 出生关卡。索引从 0 开始。运行时 F1 打开调试面板。
-3. 在 Levels 数组中展开配置，或打开对应的 `.tres`。工具脚本每 0.2 秒检查变体与生成点配置。修改模板或道具后先保存，再点 Refresh preview。Main 的临时预览不保存，玩家位置只在运行时重设。加载失败时看 LevelManager 警告，上一段有效空间会保留。
-4. [K19-005](../Levels/Definitions/K19-005.tres) 作为可选变体保留，不占默认三个位置。把它加入 Levels 数组即可测试同一休息舱的警报灯光、RightNear 箱子和另一组图片。Emergency 只修改当前实例中属于 `cabin_lights` 组的 OmniLight3D 颜色。
+3. 在 LevelManager 的 Editor Preview 分组中，关闭 Enable Preview 会清空并停用预览。Clear preview 仅清空本次预览，点击 Refresh preview 或修改预览配置可重新生成。工具脚本每 0.2 秒检查变体与生成点配置。修改模板或道具后先保存，再点 Refresh preview。配置无效时保留上一段有效预览并显示警告。
+   - Main 保存两个空容器。PreviewRoot 仅容纳临时预览，刷新时从场景树移除所有旧实例，再挂载一个新实例，避免 C# 脚本重载后出现重叠。预览实例不随 Main 保存。
+   - 启动游戏时清空 PreviewRoot，整条测试路线加载到 RuntimeRoot。两个容器均由 LevelManager 管理，请在模板中编辑模型。
+4. [K19-005](../Levels/Definitions/K19-005.tres) 作为可选变体保留，不加入默认路线。把它加入 Levels 数组即可测试同一休息舱的警报灯光、RightNear 箱子和另一组图片。Emergency 只修改当前实例中属于 `cabin_lights` 组的 OmniLight3D 颜色。
 
 #### 模块与关卡约定
 
-- [医院门](../Levels/Props/HospitalDoor.tscn)和[潜艇舱门](../Levels/Props/Hatch.tscn)以门槛中心为原点，Leaf 独立包含门扇和碰撞，旋转轴在左侧。舱门由[舱壁](../Levels/Props/Bulkhead.tscn)实例化。门洞净宽 1.3 m、高 2.2 m。目前门固定关闭，未绑定交互、动画或剧情。
+- [医院门](../Levels/Props/HospitalDoor.tscn)和[潜艇舱门](../Levels/Props/Hatch.tscn)以门槛中心为原点，Leaf 独立包含门扇和碰撞，旋转轴在左侧。舱门由[舱壁](../Levels/Props/Bulkhead.tscn)实例化。门洞净宽 1.3 m、高 2.2 m。靠近按 E，[SwingDoor](../Levels/SwingDoor.cs) 按玩家所在侧选择旋转方向。Leaf 是 AnimatableBody3D，绕左侧门轴在 0.85 秒内转动 90°，碰撞同步旋转。玩家挡住门扇时会沿门法线短暂后退让位。门开后保持开启，重建路线时复位。没有后继的门保持关闭且无交互提示。
 - [双层床](../Levels/Props/Bunk.tscn)、[柜子](../Levels/Props/Locker.tscn)、[管组](../Levels/Props/PipeRack.tscn)、[灯](../Levels/Props/CabinLight.tscn)、[肋架](../Levels/Props/Frame.tscn)与[地板](../Levels/Props/DeckPanel.tscn)均可单独编辑。管组和地板按 3 m 间距摆放。共用材质放在 [Materials](../Levels/Materials)。
-- 新布局复制一个模板，保留 Node3D 根节点和直属 Entrance、Exit 两个 Marker3D 及 SpawnPoints 容器。入口局部 −Z 为初始视线方向。Exit 只标记出口。复制一份配置，设置唯一 Id，把模板拖入 Level Scene，再将配置加入 Main 的 Levels 数组。正式调用用 `LoadLevel("K19-002")`，数组顺序只用于调试。
+- 新模板保留 Node3D 根节点和直属 Entrance、Exit、SpawnPoints。Entrance 是调试出生点，局部 −Z 为初始视线。Exit 放在出口门槛中心，其下挂一扇门或含门的舱壁。作为后继的模板还要提供直属 EntrySocket，位于入口门槛中心。两个接口均为 Marker3D，局部 −Z 沿路线前进方向，Y 向上，保持单位缩放。
+- 拼接时，B 在 LevelManager 下的变换为 `A.Transform * Exit.Transform * EntrySocket.Transform.AffineInverse()`。入口封板及附带碰撞放在 EntrySocket/Cap 下，单关预览时保留，连接后移除，两侧共用 A 的门。布置转角时需自行避免房间重叠。
+- 复制配置，设置唯一 Id，把模板拖入 Level Scene，再将配置加入 Main 的 Levels 数组。前一段的 Next Level Id 填目标 Id，末段留空。数组顺序只用于调试。`LoadLevel("K19-002")` 可直接跳到休息舱。
 - [LevelSpawn](../Levels/LevelSpawn.cs) 的 Prefab 接受以 Node3D 为根的 PackedScene。Anchor 填 SpawnPoints 下直属 Marker3D 的名称，区分大小写。Offset 是相对锚点的局部位置，Yaw Degrees 以度为单位。布置后检查碰撞是否侵入出生点或走道。
 - [LevelDefinition](../Levels/LevelDefinition.cs) 的 Initial Image 和 Reference Images 保存纹理引用。调试面板只显示初始帧缩略图。目前没有启动推理服务，门和箱子保留白盒碰撞，医院文档支持拾取。
 
@@ -72,10 +77,10 @@ flowchart TD
 |---|---|
 | F1 | 开关[调试面板](../Levels/LevelDebug.tscn)，查看 ID、模板、坐标、朝向与初始帧。 |
 | Page Up / Page Down | 循环切换上一段或下一段测试关卡。 |
-| R | 重建当前关卡并回到入口。 |
+| R | 重建整条路线并回到当前关卡的出生点。 |
 | Esc → 下拉列表 → 点击面板外 | 释放鼠标、选择关卡、重新捕获鼠标。 |
 
-2026-12-14 用 Godot 4.7.1 .NET 验证三个模板的编辑器预览和警报灯切换。运行时验证三个默认配置与 005 变体的出生落地、前进、门扇阻挡和门洞通行检测。连续切换 30 次，玩家实例不变且只保留一个关卡实例。已用 Forward+ 检查三个默认场景的画面。
+验收时从医院按 E 开门，门后应直接看到生活舱。跨过门槛后当前关卡切换到 K19-002，原路返回时切回 K19-001。
 
 ### 距离交互 · 已实现
 
@@ -93,13 +98,12 @@ flowchart TD
 | 示例 | 使用方式 | 状态查询 |
 |---|---|---|
 | [医院文档](../Levels/Props/Document.tscn) | 根节点挂 [Pickup.cs](../Interaction/Pickup.cs)，设置 Item Name，直接子节点放一个手动交互区域。按 E 后隐藏物件，记录 ID，发送 `ItemCollected`。 | `HasItem("hospital.medical_notice")` |
-| [走廊中段](../Levels/Templates/Corridor.tscn) 的 Midpoint | 无模型的自动交互区域，进入后发送 `StoryEventReached`，显示一条测试字幕。未绑定音效或剧情跳转。 | `HasStoryEvent("transit.midpoint")` |
 
 [Main.cs](../Scenes/Main.cs) 在关卡装载后连接物品与自动区域信号。[HUD](../Interaction/InteractionHud.tscn) 显示提示与 2.5 秒反馈。拾取记录与一次性剧情事件保存在本次游戏内，切关与 R 重载都保留，重启游戏清空。普通手动交互的 One Shot 只对当前实例有效。尚无背包界面、文档阅读或磁盘存档。
 
-验收时从医院靠近书桌，背向桌子按 E 仍能取得通知单。切到走廊，穿过中段后折返不会重复显示一次性字幕。回到医院后通知单不再出现。
+验收时从医院靠近书桌，背向桌子按 E 仍能取得通知单。进入生活舱后原路返回，医院里的通知单应保持已拾取状态。
 
-以下剧情与过门设计属于后续方案。
+以下是后续剧情分支与资源管理方案。
 
 ### 剧情、空间与演出
 
@@ -114,7 +118,7 @@ flowchart TD
 
 当前样例用 Godot 自定义 Resource 保存每个节点的运行配置，以 `K19-XXX` 关联 [Story.md](Story.md)。剧情文档维护叙事与候选路线，运行配置维护具体场景、锚点和动作。沿用 [NodeSchema.md](NodeSchema.md) 的约定，编号不决定顺序，`inferred` 路线待确认，`condition: null` 不能触发自动跳转。
 
-### 用同一条走廊验证复用
+### 用生活舱验证场景复用
 
 | 节点 | 白盒与交互提案 | 视觉输入提案 |
 |---|---|---|
@@ -124,11 +128,11 @@ flowchart TD
 
 配图顺序只记录画板排布。初始帧需明确绑定到某次生成的起点，参考图可用于人工对照。模型能否在生成中途接受另一张参考图，需要单独验证。没有独立配图的节点可延续当前画面，具体按演出决定。
 
-### 过门与分支（待实现）
+### 剧情分支与动态回收（待实现）
 
 1. 进入当前段时，加载必要的碰撞、交互代理与演出，按候选路线预载资源。
 2. 玩家触发出口时，先检查门锁和剧情条件。只有明确约定的事件才能锁定选择。一次交互只启动一次切换。
-3. 下一段准备就绪后，同步切换玩家位置、碰撞、事件和视觉输入。如果要求连续穿越，需先对齐出口与下一段入口，并在跨过门槛前准备好两侧碰撞。
+3. 延用白盒的门槛拼接和双向通行。在开门前准备好两侧碰撞与目标画面，跨门时同步剧情状态与模型输入。
 4. 离开后取消旧段事件与未完成的演出。允许回头时保留必要的物件和交互状态，再按往返规则回收。
 
 [006 无线电失联](Story.md#k19-006)最能说明为什么要分开处理空间连接与剧情选择。若允许玩家回到指挥室查看设备，跨门只改变位置，实际操作设备才可能锁定分支。[010 逃跑还是直面](Story.md#k19-010)则需要区分回头观察、后退和真正逃离。两处判定均未定稿。
@@ -166,7 +170,7 @@ flowchart TD
 | Overlay | 半透明叠加模型画面与白盒，检查门框、墙角和交互点偏差。 |
 | Split View | 并排查看两路画面。尽量使用与返回帧对应时刻的白盒相机，避免把延迟误判为空间漂移。 |
 
-## 5. 门与走廊切换
+## 5. 开门与场景切换
 
 **优先验证方案 A。** 2026-12-13 记录的前期实测中，团队用单张提示图和提示词控制 LingBot，注册开门事件后门能正常打开，但门后延续了原提示图的环境。此次结果只确认了开门动作可触发。能否指定门后的目的地仍待验证。具体模型版本、调用参数和录屏待补。
 
@@ -183,6 +187,6 @@ flowchart TD
 3. 开门后先停在原地。检查门框外侧的病房是否稳定、门洞内是否随第二张图出现相应的床铺或控制台。记录整幅画面提前变换、门后仍是病房、两组目的地相同等失败情形。
 4. 通过静止测试后再侧移、跨过门槛、回头。分别记录门框遮挡、目的地连续性、跨门时的画面跳变和延迟。自由退回前一段是否属于最终玩法仍待决定。
 
-建议第一轮只做两段走廊、一扇门、一个可交互物。先用静态图检查图层与切换，再接实时推理重走同一路线。验收时检查分支只触发一次、旧帧不串入新段、切换时不穿墙、前景与 UI 不随推理卡住。按课程要求连续交互至少两分钟，并分别记录游戏帧率和模型出帧率。
+建议第一轮只做医院和生活舱、一扇门、一个可交互物。先用静态图检查图层与切换，再接实时推理重走同一路线。验收时检查分支只触发一次、旧帧不串入新段、切换时不穿墙、前景与 UI 不随推理卡住。按课程要求连续交互至少两分钟，并分别记录游戏帧率和模型出帧率。
 
 后续确认方案时，将结论移到对应章节，写明影响的节点和验证结果，更新页首日期。剧情路线变动同步维护 [剧情节点](Story.md)与[路线图](StoryGraph.md)。

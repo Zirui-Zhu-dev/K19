@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" path="res://Levels/Props/Case.tscn" id="3_prop"]
 [ext_resource type="Texture2D" uid="uid://bxf5rnd1wilc0" path="res://img/K19-005_01.jpeg" id="4_initial"]
 [ext_resource type="Texture2D" uid="uid://juggl5n20ri7" path="res://img/K19-005_02.jpeg" id="5_ref"]
-
 [ext_resource type="PackedScene" path="res://Levels/Templates/RestCabin.tscn" id="6_room"]
 
 [sub_resource type="Resource" id="Spawn"]

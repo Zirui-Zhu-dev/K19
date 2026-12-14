@@ -6,6 +6,7 @@ public partial class LevelDefinition : Resource
 {
     [Export] public string Id { get; set; } = "";
     [Export] public string DisplayName { get; set; } = "";
+    [Export] public string NextLevelId { get; set; } = "";
     [Export] public PackedScene LevelScene { get; set; }
     [Export] public Array<LevelSpawn> Spawns { get; set; } = new();
 

@@ -1,14 +1,13 @@
 [gd_scene format=3 uid="uid://c45s63w807lc3"]
 
-[ext_resource type="PackedScene" path="res://Interaction/InteractionHud.tscn" id="9_hud"]
 [ext_resource type="Script" uid="uid://dj2wxurg8jwny" path="res://Scenes/Main.cs" id="1_main"]
 [ext_resource type="PackedScene" path="res://Scenes/FirstPersonPlayer.tscn" id="2_player"]
 [ext_resource type="Script" uid="uid://bvjsfifdeacl7" path="res://Levels/LevelManager.cs" id="3_manager"]
 [ext_resource type="Script" uid="uid://lxhulkcmqss7" path="res://Levels/LevelDefinition.cs" id="4_def"]
 [ext_resource type="Resource" uid="uid://imh52iw6s4bj" path="res://Levels/Definitions/K19-001.tres" id="5_hospital"]
 [ext_resource type="Resource" uid="uid://bj5kbny5aoxpm" path="res://Levels/Definitions/K19-002.tres" id="6_cabin"]
-[ext_resource type="Resource" path="res://Levels/Definitions/Transit.tres" id="7_transit"]
 [ext_resource type="PackedScene" path="res://Levels/LevelDebug.tscn" id="8_debug"]
+[ext_resource type="PackedScene" path="res://Interaction/InteractionHud.tscn" id="9_hud"]
 
 [sub_resource type="Environment" id="Ambient"]
 background_mode = 1
@@ -29,8 +28,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 2.5)
 
 [node name="LevelManager" type="Node3D" parent="." unique_id=1248399663]
 script = ExtResource("3_manager")
-Levels = Array[ExtResource("4_def")]([ExtResource("5_hospital"), ExtResource("7_transit"), ExtResource("6_cabin")])
+Levels = Array[ExtResource("4_def")]([ExtResource("5_hospital"), ExtResource("6_cabin")])
+
+[node name="PreviewRoot" type="Node3D" parent="LevelManager" unique_id=1889222741]
+
+[node name="RuntimeRoot" type="Node3D" parent="LevelManager" unique_id=279113172]
 
 [node name="LevelDebug" parent="." unique_id=68545197 instance=ExtResource("8_debug")]
+visible = true
 
-[node name="InteractionHud" parent="." instance=ExtResource("9_hud")]
+[node name="InteractionHud" parent="." unique_id=127475189 instance=ExtResource("9_hud")]

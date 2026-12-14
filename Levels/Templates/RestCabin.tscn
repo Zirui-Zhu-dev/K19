@@ -63,21 +63,11 @@ mesh = SubResource("PortTrim_0")
 position = Vector3(1.93, 1.1, 0)
 mesh = SubResource("PortStripe_1")
 
-[node name="Ends" type="Node3D" parent="."]
-
-[node name="Forward" instance=ExtResource("Bulkhead") parent="Ends"]
-position = Vector3(0, 0, -4.5)
-
-[node name="Aft" instance=ExtResource("Bulkhead") parent="Ends"]
+[node name="EntrySocket" type="Marker3D" parent="."]
 position = Vector3(0, 0, 4.5)
-rotation = Vector3(0, 3.141592653589793, 0)
 
-[node name="BayNumber" type="Label3D" parent="Ends"]
-position = Vector3(0, 2.58, -4.4)
-text = "CREW"
-font_size = 64
-pixel_size = 0.0038
-modulate = Color(0.96,0.92,0.76,1)
+[node name="Cap" parent="EntrySocket" instance=ExtResource("Bulkhead")]
+rotation = Vector3(0, 3.14159265, 0)
 
 [node name="Structure" type="Node3D" parent="."]
 
@@ -164,6 +154,16 @@ position = Vector3(0, 0.02, 3.5)
 
 [node name="Exit" type="Marker3D" parent="."]
 position = Vector3(0, 0, -4.5)
+
+[node name="Forward" parent="Exit" instance=ExtResource("Bulkhead")]
+
+[node name="BayNumber" type="Label3D" parent="Exit"]
+position = Vector3(0, 2.58, 0.1)
+text = "CREW"
+font_size = 64
+pixel_size = 0.0038
+modulate = Color(0.96,0.92,0.76,1)
+
 
 [node name="SpawnPoints" type="Node3D" parent="."]
 

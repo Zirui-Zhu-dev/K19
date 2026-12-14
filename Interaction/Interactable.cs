@@ -26,7 +26,8 @@ public partial class Interactable : Area3D
     }
 
     private InteractionController _inside;
-    public bool Available => Enabled && !string.IsNullOrWhiteSpace(Id) &&
+    internal bool RoomActive { get; set; } = true;
+    public bool Available => RoomActive && Enabled && !string.IsNullOrWhiteSpace(Id) &&
         IsInsideTree() && !IsQueuedForDeletion();
 
     public override void _Ready()

@@ -20,11 +20,11 @@ public partial class Main : Node3D
         _hud = GetNode<InteractionHud>("InteractionHud");
         var controller = GetNode<InteractionController>("Player/InteractionController");
         controller.PromptChanged += _hud.SetPrompt;
-        _levels.LevelChanged += RestoreInteractions;
-        RestoreInteractions(_levels.Current?.Id);
+        _levels.LayoutLoaded += RestoreInteractions;
+        RestoreInteractions();
     }
 
-    private void RestoreInteractions(string levelId)
+    private void RestoreInteractions()
     {
         _hud.Clear();
         foreach (var node in _levels.FindChildren("*", "Area3D", true, false))
