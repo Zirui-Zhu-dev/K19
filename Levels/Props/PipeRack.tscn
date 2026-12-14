@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Enamel.tres" id="Enamel"]
+[ext_resource type="Material" path="res://Levels/Materials/Steel.tres" id="Steel"]
+[ext_resource type="Material" path="res://Levels/Materials/Red.tres" id="Red"]
+
+[sub_resource type="CylinderMesh" id="Main_0"]
+material = ExtResource("Enamel")
+top_radius = 0.088
+bottom_radius = 0.088
+height = 3
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="MainJoint_1"]
+material = ExtResource("Steel")
+top_radius = 0.106
+bottom_radius = 0.106
+height = 0.09
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Return_2"]
+material = ExtResource("Red")
+top_radius = 0.065
+bottom_radius = 0.065
+height = 3
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="ReturnJoint_3"]
+material = ExtResource("Steel")
+top_radius = 0.083
+bottom_radius = 0.083
+height = 0.09
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Conduit_4"]
+material = ExtResource("Steel")
+top_radius = 0.039
+bottom_radius = 0.039
+height = 3
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="ConduitJoint_5"]
+material = ExtResource("Steel")
+top_radius = 0.056999999999999995
+bottom_radius = 0.056999999999999995
+height = 0.09
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="Bracket_6"]
+material = ExtResource("Steel")
+size = Vector3(0.24, 0.58, 0.06)
+
+[node name="PipeRack" type="Node3D"]
+
+[node name="Main" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.13, 0)
+rotation = Vector3(1.5707963267948966, 0, 0)
+mesh = SubResource("Main_0")
+
+[node name="MainJoint" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.13, -1.42)
+rotation = Vector3(1.5707963267948966, 0, 0)
+mesh = SubResource("MainJoint_1")
+
+[node name="Return" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.07, 0)
+rotation = Vector3(1.5707963267948966, 0, 0)
+mesh = SubResource("Return_2")
+
+[node name="ReturnJoint" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.07, -1.42)
+rotation = Vector3(1.5707963267948966, 0, 0)
+mesh = SubResource("ReturnJoint_3")
+
+[node name="Conduit" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.22, 0)
+rotation = Vector3(1.5707963267948966, 0, 0)
+mesh = SubResource("Conduit_4")
+
+[node name="ConduitJoint" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.22, -1.42)
+rotation = Vector3(1.5707963267948966, 0, 0)
+mesh = SubResource("ConduitJoint_5")
+
+[node name="Bracket" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.65)
+mesh = SubResource("Bracket_6")

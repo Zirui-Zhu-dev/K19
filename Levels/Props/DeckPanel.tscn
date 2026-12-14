@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Deck.tres" id="Deck"]
+[ext_resource type="Material" path="res://Levels/Materials/Brass.tres" id="Brass"]
+
+[sub_resource type="BoxMesh" id="Center_0"]
+material = ExtResource("Deck")
+size = Vector3(1.33, 0.02, 2.96)
+
+[sub_resource type="BoxMesh" id="LeftLine_1"]
+material = ExtResource("Brass")
+size = Vector3(0.047, 0.02, 2.96)
+
+[sub_resource type="BoxMesh" id="LeftPlate_2"]
+material = ExtResource("Deck")
+size = Vector3(1.015, 0.02, 2.96)
+
+[node name="DeckPanel" type="Node3D"]
+
+[node name="Center" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Center_0")
+
+[node name="LeftLine" type="MeshInstance3D" parent="."]
+position = Vector3(-0.7, 0, 0)
+mesh = SubResource("LeftLine_1")
+
+[node name="LeftPlate" type="MeshInstance3D" parent="."]
+position = Vector3(-1.26, 0, 0)
+mesh = SubResource("LeftPlate_2")
+
+[node name="RightLine" type="MeshInstance3D" parent="."]
+position = Vector3(0.7, 0, 0)
+mesh = SubResource("LeftLine_1")
+
+[node name="RightPlate" type="MeshInstance3D" parent="."]
+position = Vector3(1.26, 0, 0)
+mesh = SubResource("LeftPlate_2")

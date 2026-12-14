@@ -1,6 +1,6 @@
 # K19 游戏技术设计
 
-更新于 2026-12-13 · CSC5055 Computer Graphics · AI Option
+更新于 2026-12-14 · CSC5055 Computer Graphics · AI Option
 
 [剧情节点](Story.md) · [剧情路线](StoryGraph.md) · [节点字段约定](NodeSchema.md) · [Figma 剧情板](https://www.figma.com/design/F1OquRPFNYCtekTPQgyYWB/Projects-Design?node-id=79-39)
 
@@ -10,34 +10,96 @@
 
 | 状态 | 内容 |
 |---|---|
-| 已实现 | Godot 4.7.1 .NET、C#、Forward+。主场景加载独立的玩家和测试舱，支持 WASD、鼠标环视、重力与碰撞。已做无窗口输入与碰撞测试，实际画面和手感待验收。 |
+| 已实现 | Godot 4.7.1 .NET、C#、Forward+。第一人称玩家、病房、潜艇走廊、休息舱三个独立场景、关卡配置、锚点生成、即时切换与回收、编辑器预览、运行时调试、距离交互、物品拾取和自动剧情事件。 |
 | 已确定的方向 | 以走廊和门组织大部分空间。剧情可以换用不同走廊，也可以复用同一模板并修改参数。保留三维白盒，使用节点图片作为初始帧或视觉参考，手部用二维序列帧。 |
-| 待实现的提案 | 下文的关卡配置、生成与回收、演出、帧传输、画面合成和调试模式。组件名表示职责，可随原型调整。 |
+| 待实现的提案 | 剧情条件、门与空间过渡、演出、实时帧传输、合成和多视图对照。组件名表示职责，可随原型调整。 |
 | 待决定或实测 | 门后空间是否连续可见、往返规则、演出时的控制权、模型支持的控制输入与重置方式。 |
 
-工程入口为 [Main.tscn](../Scenes/Main.tscn)。[玩家场景](../Scenes/FirstPersonPlayer.tscn)与[测试舱](../Scenes/WalkTest.tscn)可独立替换。[当前控制器](../Scenes/FirstPersonPlayer.cs)默认速度 3.2 m/s，眼高 1.65 m，垂直视角限制为 ±85°。Esc 释放鼠标并暂停行走，左键重新捕获。
+工程入口为 [Main.tscn](../Scenes/Main.tscn)。[玩家场景](../Scenes/FirstPersonPlayer.tscn)常驻，[旧测试舱](../Scenes/WalkTest.tscn)作为独立参考保留。[当前控制器](../Scenes/FirstPersonPlayer.cs)默认速度 3.2 m/s，眼高 1.65 m，垂直视角限制为 ±85°。Esc 释放鼠标并暂停行走，左键重新捕获。
 
 ## 2. 一段走廊如何运行
 
 ```mermaid
 flowchart TD
-    Story[剧情状态与已确认的选择] --> Config[节点配置]
-    Config --> Level[白盒模板、参数、生成点]
-    Config --> Visual[初始帧与参考图]
-    Input[玩家输入] --> Physics[Godot 移动与碰撞]
-    Level --> Physics
-    Physics --> Events[交互与演出]
-    Events --> Story
-    Physics -->|实际相机运动| Adapter[模型输入适配]
-    Visual --> Adapter
-    Adapter --> Model[LingBot 推理]
-    Model --> Buffer[异步帧缓冲]
-    Physics --> Whitebox[白盒视图]
-    Whitebox --> Output[背景选择与合成]
-    Buffer --> Output
-    Events --> FG[手部、前景道具、UI]
-    FG --> Output
+	Story[剧情状态与已确认的选择] --> Config[节点配置]
+	Config --> Level[白盒模板、参数、生成点]
+	Config --> Visual[初始帧与参考图]
+	Input[玩家输入] --> Physics[Godot 移动与碰撞]
+	Level --> Physics
+	Physics --> Events[交互与演出]
+	Events --> Story
+	Physics -->|实际相机运动| Adapter[模型输入适配]
+	Visual --> Adapter
+	Adapter --> Model[LingBot 推理]
+	Model --> Buffer[异步帧缓冲]
+	Physics --> Whitebox[白盒视图]
+	Whitebox --> Output[背景选择与合成]
+	Buffer --> Output
+	Events --> FG[手部、前景道具、UI]
+	FG --> Output
 ```
+
+### 已实现的关卡工作流 · 2026-12-14
+
+在 [Main.tscn](../Scenes/Main.tscn) 中，Player、WorldEnvironment、LevelManager 和 LevelDebug 常驻。运行时只激活一段关卡。[LevelManager](../Levels/LevelManager.cs) 按 ID 或调试索引加载配置，生成完整候选场景，检查锚点并放好道具，成功后再替换旧关卡。旧场景先移出场景树，随后由 Godot 释放。玩家移到 Entrance，清空速度与相机俯仰，朝向取自入口，最后发送 `LevelChanged(id)`。
+
+#### 场景编辑与预览
+
+**固定布局在场景树里编辑，剧情差异由配置控制。** 直接打开下表的模板即可查看和移动几何、碰撞、灯具及固定物件。三个模板均为普通 Godot 场景，不依赖代码生成房间。旧的 Corridor.cs 和长宽高生成参数已移除。
+
+| 索引与配置 | 直接编辑的场景 | 内容 |
+|---|---|---|
+| 0 · [K19-001](../Levels/Definitions/K19-001.tres) | [Hospital](../Levels/Templates/Hospital.tscn) | 医院病房。独立木门、床与书桌。运行配置在 Desk 生成文档。 |
+| 1 · [DEV-TRANSIT](../Levels/Definitions/Transit.tres) | [Corridor](../Levels/Templates/Corridor.tscn) | 12 m 潜艇走廊。管线、肋架、储物柜与箱子。仅用于空间测试，未指定剧情或初始图。 |
+| 2 · [K19-002](../Levels/Definitions/K19-002.tres) | [RestCabin](../Levels/Templates/RestCabin.tscn) | 9 m 休息舱，剧情中称生活舱。两侧共六组双层床，LeftFar 生成箱子。 |
+
+1. 编辑布局时双击模板。潜艇场景中的 Shell 是墙、顶和地面，Ends 是两端舱壁，Structure、Deck、Utilities、Furniture 分别放肋架、地板、灯和管线、固定陈设。将 [Props](../Levels/Props) 里的场景拖入对应分组即可复用。修改源 Prefab 会影响所有实例，调整单个实例的位置只影响当前布局。
+2. 检查整关时用 Godot 4.7.1 .NET 编译 C#，打开 [Main.tscn](../Scenes/Main.tscn)，选中 LevelManager。Preview Index 控制编辑器预览，Start Index 控制 F5 出生关卡。索引从 0 开始。运行时 F1 打开调试面板。
+3. 在 Levels 数组中展开配置，或打开对应的 `.tres`。工具脚本每 0.2 秒检查变体与生成点配置。修改模板或道具后先保存，再点 Refresh preview。Main 的临时预览不保存，玩家位置只在运行时重设。加载失败时看 LevelManager 警告，上一段有效空间会保留。
+4. [K19-005](../Levels/Definitions/K19-005.tres) 作为可选变体保留，不占默认三个位置。把它加入 Levels 数组即可测试同一休息舱的警报灯光、RightNear 箱子和另一组图片。Emergency 只修改当前实例中属于 `cabin_lights` 组的 OmniLight3D 颜色。
+
+#### 模块与关卡约定
+
+- [医院门](../Levels/Props/HospitalDoor.tscn)和[潜艇舱门](../Levels/Props/Hatch.tscn)以门槛中心为原点，Leaf 独立包含门扇和碰撞，旋转轴在左侧。舱门由[舱壁](../Levels/Props/Bulkhead.tscn)实例化。门洞净宽 1.3 m、高 2.2 m。目前门固定关闭，未绑定交互、动画或剧情。
+- [双层床](../Levels/Props/Bunk.tscn)、[柜子](../Levels/Props/Locker.tscn)、[管组](../Levels/Props/PipeRack.tscn)、[灯](../Levels/Props/CabinLight.tscn)、[肋架](../Levels/Props/Frame.tscn)与[地板](../Levels/Props/DeckPanel.tscn)均可单独编辑。管组和地板按 3 m 间距摆放。共用材质放在 [Materials](../Levels/Materials)。
+- 新布局复制一个模板，保留 Node3D 根节点和直属 Entrance、Exit 两个 Marker3D 及 SpawnPoints 容器。入口局部 −Z 为初始视线方向。Exit 只标记出口。复制一份配置，设置唯一 Id，把模板拖入 Level Scene，再将配置加入 Main 的 Levels 数组。正式调用用 `LoadLevel("K19-002")`，数组顺序只用于调试。
+- [LevelSpawn](../Levels/LevelSpawn.cs) 的 Prefab 接受以 Node3D 为根的 PackedScene。Anchor 填 SpawnPoints 下直属 Marker3D 的名称，区分大小写。Offset 是相对锚点的局部位置，Yaw Degrees 以度为单位。布置后检查碰撞是否侵入出生点或走道。
+- [LevelDefinition](../Levels/LevelDefinition.cs) 的 Initial Image 和 Reference Images 保存纹理引用。调试面板只显示初始帧缩略图。目前没有启动推理服务，门和箱子保留白盒碰撞，医院文档支持拾取。
+
+#### 运行时调试与验收
+
+| 操作 | 结果 |
+|---|---|
+| F1 | 开关[调试面板](../Levels/LevelDebug.tscn)，查看 ID、模板、坐标、朝向与初始帧。 |
+| Page Up / Page Down | 循环切换上一段或下一段测试关卡。 |
+| R | 重建当前关卡并回到入口。 |
+| Esc → 下拉列表 → 点击面板外 | 释放鼠标、选择关卡、重新捕获鼠标。 |
+
+2026-12-14 用 Godot 4.7.1 .NET 验证三个模板的编辑器预览和警报灯切换。运行时验证三个默认配置与 005 变体的出生落地、前进、门扇阻挡和门洞通行检测。连续切换 30 次，玩家实例不变且只保留一个关卡实例。已用 Forward+ 检查三个默认场景的画面。
+
+### 距离交互 · 已实现
+
+[Interactable.tscn](../Interaction/Interactable.tscn) 是可拖入任意场景的 Area3D。它只检测玩家胶囊与球形区域是否重叠，不产生物理阻挡，不检查朝向、射线或遮挡。隔墙也可能命中，布置时不要让球体伸入相邻通道。玩家位于物理层 2，仍与第 1 层环境碰撞。交互区域位于第 3 层，只监听第 2 层。
+
+#### 配置一个交互点
+
+1. 把 Interactable 拖到物件下或直接放进关卡。调整节点位置和 Radius。每个实例独立设置半径，单位为米。实际触发距离还包含玩家胶囊的半径。不要缩放父节点来改变交互范围。
+2. 填写全局唯一且稳定的 Id。留空会忽略此区域。Enabled 控制当前是否可用。One Shot 默认开启，触发后禁用当前实例。
+3. 设置 Mode 和 Prompt。Manual 模式在靠近时显示 E 键提示，按 E 触发。多个手动目标重叠时，[控制器](../Interaction/InteractionController.cs)选择距离玩家原点最近的区域中心。Esc 释放鼠标后暂停手动交互。Automatic 模式自动触发，关闭 One Shot 时需离开再进入才能重复触发。自动剧情区的 Prompt 用作反馈字幕，可留空。
+4. 在 Godot 的信号面板连接区域的 `Interacted()`，或在 C# 里订阅 `area.Interacted += HandleInteraction`。玩家节点下的 InteractionController 还会发送 `Triggered(id)` 和 `PromptChanged(text)`。交互检测不负责切换关卡。
+
+#### 物品与事件
+
+| 示例 | 使用方式 | 状态查询 |
+|---|---|---|
+| [医院文档](../Levels/Props/Document.tscn) | 根节点挂 [Pickup.cs](../Interaction/Pickup.cs)，设置 Item Name，直接子节点放一个手动交互区域。按 E 后隐藏物件，记录 ID，发送 `ItemCollected`。 | `HasItem("hospital.medical_notice")` |
+| [走廊中段](../Levels/Templates/Corridor.tscn) 的 Midpoint | 无模型的自动交互区域，进入后发送 `StoryEventReached`，显示一条测试字幕。未绑定音效或剧情跳转。 | `HasStoryEvent("transit.midpoint")` |
+
+[Main.cs](../Scenes/Main.cs) 在关卡装载后连接物品与自动区域信号。[HUD](../Interaction/InteractionHud.tscn) 显示提示与 2.5 秒反馈。拾取记录与一次性剧情事件保存在本次游戏内，切关与 R 重载都保留，重启游戏清空。普通手动交互的 One Shot 只对当前实例有效。尚无背包界面、文档阅读或磁盘存档。
+
+验收时从医院靠近书桌，背向桌子按 E 仍能取得通知单。切到走廊，穿过中段后折返不会重复显示一次性字幕。回到医院后通知单不再出现。
+
+以下剧情与过门设计属于后续方案。
 
 ### 剧情、空间与演出
 
@@ -46,23 +108,23 @@ flowchart TD
 | 职责 | 建议实现 | 需要保证的行为 |
 |---|---|---|
 | 剧情推进 | Story Director | 持有当前节点、已完成交互与分支选择。按条件选择后继，结局停止推进。 |
-| 关卡管理 | Level Manager | 实例化白盒，应用尺寸与环境参数，准备出口，切换后回收旧实例。玩家与相机常驻。 |
+| 关卡管理 | Level Manager | 实例化白盒，应用环境参数，准备出口，切换后回收旧实例。玩家与相机常驻。 |
 | 物件生成 | PackedScene + Marker3D | 按命名锚点和局部偏移放置物品、NPC 代理、触发区与特效。缺少锚点时报出节点 ID 和锚点名。 |
 | 演出控制 | 事件与动作序列 | 接收进入、靠近、交互、动画结束等事件，驱动手部、音效、字幕和门锁。明确能否重复、何时完成、退出时如何取消。 |
 
-建议先用 Godot 自定义 Resource 保存每个节点的运行配置，以 `K19-XXX` 关联 [Story.md](Story.md)。剧情文档维护叙事与候选路线，运行配置维护具体场景、锚点和动作。沿用 [NodeSchema.md](NodeSchema.md) 的约定，编号不决定顺序，`inferred` 路线待确认，`condition: null` 不能触发自动跳转。
+当前样例用 Godot 自定义 Resource 保存每个节点的运行配置，以 `K19-XXX` 关联 [Story.md](Story.md)。剧情文档维护叙事与候选路线，运行配置维护具体场景、锚点和动作。沿用 [NodeSchema.md](NodeSchema.md) 的约定，编号不决定顺序，`inferred` 路线待确认，`condition: null` 不能触发自动跳转。
 
 ### 用同一条走廊验证复用
 
 | 节点 | 白盒与交互提案 | 视觉输入提案 |
 |---|---|---|
 | [001 医院醒来](Story.md#k19-001) | 床边出生，桌面放置可阅读道具。门外观变化与开门分为两个事件。 | [病房](../img/K19-001_01.jpeg)作为初始帧，[舱门出现](../img/K19-001_02.jpeg)作为变化参考。 |
-| [002 生活舱](Story.md#k19-002) | 标准走廊，设置入口、出口、可行走宽度和床铺阻挡。 | [正常生活舱](../img/K19-002_01.jpeg) |
+| [002 生活舱](Story.md#k19-002) | 休息舱使用双层床阻挡，保留中间通道。 | [正常生活舱](../img/K19-002_01.jpeg) |
 | [005 主冷却系统破裂](Story.md#k19-005) | 生活舱段复用 002 的几何，增加士兵代理和警报。后续换舱时机待定。 | [事故生活舱](../img/K19-005_01.jpeg)和[反应堆舱](../img/K19-005_02.jpeg)分别对应不同环境。 |
 
 配图顺序只记录画板排布。初始帧需明确绑定到某次生成的起点，参考图可用于人工对照。模型能否在生成中途接受另一张参考图，需要单独验证。没有独立配图的节点可延续当前画面，具体按演出决定。
 
-### 过门与分支
+### 过门与分支（待实现）
 
 1. 进入当前段时，加载必要的碰撞、交互代理与演出，按候选路线预载资源。
 2. 玩家触发出口时，先检查门锁和剧情条件。只有明确约定的事件才能锁定选择。一次交互只启动一次切换。

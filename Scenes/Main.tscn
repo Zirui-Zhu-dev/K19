@@ -1,13 +1,36 @@
 [gd_scene format=3 uid="uid://c45s63w807lc3"]
 
+[ext_resource type="PackedScene" path="res://Interaction/InteractionHud.tscn" id="9_hud"]
 [ext_resource type="Script" uid="uid://dj2wxurg8jwny" path="res://Scenes/Main.cs" id="1_main"]
 [ext_resource type="PackedScene" path="res://Scenes/FirstPersonPlayer.tscn" id="2_player"]
-[ext_resource type="PackedScene" uid="uid://b6x4xrxk3hagg" path="res://Scenes/WalkTest.tscn" id="3_room"]
+[ext_resource type="Script" uid="uid://bvjsfifdeacl7" path="res://Levels/LevelManager.cs" id="3_manager"]
+[ext_resource type="Script" uid="uid://lxhulkcmqss7" path="res://Levels/LevelDefinition.cs" id="4_def"]
+[ext_resource type="Resource" uid="uid://imh52iw6s4bj" path="res://Levels/Definitions/K19-001.tres" id="5_hospital"]
+[ext_resource type="Resource" uid="uid://bj5kbny5aoxpm" path="res://Levels/Definitions/K19-002.tres" id="6_cabin"]
+[ext_resource type="Resource" path="res://Levels/Definitions/Transit.tres" id="7_transit"]
+[ext_resource type="PackedScene" path="res://Levels/LevelDebug.tscn" id="8_debug"]
+
+[sub_resource type="Environment" id="Ambient"]
+background_mode = 1
+background_color = Color(0.25, 0.32, 0.36, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.82, 0.9, 1, 1)
+ambient_light_energy = 0.48
+ssao_enabled = true
 
 [node name="Main" type="Node3D" unique_id=2127792419]
 script = ExtResource("1_main")
 
-[node name="WalkTest" parent="." unique_id=685933281 instance=ExtResource("3_room")]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=519506558]
+environment = SubResource("Ambient")
 
 [node name="Player" parent="." unique_id=1259628101 instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 2.5)
+
+[node name="LevelManager" type="Node3D" parent="." unique_id=1248399663]
+script = ExtResource("3_manager")
+Levels = Array[ExtResource("4_def")]([ExtResource("5_hospital"), ExtResource("7_transit"), ExtResource("6_cabin")])
+
+[node name="LevelDebug" parent="." unique_id=68545197 instance=ExtResource("8_debug")]
+
+[node name="InteractionHud" parent="." instance=ExtResource("9_hud")]

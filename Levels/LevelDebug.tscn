@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Levels/LevelDebug.cs" id="1_debug"]
+
+[sub_resource type="StyleBoxFlat" id="Frame"]
+bg_color = Color(0.045, 0.082, 0.11, 0.96)
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 14.0
+content_margin_bottom = 14.0
+border_width_top = 3
+border_color = Color(0.29, 0.83, 0.73, 1)
+
+[node name="LevelDebug" type="CanvasLayer"]
+layer = 20
+visible = false
+script = ExtResource("1_debug")
+
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = 20.0
+offset_top = 20.0
+theme_override_styles/panel = SubResource("Frame")
+
+[node name="Stack" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="Panel/Stack"]
+layout_mode = 2
+text = "K19    /    LEVEL INSPECTOR"
+theme_override_colors/font_color = Color(0.45, 0.92, 0.81, 1)
+
+[node name="Selector" type="OptionButton" parent="Panel/Stack"]
+layout_mode = 2
+focus_mode = 0
+
+[node name="Template" type="Label" parent="Panel/Stack"]
+layout_mode = 2
+
+[node name="Pose" type="Label" parent="Panel/Stack"]
+layout_mode = 2
+
+[node name="InitialImage" type="TextureRect" parent="Panel/Stack"]
+layout_mode = 2
+custom_minimum_size = Vector2(288, 162)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Help" type="Label" parent="Panel/Stack"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "PgUp / PgDn   切换     R   重载\nEsc   释放鼠标     F1   显示 / 隐藏"

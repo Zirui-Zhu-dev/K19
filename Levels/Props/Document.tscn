@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Interaction/Interactable.tscn" id="1_area"]
+[ext_resource type="Script" path="res://Interaction/Pickup.cs" id="2_pickup"]
+
+[sub_resource type="BoxMesh" id="Paper"]
+size = Vector3(0.21, 0.01, 0.297)
+
+[node name="Document" type="Node3D"]
+script = ExtResource("2_pickup")
+ItemName = "病危通知单"
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.006, 0)
+mesh = SubResource("Paper")
+
+[node name="Interactable" parent="." instance=ExtResource("1_area")]
+Id = "hospital.medical_notice"
+Prompt = "拾取病危通知单"
+Radius = 1.35

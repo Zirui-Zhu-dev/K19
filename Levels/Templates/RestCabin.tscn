@@ -1,0 +1,183 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Steel.tres" id="Steel"]
+[ext_resource type="Material" path="res://Levels/Materials/Hull.tres" id="Hull"]
+[ext_resource type="Material" path="res://Levels/Materials/Enamel.tres" id="Enamel"]
+[ext_resource type="Material" path="res://Levels/Materials/Brass.tres" id="Brass"]
+[ext_resource type="PackedScene" path="res://Levels/Props/Bulkhead.tscn" id="Bulkhead"]
+[ext_resource type="PackedScene" path="res://Levels/Props/Frame.tscn" id="Frame"]
+[ext_resource type="PackedScene" path="res://Levels/Props/DeckPanel.tscn" id="DeckPanel"]
+[ext_resource type="PackedScene" path="res://Levels/Props/CabinLight.tscn" id="CabinLight"]
+[ext_resource type="PackedScene" path="res://Levels/Props/PipeRack.tscn" id="PipeRack"]
+[ext_resource type="PackedScene" path="res://Levels/Props/Bunk.tscn" id="Bunk"]
+
+[sub_resource type="BoxMesh" id="PortTrim_0"]
+material = ExtResource("Enamel")
+size = Vector3(0.035, 1.04, 9)
+
+[sub_resource type="BoxMesh" id="PortStripe_1"]
+material = ExtResource("Brass")
+size = Vector3(0.03, 0.04, 9)
+
+[node name="RestCabin" type="Node3D"]
+
+[node name="Shell" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Shell"]
+position = Vector3(0, -0.1, 0)
+size = Vector3(3.9, 0.2, 9)
+material = ExtResource("Steel")
+use_collision = true
+
+[node name="Ceiling" type="CSGBox3D" parent="Shell"]
+position = Vector3(0, 3.1, 0)
+size = Vector3(3.9, 0.2, 9)
+material = ExtResource("Hull")
+use_collision = true
+
+[node name="Port" type="CSGBox3D" parent="Shell"]
+position = Vector3(-2.05, 1.5, 0)
+size = Vector3(0.2, 3, 9)
+material = ExtResource("Hull")
+use_collision = true
+
+[node name="PortTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-1.94, 0.52, 0)
+mesh = SubResource("PortTrim_0")
+
+[node name="PortStripe" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-1.93, 1.1, 0)
+mesh = SubResource("PortStripe_1")
+
+[node name="Starboard" type="CSGBox3D" parent="Shell"]
+position = Vector3(2.05, 1.5, 0)
+size = Vector3(0.2, 3, 9)
+material = ExtResource("Hull")
+use_collision = true
+
+[node name="StarboardTrim" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.94, 0.52, 0)
+mesh = SubResource("PortTrim_0")
+
+[node name="StarboardStripe" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.93, 1.1, 0)
+mesh = SubResource("PortStripe_1")
+
+[node name="Ends" type="Node3D" parent="."]
+
+[node name="Forward" instance=ExtResource("Bulkhead") parent="Ends"]
+position = Vector3(0, 0, -4.5)
+
+[node name="Aft" instance=ExtResource("Bulkhead") parent="Ends"]
+position = Vector3(0, 0, 4.5)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="BayNumber" type="Label3D" parent="Ends"]
+position = Vector3(0, 2.58, -4.4)
+text = "CREW"
+font_size = 64
+pixel_size = 0.0038
+modulate = Color(0.96,0.92,0.76,1)
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="Frame1" instance=ExtResource("Frame") parent="Structure"]
+position = Vector3(0, 0, 1.5)
+
+[node name="Frame2" instance=ExtResource("Frame") parent="Structure"]
+position = Vector3(0, 0, -1.5)
+
+[node name="Deck" type="Node3D" parent="."]
+
+[node name="Panel1" instance=ExtResource("DeckPanel") parent="Deck"]
+position = Vector3(0, 0, 3)
+
+[node name="Panel2" instance=ExtResource("DeckPanel") parent="Deck"]
+position = Vector3(0, 0, 0)
+
+[node name="Panel3" instance=ExtResource("DeckPanel") parent="Deck"]
+position = Vector3(0, 0, -3)
+
+[node name="Utilities" type="Node3D" parent="."]
+
+[node name="Lamp1" instance=ExtResource("CabinLight") parent="Utilities"]
+position = Vector3(0, 3, 3)
+
+[node name="PortPipes1" instance=ExtResource("PipeRack") parent="Utilities"]
+position = Vector3(-0.94, 2.74, 3)
+rotation = Vector3(0, 0, -1.5707963267948966)
+
+[node name="StarboardPipes1" instance=ExtResource("PipeRack") parent="Utilities"]
+position = Vector3(0.94, 2.74, 3)
+rotation = Vector3(0, 0, 1.5707963267948966)
+
+[node name="Lamp2" instance=ExtResource("CabinLight") parent="Utilities"]
+position = Vector3(0, 3, 0)
+
+[node name="PortPipes2" instance=ExtResource("PipeRack") parent="Utilities"]
+position = Vector3(-0.94, 2.74, 0)
+rotation = Vector3(0, 0, -1.5707963267948966)
+
+[node name="StarboardPipes2" instance=ExtResource("PipeRack") parent="Utilities"]
+position = Vector3(0.94, 2.74, 0)
+rotation = Vector3(0, 0, 1.5707963267948966)
+
+[node name="Lamp3" instance=ExtResource("CabinLight") parent="Utilities"]
+position = Vector3(0, 3, -3)
+
+[node name="PortPipes3" instance=ExtResource("PipeRack") parent="Utilities"]
+position = Vector3(-0.94, 2.74, -3)
+rotation = Vector3(0, 0, -1.5707963267948966)
+
+[node name="StarboardPipes3" instance=ExtResource("PipeRack") parent="Utilities"]
+position = Vector3(0.94, 2.74, -3)
+rotation = Vector3(0, 0, 1.5707963267948966)
+
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="PortBunk1" instance=ExtResource("Bunk") parent="Furniture"]
+position = Vector3(-1.38, 0, 3)
+rotation = Vector3(0, 0, 0)
+
+[node name="PortBunk2" instance=ExtResource("Bunk") parent="Furniture"]
+position = Vector3(-1.38, 0, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="PortBunk3" instance=ExtResource("Bunk") parent="Furniture"]
+position = Vector3(-1.38, 0, -3)
+rotation = Vector3(0, 0, 0)
+
+[node name="StarboardBunk1" instance=ExtResource("Bunk") parent="Furniture"]
+position = Vector3(1.38, 0, 3)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="StarboardBunk2" instance=ExtResource("Bunk") parent="Furniture"]
+position = Vector3(1.38, 0, 0)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="StarboardBunk3" instance=ExtResource("Bunk") parent="Furniture"]
+position = Vector3(1.38, 0, -3)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Entrance" type="Marker3D" parent="."]
+position = Vector3(0, 0.02, 3.5)
+
+[node name="Exit" type="Marker3D" parent="."]
+position = Vector3(0, 0, -4.5)
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="Center" type="Marker3D" parent="SpawnPoints"]
+position = Vector3(0, 0, 0)
+
+[node name="LeftFar" type="Marker3D" parent="SpawnPoints"]
+position = Vector3(-0.94, 0, -1.5)
+
+[node name="LeftNear" type="Marker3D" parent="SpawnPoints"]
+position = Vector3(-0.94, 0, 1.5)
+
+[node name="RightFar" type="Marker3D" parent="SpawnPoints"]
+position = Vector3(0.94, 0, -1.5)
+
+[node name="RightNear" type="Marker3D" parent="SpawnPoints"]
+position = Vector3(0.94, 0, 1.5)

@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Steel.tres" id="Steel"]
+[ext_resource type="Material" path="res://Levels/Materials/Brass.tres" id="Brass"]
+
+[sub_resource type="BoxMesh" id="PortBrace_0"]
+material = ExtResource("Steel")
+size = Vector3(0.16, 0.98, 0.16)
+
+[sub_resource type="BoxMesh" id="PortBand_1"]
+material = ExtResource("Brass")
+size = Vector3(0.2, 0.095, 0.18)
+
+[sub_resource type="BoxMesh" id="Beam_2"]
+material = ExtResource("Steel")
+size = Vector3(3.9, 0.12, 0.16)
+
+[node name="Frame" type="Node3D"]
+
+[node name="Port" type="CSGBox3D" parent="."]
+position = Vector3(-1.86, 1.5, 0)
+size = Vector3(0.18, 3, 0.16)
+material = ExtResource("Steel")
+use_collision = true
+
+[node name="PortBrace" type="MeshInstance3D" parent="."]
+position = Vector3(-1.53, 2.59, 0)
+rotation = Vector3(0, 0, -0.785398)
+mesh = SubResource("PortBrace_0")
+
+[node name="PortBand" type="MeshInstance3D" parent="."]
+position = Vector3(-1.86, 1.15, 0)
+mesh = SubResource("PortBand_1")
+
+[node name="Starboard" type="CSGBox3D" parent="."]
+position = Vector3(1.86, 1.5, 0)
+size = Vector3(0.18, 3, 0.16)
+material = ExtResource("Steel")
+use_collision = true
+
+[node name="StarboardBrace" type="MeshInstance3D" parent="."]
+position = Vector3(1.53, 2.59, 0)
+rotation = Vector3(0, 0, 0.785398)
+mesh = SubResource("PortBrace_0")
+
+[node name="StarboardBand" type="MeshInstance3D" parent="."]
+position = Vector3(1.86, 1.15, 0)
+mesh = SubResource("PortBand_1")
+
+[node name="Beam" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.94, 0)
+mesh = SubResource("Beam_2")

@@ -1,0 +1,190 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Enamel.tres" id="Enamel"]
+[ext_resource type="Material" path="res://Levels/Materials/Steel.tres" id="Steel"]
+[ext_resource type="Material" path="res://Levels/Materials/Cotton.tres" id="Cotton"]
+[ext_resource type="Material" path="res://Levels/Materials/Wool.tres" id="Wool"]
+[ext_resource type="Material" path="res://Levels/Materials/Brass.tres" id="Brass"]
+
+[sub_resource type="CylinderMesh" id="Post0_0"]
+material = ExtResource("Steel")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 2.2
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="Frame_1"]
+material = ExtResource("Steel")
+size = Vector3(0.91, 0.095, 2.1)
+
+[sub_resource type="BoxMesh" id="Mattress_2"]
+material = ExtResource("Cotton")
+size = Vector3(0.84, 0.14, 2.02)
+
+[sub_resource type="BoxMesh" id="Cover_3"]
+material = ExtResource("Wool")
+size = Vector3(0.86, 0.08, 1.42)
+
+[sub_resource type="BoxMesh" id="Fold_4"]
+material = ExtResource("Cotton")
+size = Vector3(0.86, 0.032, 0.19)
+
+[sub_resource type="BoxMesh" id="Pillow_5"]
+material = ExtResource("Cotton")
+size = Vector3(0.6, 0.13, 0.34)
+
+[sub_resource type="CylinderMesh" id="Rail_6"]
+material = ExtResource("Steel")
+top_radius = 0.023
+bottom_radius = 0.023
+height = 1.14
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Support_7"]
+material = ExtResource("Steel")
+top_radius = 0.023
+bottom_radius = 0.023
+height = 0.36
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Left_8"]
+material = ExtResource("Brass")
+top_radius = 0.026
+bottom_radius = 0.026
+height = 1.82
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Step1_9"]
+material = ExtResource("Steel")
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.4
+radial_segments = 16
+
+[sub_resource type="BoxShape3D" id="Bounds"]
+size = Vector3(0.95, 2.2, 2.1)
+
+[node name="Bunk" type="Node3D"]
+
+[node name="StorageBase" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.18, 0)
+size = Vector3(0.84, 0.36, 2.08)
+material = ExtResource("Enamel")
+use_collision = true
+
+[node name="Post0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.42, 1.1, -0.999)
+mesh = SubResource("Post0_0")
+
+[node name="Post1" type="MeshInstance3D" parent="."]
+position = Vector3(0.42, 1.1, -0.999)
+mesh = SubResource("Post0_0")
+
+[node name="Post2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.42, 1.1, 0.999)
+mesh = SubResource("Post0_0")
+
+[node name="Post3" type="MeshInstance3D" parent="."]
+position = Vector3(0.42, 1.1, 0.999)
+mesh = SubResource("Post0_0")
+
+[node name="Lower" type="Node3D" parent="."]
+position = Vector3(0, 0.38, 0)
+
+[node name="Frame" type="MeshInstance3D" parent="Lower"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Frame_1")
+
+[node name="Mattress" type="MeshInstance3D" parent="Lower"]
+position = Vector3(0, 0.115, 0)
+mesh = SubResource("Mattress_2")
+
+[node name="Cover" type="MeshInstance3D" parent="Lower"]
+position = Vector3(0, 0.19, 0.3)
+mesh = SubResource("Cover_3")
+
+[node name="Fold" type="MeshInstance3D" parent="Lower"]
+position = Vector3(0, 0.244, -0.32)
+mesh = SubResource("Fold_4")
+
+[node name="Pillow" type="MeshInstance3D" parent="Lower"]
+position = Vector3(0, 0.244, -0.77)
+mesh = SubResource("Pillow_5")
+
+[node name="Rail" type="MeshInstance3D" parent="Lower"]
+position = Vector3(0.425, 0.35, 0.42)
+rotation = Vector3(1.5707963267948966, 0, 0)
+mesh = SubResource("Rail_6")
+
+[node name="Support" type="MeshInstance3D" parent="Lower"]
+position = Vector3(0.425, 0.18, -0.15)
+mesh = SubResource("Support_7")
+
+[node name="Upper" type="Node3D" parent="."]
+position = Vector3(0, 1.46, 0)
+
+[node name="Frame" type="MeshInstance3D" parent="Upper"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Frame_1")
+
+[node name="Mattress" type="MeshInstance3D" parent="Upper"]
+position = Vector3(0, 0.115, 0)
+mesh = SubResource("Mattress_2")
+
+[node name="Cover" type="MeshInstance3D" parent="Upper"]
+position = Vector3(0, 0.19, 0.3)
+mesh = SubResource("Cover_3")
+
+[node name="Fold" type="MeshInstance3D" parent="Upper"]
+position = Vector3(0, 0.244, -0.32)
+mesh = SubResource("Fold_4")
+
+[node name="Pillow" type="MeshInstance3D" parent="Upper"]
+position = Vector3(0, 0.244, -0.77)
+mesh = SubResource("Pillow_5")
+
+[node name="Rail" type="MeshInstance3D" parent="Upper"]
+position = Vector3(0.425, 0.35, 0.42)
+rotation = Vector3(1.5707963267948966, 0, 0)
+mesh = SubResource("Rail_6")
+
+[node name="Support" type="MeshInstance3D" parent="Upper"]
+position = Vector3(0.425, 0.18, -0.15)
+mesh = SubResource("Support_7")
+
+[node name="Ladder" type="Node3D" parent="."]
+position = Vector3(0.46, 0, 0)
+
+[node name="Left" type="MeshInstance3D" parent="Ladder"]
+position = Vector3(0, 0.91, -0.8)
+mesh = SubResource("Left_8")
+
+[node name="Right" type="MeshInstance3D" parent="Ladder"]
+position = Vector3(0, 0.91, -0.41)
+mesh = SubResource("Left_8")
+
+[node name="Step1" type="MeshInstance3D" parent="Ladder"]
+position = Vector3(0, 0.34, -0.605)
+rotation = Vector3(1.5707963267948966, 0, 0)
+mesh = SubResource("Step1_9")
+
+[node name="Step2" type="MeshInstance3D" parent="Ladder"]
+position = Vector3(0, 0.68, -0.605)
+rotation = Vector3(1.5707963267948966, 0, 0)
+mesh = SubResource("Step1_9")
+
+[node name="Step3" type="MeshInstance3D" parent="Ladder"]
+position = Vector3(0, 1.02, -0.605)
+rotation = Vector3(1.5707963267948966, 0, 0)
+mesh = SubResource("Step1_9")
+
+[node name="Step4" type="MeshInstance3D" parent="Ladder"]
+position = Vector3(0, 1.36, -0.605)
+rotation = Vector3(1.5707963267948966, 0, 0)
+mesh = SubResource("Step1_9")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Bounds" type="CollisionShape3D" parent="Body"]
+position = Vector3(0.02, 1.1, 0)
+shape = SubResource("Bounds")

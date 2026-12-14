@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Enamel.tres" id="Enamel"]
+[ext_resource type="Material" path="res://Levels/Materials/Hull.tres" id="Hull"]
+[ext_resource type="Material" path="res://Levels/Materials/Steel.tres" id="Steel"]
+[ext_resource type="Material" path="res://Levels/Materials/Brass.tres" id="Brass"]
+
+[sub_resource type="BoxMesh" id="Panel_0"]
+material = ExtResource("Hull")
+size = Vector3(0.575, 1.83, 0.04)
+
+[sub_resource type="BoxMesh" id="Vent0_1"]
+material = ExtResource("Steel")
+size = Vector3(0.39, 0.026, 0.025)
+
+[sub_resource type="BoxMesh" id="Pull_2"]
+material = ExtResource("Brass")
+size = Vector3(0.04, 0.22, 0.07)
+
+[node name="Locker" type="Node3D"]
+
+[node name="Cabinet" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.98, 0)
+size = Vector3(0.64, 1.96, 0.51)
+material = ExtResource("Enamel")
+use_collision = true
+
+[node name="Panel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1, 0.26)
+mesh = SubResource("Panel_0")
+
+[node name="Vent0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.59, 0.29)
+mesh = SubResource("Vent0_1")
+
+[node name="Vent1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.6400000000000001, 0.29)
+mesh = SubResource("Vent0_1")
+
+[node name="Vent2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.6900000000000002, 0.29)
+mesh = SubResource("Vent0_1")
+
+[node name="Vent3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.7400000000000002, 0.29)
+mesh = SubResource("Vent0_1")
+
+[node name="Pull" type="MeshInstance3D" parent="."]
+position = Vector3(0.195, 1, 0.31)
+mesh = SubResource("Pull_2")

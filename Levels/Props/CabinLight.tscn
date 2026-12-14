@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Steel.tres" id="Steel"]
+[ext_resource type="Material" path="res://Levels/Materials/Lamp.tres" id="Lamp"]
+
+[sub_resource type="BoxMesh" id="Housing_0"]
+material = ExtResource("Steel")
+size = Vector3(1.05, 0.11, 0.33)
+
+[sub_resource type="BoxMesh" id="Diffuser_1"]
+material = ExtResource("Lamp")
+size = Vector3(0.88, 0.08, 0.23)
+
+[node name="CabinLight" type="Node3D"]
+
+[node name="Housing" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.055, 0)
+mesh = SubResource("Housing_0")
+
+[node name="Diffuser" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.126, 0)
+mesh = SubResource("Diffuser_1")
+
+[node name="Light" type="OmniLight3D" parent="." groups=["cabin_lights"]]
+position = Vector3(0, -0.37, 0)
+light_color = Color(1,0.84,0.62,1)
+light_energy = 1.12
+omni_range = 5.5

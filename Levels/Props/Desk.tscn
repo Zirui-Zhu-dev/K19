@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Wood.tres" id="Wood"]
+[ext_resource type="Material" path="res://Levels/Materials/Cotton.tres" id="Cotton"]
+[ext_resource type="Material" path="res://Levels/Materials/Steel.tres" id="Steel"]
+
+[sub_resource type="BoxMesh" id="Drawer0_0"]
+material = ExtResource("Wood")
+size = Vector3(0.55, 0.21, 0.04)
+
+[sub_resource type="BoxMesh" id="Handle0_1"]
+material = ExtResource("Steel")
+size = Vector3(0.17, 0.03, 0.04)
+
+[node name="Desk" type="Node3D"]
+
+[node name="Base" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.4, 0)
+size = Vector3(1.5, 0.8, 0.85)
+material = ExtResource("Wood")
+use_collision = true
+
+[node name="Top" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.82, 0)
+size = Vector3(1.6, 0.06, 0.9)
+material = ExtResource("Cotton")
+use_collision = true
+
+[node name="Drawer0" type="MeshInstance3D" parent="."]
+position = Vector3(0.42, 0.18, 0.44)
+mesh = SubResource("Drawer0_0")
+
+[node name="Handle0" type="MeshInstance3D" parent="."]
+position = Vector3(0.42, 0.2, 0.47)
+mesh = SubResource("Handle0_1")
+
+[node name="Drawer1" type="MeshInstance3D" parent="."]
+position = Vector3(0.42, 0.42, 0.44)
+mesh = SubResource("Drawer0_0")
+
+[node name="Handle1" type="MeshInstance3D" parent="."]
+position = Vector3(0.42, 0.44, 0.47)
+mesh = SubResource("Handle0_1")
+
+[node name="Drawer2" type="MeshInstance3D" parent="."]
+position = Vector3(0.42, 0.6599999999999999, 0.44)
+mesh = SubResource("Drawer0_0")
+
+[node name="Handle2" type="MeshInstance3D" parent="."]
+position = Vector3(0.42, 0.6799999999999999, 0.47)
+mesh = SubResource("Handle0_1")
