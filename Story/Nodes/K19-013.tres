@@ -1,9 +1,29 @@
 [gd_resource type="Resource" script_class="StoryNode" format=3 uid="uid://dhy1v2fgieb2l"]
 
+[ext_resource type="Resource" path="res://Story/BlueFire.tres" id="blue_fire"]
+[ext_resource type="Texture2D" path="res://img/hand/L_Army_Blue.png" id="palm"]
 [ext_resource type="Script" uid="uid://dtbmu3gs55bmx" path="res://Story/StoryCondition.cs" id="3_g2jx0"]
 [ext_resource type="Script" uid="uid://dft5ghj65kyo1" path="res://Story/StoryAction.cs" id="action"]
 [ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="node"]
 [ext_resource type="Script" uid="uid://buhmn14hppa3a" path="res://Story/StoryRule.cs" id="rule"]
+
+[sub_resource type="Resource" id="showLeft"]
+script = ExtResource("action")
+Kind = 9
+HandTexture = ExtResource("palm")
+Seconds = 2
+
+[sub_resource type="Resource" id="reach"]
+script = ExtResource("action")
+Kind = 8
+Key = "crew.hand_returned"
+Seconds = 0.4
+
+[sub_resource type="Resource" id="lookAtHand"]
+script = ExtResource("rule")
+Trigger = 6
+Sources = PackedStringArray("crew.hand_returned")
+Actions = Array[ExtResource("action")]([SubResource("showLeft")])
 
 [sub_resource type="Resource" id="lock"]
 script = ExtResource("action")
@@ -24,7 +44,7 @@ Seconds = 2.5
 [sub_resource type="Resource" id="react0"]
 script = ExtResource("rule")
 Sources = PackedStringArray("crew.touch")
-Actions = Array[ExtResource("action")]([SubResource("react0Act0"), SubResource("react0Act1")])
+Actions = Array[ExtResource("action")]([ExtResource("blue_fire"), SubResource("reach"), SubResource("react0Act0"), SubResource("react0Act1")])
 
 [sub_resource type="Resource" id="unlock"]
 script = ExtResource("action")
@@ -49,5 +69,5 @@ Id = "K19-013"
 Title = "直面士兵 · 居住舱"
 EntryLevel = "K19-013"
 OnEnter = Array[ExtResource("action")]([SubResource("lock")])
-Reactions = Array[ExtResource("rule")]([SubResource("react0"), SubResource("unlockDoor")])
+Reactions = Array[ExtResource("rule")]([SubResource("react0"), SubResource("lookAtHand"), SubResource("unlockDoor")])
 Transitions = Array[ExtResource("rule")]([SubResource("go0")])

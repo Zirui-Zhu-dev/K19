@@ -12,6 +12,7 @@ public partial class StoryDirector : Node
     [Signal] public delegate void NodeEnteredEventHandler(string id);
     [Signal] public delegate void SequenceRequestedEventHandler(string id);
     [Signal] public delegate void LingBotEventRequestedEventHandler(string id);
+    [Signal] public delegate void LeftHandRequestedEventHandler(Texture2D texture, float seconds);
     [Signal] public delegate void SubtitleEventHandler(string text);
 
     private StoryState _state = new();
@@ -145,6 +146,9 @@ public partial class StoryDirector : Node
                     Log($"Sequence  {key}");
                     EmitSignal(SignalName.SequenceRequested, key);
                     if (action.Seconds > 0) Schedule(StoryEvent.SequenceCompleted, key, action.Seconds);
+                    break;
+                case StoryAction.Operation.ShowLeftHand:
+                    EmitSignal(SignalName.LeftHandRequested, action.HandTexture, action.Seconds);
                     break;
                 case StoryAction.Operation.StartTimer:
                     Schedule(StoryEvent.TimerElapsed, key, action.Seconds);

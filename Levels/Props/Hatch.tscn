@@ -73,6 +73,7 @@ script = ExtResource("swing")
 
 [node name="Interactable" parent="." instance=ExtResource("interaction")]
 position = Vector3(0, 1, 0)
+RightHand = 1
 Prompt = "开门"
 Enabled = false
 Radius = 1.85

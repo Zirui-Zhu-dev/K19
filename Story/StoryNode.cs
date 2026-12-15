@@ -5,11 +5,13 @@ using Godot.Collections;
 [GlobalClass]
 public partial class StoryNode : Resource
 {
+	public enum HandOutfit { Army, Hospital }
 	public enum Backdrop { Scene, Black, White }
 
 	[Export] public string Id { get; set; } = "";
 	[Export] public string Title { get; set; } = "";
 	[Export] public string EntryLevel { get; set; } = "";
+	[Export] public HandOutfit Outfit { get; set; }
 	[Export] public string ReturnVia { get; set; } = "";
 	[Export] public bool KeepPose { get; set; }
 	[Export] public Array<StoryAction> OnEnter { get; set; } = new();

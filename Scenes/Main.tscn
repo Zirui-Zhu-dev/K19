@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c45s63w807lc3"]
 
+[ext_resource type="PackedScene" path="res://Scenes/HandOverlay.tscn" id="hands"]
 [ext_resource type="Script" uid="uid://dj2wxurg8jwny" path="res://Scenes/Main.cs" id="1_main"]
 [ext_resource type="PackedScene" path="res://Scenes/FirstPersonPlayer.tscn" id="2_player"]
 [ext_resource type="Script" uid="uid://bvjsfifdeacl7" path="res://Levels/LevelManager.cs" id="3_manager"]
@@ -75,5 +76,7 @@ script = ExtResource("director")
 Nodes = Array[ExtResource("story")]([ExtResource("intro"), ExtResource("crew"), ExtResource("node003"), ExtResource("node004"), ExtResource("node005"), ExtResource("node006"), ExtResource("node007"), ExtResource("node008"), ExtResource("node009"), ExtResource("node010"), ExtResource("node011"), ExtResource("node012"), ExtResource("node013"), ExtResource("node014"), ExtResource("node015"), ExtResource("node016"), ExtResource("node017"), ExtResource("node018"), ExtResource("node019"), ExtResource("node020"), ExtResource("node021"), ExtResource("node022")])
 
 [node name="LevelDebug" parent="." unique_id=68545197 instance=ExtResource("8_debug")]
+
+[node name="HandOverlay" parent="." instance=ExtResource("hands")]
 
 [node name="InteractionHud" parent="." unique_id=127475189 instance=ExtResource("9_hud")]

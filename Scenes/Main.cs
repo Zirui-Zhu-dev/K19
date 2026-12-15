@@ -6,6 +6,7 @@ using Godot;
 public partial class Main : Node3D
 {
     private InteractionHud _hud;
+    private HandOverlay _hands;
     private LevelManager _levels;
     private StoryDirector _story;
     private FirstPersonPlayer _player;
@@ -14,12 +15,14 @@ public partial class Main : Node3D
     public override void _Ready()
     {
         _levels = GetNode<LevelManager>("LevelManager");
+        _hands = GetNode<HandOverlay>("HandOverlay");
         _hud = GetNode<InteractionHud>("InteractionHud");
         _player = GetNode<FirstPersonPlayer>("Player");
         _story = GetNode<StoryDirector>("StoryDirector");
         var controller = _player.GetNode<InteractionController>("InteractionController");
         controller.PromptChanged += _hud.SetPrompt;
         controller.Triggered += OnInteraction;
+        _story.LeftHandRequested += _hands.ShowLeft;
         _story.Subtitle += _hud.Notify;
         _story.NodeEntered += _ => ShowStoryCard();
         _story.Start(_levels);
@@ -39,6 +42,7 @@ public partial class Main : Node3D
         _reading = null;
         _player.Reading = false;
         _hud.Clear();
+        _hands.Clear();
         foreach (var node in _levels.FindChildren("*", "Area3D", true, false))
         {
             if (node is not Interactable area) continue;
@@ -51,6 +55,8 @@ public partial class Main : Node3D
 
     private void OnInteraction(Interactable area)
     {
+        // 先取交互瞬间的外观。触碰水兵会在同一次 Report 中改变蓝火标记。
+        _hands.PlayRight(area.RightHand, _story.Current.Outfit, _story.HasFlag("blue_fire"));
         if (area.GetParent() is Pickup pickup)
             Collect(pickup, area.Id);
         else if (area.Mode == Interactable.InteractionMode.Automatic)

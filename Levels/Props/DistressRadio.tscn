@@ -8,6 +8,7 @@
 [node name="Call" instance=ExtResource("area") parent="."]
 position = Vector3(-1.04, 1, 0.45)
 Id = "radio.distress"
+RightHand = 2
 Prompt = "用无线电广播求救"
 Radius = 1.54
 RequiredNode = "K19-006"

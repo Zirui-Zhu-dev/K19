@@ -1,9 +1,16 @@
 [gd_resource type="Resource" script_class="StoryNode" format=3 uid="uid://bofu6kmnagusb"]
 
+[ext_resource type="Texture2D" path="res://img/hand/L_Army_N.png" id="palm"]
 [ext_resource type="Script" uid="uid://dtbmu3gs55bmx" path="res://Story/StoryCondition.cs" id="3_y6jao"]
 [ext_resource type="Script" uid="uid://dft5ghj65kyo1" path="res://Story/StoryAction.cs" id="action"]
 [ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="node"]
 [ext_resource type="Script" uid="uid://buhmn14hppa3a" path="res://Story/StoryRule.cs" id="rule"]
+
+[sub_resource type="Resource" id="showLeft"]
+script = ExtResource("action")
+Kind = 9
+HandTexture = ExtResource("palm")
+Seconds = 1.2
 
 [sub_resource type="Resource" id="enter0"]
 script = ExtResource("action")
@@ -33,6 +40,6 @@ script = ExtResource("node")
 Id = "K19-002"
 Title = "生活舱"
 EntryLevel = "K19-002"
-OnEnter = Array[ExtResource("action")]([SubResource("enter0")])
+OnEnter = Array[ExtResource("action")]([SubResource("showLeft"), SubResource("enter0")])
 Reactions = Array[ExtResource("rule")]([SubResource("react0")])
 Transitions = Array[ExtResource("rule")]([SubResource("go0")])

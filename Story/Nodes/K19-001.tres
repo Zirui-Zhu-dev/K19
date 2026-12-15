@@ -86,6 +86,7 @@ script = ExtResource("node")
 Id = "K19-001"
 Title = "医院醒来"
 EntryLevel = "K19-001"
+Outfit = 1
 OnEnter = Array[ExtResource("action")]([SubResource("lock"), SubResource("wake")])
 Reactions = Array[ExtResource("rule")]([SubResource("noticeRead"), SubResource("photoRead"), SubResource("firstRead")])
 Transitions = Array[ExtResource("rule")]([SubResource("cross")])

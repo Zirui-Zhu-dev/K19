@@ -8,11 +8,14 @@ public partial class Interactable : Area3D
 {
     public enum InteractionMode { Manual, Automatic }
 
+    public enum Gesture { None, Grab, Reach }
+
     [Signal] public delegate void InteractedEventHandler();
 
     [Export] public string Id { get; set; } = "";
     [Export] public string RequiredNode { get; set; } = "";
     [Export] public InteractionMode Mode { get; set; }
+    [Export] public Gesture RightHand { get; set; }
     [Export] public string Prompt { get; set; } = "交互";
     [Export] public bool Enabled { get; set; } = true;
     [Export] public bool OneShot { get; set; } = true;

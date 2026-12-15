@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="StoryAction" format=3]
+
+[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+
+[resource]
+script = ExtResource("action")
+Key = "blue_fire"

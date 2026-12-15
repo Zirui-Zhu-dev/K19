@@ -28,5 +28,6 @@ mesh = SubResource("print")
 
 [node name="Interactable" parent="." instance=ExtResource("area")]
 Id = "hospital.old_photo"
+RightHand = 1
 Prompt = "查看旧照片"
 Radius = 1.35

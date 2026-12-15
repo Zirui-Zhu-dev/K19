@@ -16,6 +16,7 @@ omni_range = 2.6
 [node name="Reach" instance=ExtResource("area") parent="."]
 position = Vector3(0.12, 1, -1.64)
 Id = "alyosha.reach"
+RightHand = 2
 Prompt = "伸手扶住阿廖沙"
 Radius = 1.05
 RequiredNode = "K19-010"

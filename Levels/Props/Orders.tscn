@@ -33,6 +33,7 @@ mesh = SubResource("Seal")
 [node name="Read" instance=ExtResource("area") parent="."]
 position = Vector3(0, 0.15, 0)
 Id = "command.orders"
+RightHand = 1
 Prompt = "翻阅《极地》演习命令书"
 Radius = 1.52
 RequiredNode = "K19-003"

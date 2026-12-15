@@ -17,5 +17,6 @@ mesh = SubResource("Paper")
 
 [node name="Interactable" parent="." instance=ExtResource("1_area")]
 Id = "hospital.medical_notice"
+RightHand = 1
 Prompt = "阅读病危通知单"
 Radius = 1.35

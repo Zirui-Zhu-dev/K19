@@ -5,6 +5,8 @@ var player
 var story
 var levels
 var hud
+var left
+var right
 var path = []
 
 func _initialize():
@@ -43,6 +45,9 @@ func until_node(number, action = ""):
     check(story.CurrentId == "K19-%03d" % number, "Expected node %d" % number)
     await frames(4)
 
+func check_left(texture):
+    check(left.visible and left.texture.resource_path.ends_with(texture + ".png"), "Left hand " + texture)
+
 func open_door(room, reverse = false):
     var marker = levels.get_node("RuntimeRoot/" + room + "/Exit")
     var move = "move_back" if reverse else "move_forward"
@@ -53,8 +58,18 @@ func open_door(room, reverse = false):
     Input.action_release(move)
     await frames(4)
     check(hud.get_node("Prompt").visible, "No prompt at " + room)
+    var skin = "Army"
+    match story.CurrentId:
+        "K19-001": skin = "Hospital"
+        "K19-013", "K19-016": skin = "ArmyBlue"
+        "K19-015": skin = "HospitalBlue"
     await press()
-    await frames(60)
+    check(right.visible and right.animation == skin + "_Grab" and right.frame == 0, "Open hand " + skin)
+    await frames(12)
+    check(right.visible and right.frame == 1, "Closed hand")
+    await frames(12)
+    check(not right.visible, "Hide after grip")
+    await frames(36)
 
 func opening():
     await walk("move_right", 29)
@@ -65,6 +80,7 @@ func opening():
     await walk("move_left", 29)
     await open_door("Hospital")
     await until_node(2, "move_forward")
+    check_left("L_Army_N")
     await open_door("RestCabin")
     check(story.HasEvent("crew.greeting"), "Crew")
     await until_node(3, "move_forward")
@@ -75,7 +91,9 @@ func opening():
     await open_door("CommandRoom")
     await until_node(4, "move_forward")
     await until_node(5, "move_forward")
+    check_left("L_Army_GG")
     await until_node(6)
+    check(not left.visible, "Geiger counter should be stowed")
     check(story.HasRead("command.orders"), "Read state across cut")
 
 func choose_rescue(rescue):
@@ -104,7 +122,12 @@ func face_crew(red):
     check(crew_door.Locked, "013 door starts locked")
     await walk("move_forward", 89)
     await press()
-    await frames(160)
+    check(story.HasFlag("blue_fire") and right.animation == "Army_Reach", "Fire acquired on touch")
+    await frames(40)
+    check_left("L_Army_Blue")
+    check(not right.visible, "Right hand withdrawn")
+    await frames(120)
+    check(not left.visible, "Palm hidden before door unlock")
     check(not crew_door.Locked, "013 door unlocks after embers")
     await open_door("RestCabin")
     await until_node(15, "move_forward")
@@ -136,6 +159,8 @@ func run():
     player = main.get_node("Player")
     levels = main.get_node("LevelManager")
     hud = main.get_node("InteractionHud")
+    left = main.get_node("HandOverlay/LeftHand")
+    right = main.get_node("HandOverlay/RightHand")
     story.NodeEntered.connect(func(id): path.append(int(id.right(3))))
     root.add_child(main)
     for ending in [9, 14, 21, 22]:
@@ -148,11 +173,13 @@ func run():
             check(story.CurrentId == "K19-010", "Small backstep")
             if ending == 14:
                 await until_node(12, "move_back")
+                check_left("L_Army_GG")
                 await open_door("RestCabin")
                 await until_node(14, "move_forward")
             else:
                 await face_crew(ending == 22)
         await until_node(ending)
+        if ending == 21: check_left("L_Hospital_Blue")
         var expected = [1,2,3,4,5,6]
         match ending:
             9: expected += [7,9]
@@ -165,6 +192,7 @@ func run():
         print("PASS ", path)
         path.clear()
         await press(KEY_ENTER)
+        check(not left.visible and not right.visible and not story.HasFlag("blue_fire"), "Reset hands")
         check(story.CurrentId == "K19-001" and not story.HasItem("hospital.medical_notice"), "Restart")
     await check_reload()
     quit()

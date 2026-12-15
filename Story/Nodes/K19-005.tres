@@ -1,9 +1,16 @@
 [gd_resource type="Resource" script_class="StoryNode" format=3 uid="uid://b3yn44ocnsll2"]
 
+[ext_resource type="Texture2D" path="res://img/hand/L_Army_GG.png" id="palm"]
 [ext_resource type="Script" uid="uid://dtbmu3gs55bmx" path="res://Story/StoryCondition.cs" id="3_x1uw3"]
 [ext_resource type="Script" uid="uid://dft5ghj65kyo1" path="res://Story/StoryAction.cs" id="action"]
 [ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="node"]
 [ext_resource type="Script" uid="uid://buhmn14hppa3a" path="res://Story/StoryRule.cs" id="rule"]
+
+[sub_resource type="Resource" id="showLeft"]
+script = ExtResource("action")
+Kind = 9
+HandTexture = ExtResource("palm")
+Seconds = 2.4
 
 [sub_resource type="Resource" id="enter0"]
 script = ExtResource("action")
@@ -29,5 +36,5 @@ Id = "K19-005"
 Title = "主冷却系统破裂"
 EntryLevel = "K19-005-Reactor"
 KeepPose = true
-OnEnter = Array[ExtResource("action")]([SubResource("enter0"), SubResource("enter1")])
+OnEnter = Array[ExtResource("action")]([SubResource("showLeft"), SubResource("enter0"), SubResource("enter1")])
 Transitions = Array[ExtResource("rule")]([SubResource("go0")])

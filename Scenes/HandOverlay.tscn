@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://c6xlpybwpli88" path="res://Scenes/HandOverlay.cs" id="overlay"]
+[ext_resource type="Texture2D" path="res://img/hand/R_Open_Army_N.png" id="Army_open"]
+[ext_resource type="Texture2D" path="res://img/hand/R_Close_N.png" id="Army_close"]
+[ext_resource type="Texture2D" path="res://img/hand/R_Open_Army_Blue.png" id="ArmyBlue_open"]
+[ext_resource type="Texture2D" path="res://img/hand/R_Close_Army_Blue.png" id="ArmyBlue_close"]
+[ext_resource type="Texture2D" path="res://img/hand/R_Open_Hospital_N.png" id="Hospital_open"]
+[ext_resource type="Texture2D" path="res://img/hand/R_CLose_Hospital_N.png" id="Hospital_close"]
+[ext_resource type="Texture2D" path="res://img/hand/R_Open_Hospital_Blue.png" id="HospitalBlue_open"]
+[ext_resource type="Texture2D" path="res://img/hand/R_Close_Hospital_Blue.png" id="HospitalBlue_close"]
+
+[sub_resource type="SpriteFrames" id="RightActions"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("Army_open")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Army_close")
+}],
+"loop": false,
+"name": &"Army_Grab",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("Army_open")
+}],
+"loop": false,
+"name": &"Army_Reach",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("ArmyBlue_open")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ArmyBlue_close")
+}],
+"loop": false,
+"name": &"ArmyBlue_Grab",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("ArmyBlue_open")
+}],
+"loop": false,
+"name": &"ArmyBlue_Reach",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("Hospital_open")
+}, {
+"duration": 1.0,
+"texture": ExtResource("Hospital_close")
+}],
+"loop": false,
+"name": &"Hospital_Grab",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("Hospital_open")
+}],
+"loop": false,
+"name": &"Hospital_Reach",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("HospitalBlue_open")
+}, {
+"duration": 1.0,
+"texture": ExtResource("HospitalBlue_close")
+}],
+"loop": false,
+"name": &"HospitalBlue_Grab",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("HospitalBlue_open")
+}],
+"loop": false,
+"name": &"HospitalBlue_Reach",
+"speed": 5.0
+}]
+
+[node name="HandOverlay" type="CanvasLayer"]
+layer = 5
+script = ExtResource("overlay")
+
+[node name="LeftHand" type="Sprite2D" parent="."]
+visible = false
+centered = false
+
+[node name="RightHand" type="AnimatedSprite2D" parent="."]
+visible = false
+sprite_frames = SubResource("RightActions")
+animation = &"Army_Grab"
+centered = false

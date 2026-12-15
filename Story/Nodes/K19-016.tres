@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StoryNode" format=3 uid="uid://b4lcnr7uh2brr"]
 
+[ext_resource type="Resource" path="res://Story/BlueFire.tres" id="blue_fire"]
 [ext_resource type="Script" uid="uid://dtbmu3gs55bmx" path="res://Story/StoryCondition.cs" id="3_c43yn"]
 [ext_resource type="Script" uid="uid://dft5ghj65kyo1" path="res://Story/StoryAction.cs" id="action"]
 [ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="node"]
@@ -60,6 +61,6 @@ script = ExtResource("node")
 Id = "K19-016"
 Title = "葬礼 · 秘密下葬"
 EntryLevel = "K19-016"
-OnEnter = Array[ExtResource("action")]([SubResource("lock"), SubResource("enter0"), SubResource("enter1"), SubResource("enter2")])
+OnEnter = Array[ExtResource("action")]([ExtResource("blue_fire"), SubResource("lock"), SubResource("enter0"), SubResource("enter1"), SubResource("enter2")])
 Reactions = Array[ExtResource("rule")]([SubResource("react0"), SubResource("unlockDoor")])
 Transitions = Array[ExtResource("rule")]([SubResource("go0")])

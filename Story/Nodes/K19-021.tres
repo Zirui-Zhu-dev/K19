@@ -1,11 +1,22 @@
 [gd_resource type="Resource" script_class="StoryNode" format=3]
 
+[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+[ext_resource type="Resource" path="res://Story/BlueFire.tres" id="blue_fire"]
+[ext_resource type="Texture2D" path="res://img/hand/L_Hospital_Blue.png" id="palm"]
 [ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+
+[sub_resource type="Resource" id="showLeft"]
+script = ExtResource("action")
+Kind = 9
+HandTexture = ExtResource("palm")
+Seconds = 1.8
 
 [resource]
 script = ExtResource("node")
 Id = "K19-021"
 Title = "结局 B　·　病床上的蓝火"
 EntryLevel = "K19-015"
+Outfit = 1
+OnEnter = Array[ExtResource("action")]([ExtResource("blue_fire"), SubResource("showLeft")])
 CardText = "1962 年 10 月 27 日，B-59 号浮出水面，核鱼雷始终没有发射。\n1998 年 8 月 19 日，瓦西里·阿尔希波夫在莫斯科第六临床医院去世。\n几十亿人活在了第二天早晨。而他把手心里的火，带进了坟墓。"
 Ending = true
