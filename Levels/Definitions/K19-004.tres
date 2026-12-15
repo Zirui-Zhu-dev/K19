@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="LevelDefinition" format=3 uid="uid://cie1aw5cdv46s"]
 
-[ext_resource type="PackedScene" path="res://Levels/Props/Inspection.tscn" id="Inspection"]
 [ext_resource type="Script" uid="uid://6ypioryjaanf" path="res://Levels/LevelSpawn.cs" id="3_i8b1o"]
 [ext_resource type="Texture2D" uid="uid://csfdebvu58pf4" path="res://img/K19-004_01.jpeg" id="image"]
+[ext_resource type="PackedScene" path="res://Levels/Props/Inspection.tscn" id="Inspection"]
 [ext_resource type="Script" uid="uid://lxhulkcmqss7" path="res://Levels/LevelDefinition.cs" id="level"]
 [ext_resource type="PackedScene" path="res://Levels/Templates/ReactorRoom.tscn" id="scene"]
 

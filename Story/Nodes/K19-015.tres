@@ -1,8 +1,14 @@
-[gd_resource type="Resource" script_class="StoryNode" format=3]
+[gd_resource type="Resource" script_class="StoryNode" format=3 uid="uid://bxq0j34wxfjch"]
 
-[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
-[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
-[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+[ext_resource type="Script" uid="uid://dtbmu3gs55bmx" path="res://Story/StoryCondition.cs" id="3_x8hle"]
+[ext_resource type="Script" uid="uid://dft5ghj65kyo1" path="res://Story/StoryAction.cs" id="action"]
+[ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" uid="uid://buhmn14hppa3a" path="res://Story/StoryRule.cs" id="rule"]
+
+[sub_resource type="Resource" id="lock"]
+script = ExtResource("action")
+Kind = 3
+Key = "K19-015"
 
 [sub_resource type="Resource" id="enter0"]
 script = ExtResource("action")
@@ -15,10 +21,21 @@ Kind = 6
 Key = "hospital.window"
 Seconds = 5
 
-[sub_resource type="Resource" id="go0"]
+[sub_resource type="Resource" id="unlock"]
+script = ExtResource("action")
+Kind = 4
+Key = "K19-015"
+
+[sub_resource type="Resource" id="unlockDoor"]
 script = ExtResource("rule")
 Trigger = 5
 Sources = PackedStringArray("hospital.window")
+Actions = Array[ExtResource("action")]([SubResource("unlock")])
+
+[sub_resource type="Resource" id="go0"]
+script = ExtResource("rule")
+Trigger = 4
+Sources = PackedStringArray("K19-016")
 NextNode = "K19-016"
 
 [resource]
@@ -26,5 +43,6 @@ script = ExtResource("node")
 Id = "K19-015"
 Title = "医院 · 愧疚与痛苦"
 EntryLevel = "K19-015"
-OnEnter = Array[ExtResource("action")]([SubResource("enter0"), SubResource("enter1")])
+OnEnter = Array[ExtResource("action")]([SubResource("lock"), SubResource("enter0"), SubResource("enter1")])
+Reactions = Array[ExtResource("rule")]([SubResource("unlockDoor")])
 Transitions = Array[ExtResource("rule")]([SubResource("go0")])

@@ -566,7 +566,7 @@ transitions: [{"target":"K19-014","choice":null,"condition":"退入指挥室且�
 
 **场景与氛围**
 - **环境**：K-19 潜艇居住舱。双层铺位空落落地敞开着，角落铺位前静静坐着另一名参与抢修的水兵（不说话，低着头，浑身燃着安静却令人心悸的蓝火）。
-- **演出与手部**：**打破与 `011` 的动作重复**。这里没有哭喊与消散——当玩家走近并按 E 伸手去碰触这名水兵时，2D 手掌**直接穿透了幽蓝虚影，什么都没抓住**；水兵慢慢抬起头，只是无声地看着你的手。当手指收回屏幕下方时，**一抹无法洗掉的幽蓝余烬已经留在了阿尔希波夫自己的掌心上**。空间随后淡白，切回医院病房。
+- **演出与手部**：**打破与 `011` 的动作重复**。这里没有哭喊与消散——当玩家走近并按 E 伸手去碰触这名水兵时，2D 手掌**直接穿透了幽蓝虚影，什么都没抓住**；水兵慢慢抬起头，只是无声地看着你的手。当手指收回屏幕下方时，**一抹无法洗掉的幽蓝余烬已经留在了阿尔希波夫自己的掌心上**。居住舱出口舱门随后解锁，玩家推门进入医院病房。
 
 **台词与字幕**
 - **[步入居住舱]** （一片死寂，只有铺位铁链轻微晃动声）
@@ -587,13 +587,13 @@ figma_text_id: "82:19"
 character: "阿尔希波夫"
 environments: ["K19潜艇居住舱"]
 items: null
-interaction: "靠近并按 E 触碰居住舱内的蓝火士兵"
-performance: "手掌穿透虚影，蓝火余烬转移并留在主角掌心，随后画面褪白切回医院"
-door: null
+interaction: "靠近并按 E 触碰居住舱内的蓝火士兵，2.5 秒演出后打开出口舱门"
+performance: "手掌穿透虚影，蓝火余烬转移并留在主角掌心；演出结束后出口舱门解锁，跨门进入医院"
+door: "居住舱出口舱门 → 医院病房"
 ending: null
 images: ["../img/K19-013_01.jpeg","../img/K19-013_02.jpeg"]
 figma_image_ids: ["82:140","82:143"]
-transitions: [{"target":"K19-015","choice":null,"condition":"蓝火沾染手心并褪白切转","basis":"confirmed"}]
+transitions: [{"target":"K19-015","choice":null,"condition":"蓝火沾染手心、演出结束后打开出口舱门并跨过门槛","basis":"confirmed"}]
 ```
 
 </details>
@@ -652,7 +652,7 @@ transitions: []
 
 **台词与字幕**
 - **[睁开眼，看着窗边的阿廖沙]** 阿尔希波夫（嗓音平静、像和老熟人说话）：*“……今天怎么站得这么远？”*
-- （窗边人影没有回答。心电监护滴答声渐渐融入潮湿的雨声，画面暗转为墓园。）
+- （窗边人影没有回答。心电监护滴答声渐渐融入潮湿的雨声，病房出口门解锁；推门进入停棺的墓园。）
 
 [![K19-015 图 1　病房](../img/K19-015_01.jpeg)](../img/K19-015_01.jpeg) [![K19-015 图 2　窗边的士兵](../img/K19-015_02.jpeg)](../img/K19-015_02.jpeg)
 
@@ -669,13 +669,13 @@ figma_text_id: "82:45"
 character: "阿尔希波夫"
 environments: ["医院"]
 items: null
-interaction: "短暂移动或注视窗边的阿廖沙，自动转场至葬礼"
-performance: "手部变回衰老状态；用日常问句暗示三十七年的长久幻视，随后转入雨声"
-door: null
+interaction: "短暂移动或注视窗边的阿廖沙，5 秒演出后打开出口门前往停棺区"
+performance: "手部变回衰老状态；用日常问句暗示三十七年的长久幻视；演出结束后出口门解锁，随后进入雨声中的停棺区"
+door: "医院病房出口门 → 停棺区"
 ending: null
 images: ["../img/K19-015_01.jpeg","../img/K19-015_02.jpeg"]
 figma_image_ids: ["82:149","82:155"]
-transitions: [{"target":"K19-016","choice":null,"condition":"注视与独白演出结束","basis":"confirmed"}]
+transitions: [{"target":"K19-016","choice":null,"condition":"窗边演出结束、出口门解锁后打开门并跨过门槛","basis":"confirmed"}]
 ```
 
 </details>
@@ -709,13 +709,13 @@ figma_text_id: "82:48"
 character: "阿尔希波夫"
 environments: ["秘密墓园"]
 items: null
-interaction: null
-performance: "远立雨中观看铅棺秘密下葬，流露幸存者的羞耻感，随后淡暗切入 B-59"
-door: null
+interaction: "葬礼演出结束后打开出口舱门，跨过门槛进入 K19-017"
+performance: "远立雨中观看铅棺秘密下葬，流露幸存者的羞耻感；演出结束后出口舱门解锁，跨门进入 B-59"
+door: "停棺区出口舱门 → B-59 指挥室"
 ending: null
 images: ["../img/K19-016_01.jpeg"]
 figma_image_ids: ["82:158"]
-transitions: [{"target":"K19-017","choice":null,"condition":"葬礼叙事过渡结束","basis":"confirmed"}]
+transitions: [{"target":"K19-017","choice":null,"condition":"葬礼演出结束后打开出口舱门并跨过门槛","basis":"confirmed"}]
 ```
 
 </details>

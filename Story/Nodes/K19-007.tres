@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="StoryNode" format=3]
+[gd_resource type="Resource" script_class="StoryNode" format=3 uid="uid://pr4d5vchbebt"]
 
-[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
-[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
-[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+[ext_resource type="Script" uid="uid://dtbmu3gs55bmx" path="res://Story/StoryCondition.cs" id="3_38ipo"]
+[ext_resource type="Script" uid="uid://dft5ghj65kyo1" path="res://Story/StoryAction.cs" id="action"]
+[ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" uid="uid://buhmn14hppa3a" path="res://Story/StoryRule.cs" id="rule"]
 
 [sub_resource type="Resource" id="enter0"]
 script = ExtResource("action")
@@ -28,4 +29,7 @@ Title = "广播求救"
 EntryLevel = "K19-006-Command"
 OnEnter = Array[ExtResource("action")]([SubResource("enter0"), SubResource("enter1")])
 Transitions = Array[ExtResource("rule")]([SubResource("go0")])
-CardText = "Mayday, Mayday. Soviet vessel K-19. Requesting immediate evacuation.\n“收到，K-19。已锁定你们的方位。请保持上浮……”\n\n阿尔希波夫　让六舱的人都退到前甲板来。"
+CardText = "Mayday, Mayday. Soviet vessel K-19. Requesting immediate evacuation.
+“收到，K-19。已锁定你们的方位。请保持上浮……”
+
+阿尔希波夫　让六舱的人都退到前甲板来。"

@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="StoryNode" format=3]
+[gd_resource type="Resource" script_class="StoryNode" format=3 uid="uid://bsbb0wginfw8s"]
 
-[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
-[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
-[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+[ext_resource type="Script" uid="uid://dtbmu3gs55bmx" path="res://Story/StoryCondition.cs" id="3_yrxmb"]
+[ext_resource type="Script" uid="uid://dft5ghj65kyo1" path="res://Story/StoryAction.cs" id="action"]
+[ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" uid="uid://buhmn14hppa3a" path="res://Story/StoryRule.cs" id="rule"]
 
 [sub_resource type="Resource" id="enter0"]
 script = ExtResource("action")

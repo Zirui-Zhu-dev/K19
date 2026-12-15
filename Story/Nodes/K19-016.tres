@@ -1,8 +1,14 @@
-[gd_resource type="Resource" script_class="StoryNode" format=3]
+[gd_resource type="Resource" script_class="StoryNode" format=3 uid="uid://b4lcnr7uh2brr"]
 
-[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
-[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
-[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+[ext_resource type="Script" uid="uid://dtbmu3gs55bmx" path="res://Story/StoryCondition.cs" id="3_c43yn"]
+[ext_resource type="Script" uid="uid://dft5ghj65kyo1" path="res://Story/StoryAction.cs" id="action"]
+[ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" uid="uid://buhmn14hppa3a" path="res://Story/StoryRule.cs" id="rule"]
+
+[sub_resource type="Resource" id="lock"]
+script = ExtResource("action")
+Kind = 3
+Key = "K19-016"
 
 [sub_resource type="Resource" id="enter0"]
 script = ExtResource("action")
@@ -32,10 +38,21 @@ Trigger = 5
 Sources = PackedStringArray("burial.rain")
 Actions = Array[ExtResource("action")]([SubResource("react0Act0")])
 
-[sub_resource type="Resource" id="go0"]
+[sub_resource type="Resource" id="unlock"]
+script = ExtResource("action")
+Kind = 4
+Key = "K19-016"
+
+[sub_resource type="Resource" id="unlockDoor"]
 script = ExtResource("rule")
 Trigger = 5
 Sources = PackedStringArray("burial.end")
+Actions = Array[ExtResource("action")]([SubResource("unlock")])
+
+[sub_resource type="Resource" id="go0"]
+script = ExtResource("rule")
+Trigger = 4
+Sources = PackedStringArray("K19-017")
 NextNode = "K19-017"
 
 [resource]
@@ -43,6 +60,6 @@ script = ExtResource("node")
 Id = "K19-016"
 Title = "葬礼 · 秘密下葬"
 EntryLevel = "K19-016"
-OnEnter = Array[ExtResource("action")]([SubResource("enter0"), SubResource("enter1"), SubResource("enter2")])
-Reactions = Array[ExtResource("rule")]([SubResource("react0")])
+OnEnter = Array[ExtResource("action")]([SubResource("lock"), SubResource("enter0"), SubResource("enter1"), SubResource("enter2")])
+Reactions = Array[ExtResource("rule")]([SubResource("react0"), SubResource("unlockDoor")])
 Transitions = Array[ExtResource("rule")]([SubResource("go0")])

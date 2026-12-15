@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="StoryNode" format=3]
+[gd_resource type="Resource" script_class="StoryNode" format=3 uid="uid://chxtxuy0fprpe"]
 
-[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
-[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
-[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+[ext_resource type="Script" uid="uid://dtbmu3gs55bmx" path="res://Story/StoryCondition.cs" id="3_u8445"]
+[ext_resource type="Script" uid="uid://dft5ghj65kyo1" path="res://Story/StoryAction.cs" id="action"]
+[ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" uid="uid://buhmn14hppa3a" path="res://Story/StoryRule.cs" id="rule"]
 
 [sub_resource type="Resource" id="enter0"]
 script = ExtResource("action")
@@ -23,4 +24,7 @@ Title = "命令抢修组"
 EntryLevel = "K19-005-Reactor"
 OnEnter = Array[ExtResource("action")]([SubResource("enter0")])
 Transitions = Array[ExtResource("rule")]([SubResource("go0")])
-CardText = "阿尔希波夫　第一组进去，每人十分钟，换班出来。\n阿廖沙　明白，副艇长。\n\n“接……接上了……副艇长，嘴里全是铁锈味……我什么都看不清了……”"
+CardText = "阿尔希波夫　第一组进去，每人十分钟，换班出来。
+阿廖沙　明白，副艇长。
+
+“接……接上了……副艇长，嘴里全是铁锈味……我什么都看不清了……”"

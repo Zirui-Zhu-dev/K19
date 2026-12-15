@@ -95,10 +95,6 @@ rings = 1
 material = ExtResource("Cement")
 size = Vector3(5.819, 0.275, 0.315)
 
-[sub_resource type="BoxMesh" id="part_17"]
-material = ExtResource("Iron")
-size = Vector3(1.786, 2.497, 0.229)
-
 [sub_resource type="CylinderMesh" id="part_18"]
 material = ExtResource("Iron")
 top_radius = 0.043
@@ -130,6 +126,20 @@ rings = 1
 [sub_resource type="BoxMesh" id="part_23"]
 material = ExtResource("Wet")
 size = Vector3(1.45, 0.065, 1.493)
+
+[sub_resource type="BoxMesh" id="exit_side_mesh"]
+material = ExtResource("Cement")
+size = Vector3(2.265, 3.862, 0.227)
+
+[sub_resource type="BoxShape3D" id="exit_side_shape"]
+size = Vector3(2.265, 3.862, 0.227)
+
+[sub_resource type="BoxMesh" id="exit_top_mesh"]
+material = ExtResource("Cement")
+size = Vector3(1.3, 1.662, 0.227)
+
+[sub_resource type="BoxShape3D" id="exit_top_shape"]
+size = Vector3(1.3, 1.662, 0.227)
 
 [node name="MemorialVault" type="Node3D"]
 
@@ -193,21 +203,49 @@ position = Vector3(0, 0.02, 4.834)
 [node name="Exit" type="Marker3D" parent="."]
 position = Vector3(0, 0, -6)
 
+[node name="EntrySocket" type="Marker3D" parent="."]
+position = Vector3(0, 0, 6.0)
+
+[node name="Cap" type="Node3D" parent="EntrySocket"]
+
+[node name="Fill" type="CSGBox3D" parent="EntrySocket/Cap"]
+position = Vector3(0, 1.1, 0.114)
+use_collision = true
+size = Vector3(1.3, 2.2, 0.227)
+material = ExtResource("Cement")
+
 [node name="SpawnPoints" type="Node3D" parent="."]
 
 [node name="Center" type="Marker3D" parent="SpawnPoints"]
 
 [node name="ServiceLines" type="Node3D" parent="."]
 
-[node name="Wall" type="MeshInstance3D" parent="Shell"]
-position = Vector3(0, 1.931, -6.114)
-mesh = SubResource("part_7")
+[node name="ExitWallLeft" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-1.7825, 1.931, -6.114)
+mesh = SubResource("exit_side_mesh")
+
+[node name="ExitWallRight" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.7825, 1.931, -6.114)
+mesh = SubResource("exit_side_mesh")
+
+[node name="ExitWallTop" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.031, -6.114)
+mesh = SubResource("exit_top_mesh")
 
 [node name="WallBody" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 1.931, -6.114)
 
-[node name="Shape" type="CollisionShape3D" parent="Shell/WallBody"]
-shape = SubResource("part_8")
+[node name="LeftShape" type="CollisionShape3D" parent="Shell/WallBody"]
+position = Vector3(-1.7825, 0, 0)
+shape = SubResource("exit_side_shape")
+
+[node name="RightShape" type="CollisionShape3D" parent="Shell/WallBody"]
+position = Vector3(1.7825, 0, 0)
+shape = SubResource("exit_side_shape")
+
+[node name="TopShape" type="CollisionShape3D" parent="Shell/WallBody"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("exit_top_shape")
 
 [node name="Pier" type="MeshInstance3D" parent="Shell"]
 position = Vector3(-2.769, 1.93, -5)
@@ -369,15 +407,32 @@ mesh = SubResource("part_13")
 position = Vector3(-1.439, 3.556, 4.5)
 mesh = SubResource("part_14")
 
-[node name="Wall2" type="MeshInstance3D" parent="Shell"]
-position = Vector3(0, 1.931, 6.114)
-mesh = SubResource("part_7")
+[node name="EntryWallLeft" type="MeshInstance3D" parent="Shell"]
+position = Vector3(-1.7825, 1.931, 6.114)
+mesh = SubResource("exit_side_mesh")
+
+[node name="EntryWallRight" type="MeshInstance3D" parent="Shell"]
+position = Vector3(1.7825, 1.931, 6.114)
+mesh = SubResource("exit_side_mesh")
+
+[node name="EntryWallTop" type="MeshInstance3D" parent="Shell"]
+position = Vector3(0, 3.031, 6.114)
+mesh = SubResource("exit_top_mesh")
 
 [node name="WallBody2" type="StaticBody3D" parent="Shell"]
 position = Vector3(0, 1.931, 6.114)
 
-[node name="Shape" type="CollisionShape3D" parent="Shell/WallBody2"]
-shape = SubResource("part_8")
+[node name="LeftShape" type="CollisionShape3D" parent="Shell/WallBody2"]
+position = Vector3(-1.7825, 0, 0)
+shape = SubResource("exit_side_shape")
+
+[node name="RightShape" type="CollisionShape3D" parent="Shell/WallBody2"]
+position = Vector3(1.7825, 0, 0)
+shape = SubResource("exit_side_shape")
+
+[node name="TopShape" type="CollisionShape3D" parent="Shell/WallBody2"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("exit_top_shape")
 
 [node name="Pier7" type="MeshInstance3D" parent="Shell"]
 position = Vector3(2.769, 1.93, -5)
@@ -563,29 +618,24 @@ mesh = SubResource("part_16")
 position = Vector3(0, 3.72, 5)
 mesh = SubResource("part_16")
 
-[node name="SealedDoor" type="Node3D" parent="."]
+[node name="DoorPipes" type="Node3D" parent="."]
 position = Vector3(0, 0, -5.83)
 
-[node name="Casing" type="MeshInstance3D" parent="SealedDoor"]
-position = Vector3(0, 1.248, 0)
-mesh = SubResource("part_17")
+[node name="Hatch" instance=ExtResource("Hatch") parent="Exit"]
 
-[node name="Hatch" instance=ExtResource("Hatch") parent="SealedDoor"]
-position = Vector3(0, 0, 0.14)
-
-[node name="Pipe" type="MeshInstance3D" parent="SealedDoor"]
+[node name="Pipe" type="MeshInstance3D" parent="DoorPipes"]
 position = Vector3(-1.234, 1.368, 0)
 mesh = SubResource("part_18")
 
-[node name="Junction" type="MeshInstance3D" parent="SealedDoor"]
+[node name="Junction" type="MeshInstance3D" parent="DoorPipes"]
 position = Vector3(-1.234, 1.515, 0.054)
 mesh = SubResource("part_19")
 
-[node name="Pipe2" type="MeshInstance3D" parent="SealedDoor"]
+[node name="Pipe2" type="MeshInstance3D" parent="DoorPipes"]
 position = Vector3(1.234, 1.368, 0)
 mesh = SubResource("part_18")
 
-[node name="Junction2" type="MeshInstance3D" parent="SealedDoor"]
+[node name="Junction2" type="MeshInstance3D" parent="DoorPipes"]
 position = Vector3(1.234, 1.515, 0.054)
 mesh = SubResource("part_19")
 

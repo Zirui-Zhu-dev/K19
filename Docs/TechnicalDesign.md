@@ -57,14 +57,14 @@ flowchart TD
 | 3 · [K19-004](../Levels/Definitions/K19-004.tres) | [ReactorRoom](../Levels/Templates/ReactorRoom.tscn) | 反应堆舱，绿色舱灯、金属格栅、两侧机组及护栏。 |
 | 4 · [K19-005-Reactor](../Levels/Definitions/K19-005-Reactor.tres) | [ReactorRoom](../Levels/Templates/ReactorRoom.tscn) | 对应剧情 005 第二张图。灯光变红，Breach 与 Leak 分别生成幽蓝光环与蒸汽。 |
 | 5 · [K19-009](../Levels/Definitions/K19-009.tres) | [Courtroom](../Levels/Templates/Courtroom.tscn) | 军事法庭，木栏、被告席、审判台和三盏吊灯。 |
-| 6 · [K19-016](../Levels/Definitions/K19-016.tres) | [MemorialVault](../Levels/Templates/MemorialVault.tscn) | 以 016 配图的室内停棺区为准。文字版的雨中墓园未制作。 |
+| 6 · [K19-016](../Levels/Definitions/K19-016.tres) | [MemorialVault](../Levels/Templates/MemorialVault.tscn) | 以 016 配图的室内停棺区为准。文字版的雨中墓园未制作。入口接 K19-015，出口舱门连接 K19-017。 |
 | 7 · [K19-017](../Levels/Definitions/K19-017.tres) | [B59Command](../Levels/Templates/B59Command.tscn) | B-59 指挥室，暖色应急照明、中央会议桌。 |
 | 8 · [K19-006-Command](../Levels/Definitions/K19-006-Command.tres) | CommandRoom | 警报时的指挥室，连接索引 4。海图桌旁可操作电台。 |
 | 9 · [K19-010](../Levels/Definitions/K19-010.tres) | ReactorRoom | 抢修队归来，前方为阿廖沙，身后为撤离触发区。 |
 | 10 · [K19-012](../Levels/Definitions/K19-012.tres) | RestCabin | 撤离路线的生活舱，通向索引 12。 |
-| 11 · [K19-013](../Levels/Definitions/K19-013.tres) | RestCabin | 直面路线的生活舱，左侧铺位有另一名水兵。 |
+| 11 · [K19-013](../Levels/Definitions/K19-013.tres) | RestCabin | 直面路线的生活舱，左侧铺位有另一名水兵。出口舱门连接 K19-015。 |
 | 12 · [K19-014](../Levels/Definitions/K19-014.tres) | CommandRoom | 蓝光蔓延的指挥室，进入结局 D。 |
-| 13 · [K19-015](../Levels/Definitions/K19-015.tres) | Hospital | 窗边有阿廖沙，供 015 与 021 复用。 |
+| 13 · [K19-015](../Levels/Definitions/K19-015.tres) | Hospital | 窗边有阿廖沙，供 015 与 021 复用。入口接 K19-013，出口接 K19-016。 |
 
 **场景验收 · 2026-12-15**　F1 → Esc → 剧情下拉框可选择任一节点。调试 006 请选剧情节点，直接跳到空间索引 8 会进入该空间对应的求救演出 007。门后空间拼接时只移除 EntrySocket/Cap，保留 Surround 补墙。
 
@@ -144,8 +144,8 @@ F1 面板显示空间、当前剧情、标记和最近四条事件。Esc 释放�
 | 006 → 007 → 009 | 回身开门进入指挥室，靠近无线电台按 E。求救后进入结局 C。 |
 | 006 → 008 → 010 | 在反应堆舱靠近抢修组按 E。等待 5.5 秒，阿廖沙出现在前方。 |
 | 010 → 012 → 014 | 退至身后舱门中央触发撤离，进入独立的生活舱，开门走进指挥室，进入结局 D。 |
-| 010 → 011 → 013 | 靠近黄色方块按 E，等 3.5 秒解锁前门。进入生活舱，按 E 触碰左侧水兵。 |
-| 015 → 016 → 017 → 018 | 窗边病房与葬礼定时转场，到 B-59 后走近中央桌。 |
+| 010 → 011 → 013 | 靠近黄色方块按 E，等 3.5 秒解锁前门。进入生活舱，按 E 触碰左侧水兵；2.5 秒演出后出口舱门解锁，开门进入医院。 |
+| 015 → 016 → 017 → 018 | 窗边 5 秒演出后解锁出口门，跨门进入葬礼；葬礼 8 秒演出后解锁出口舱门，跨门进入 B-59，再走近中央桌。 |
 | 018 → 019 → 021 | 靠左侧绿色按钮按 E，黑屏后回到病房，进入结局 B。 |
 | 018 → 020 → 022 | 靠右侧红色按钮按 E，白屏转黑后进入结局 A。 |
 

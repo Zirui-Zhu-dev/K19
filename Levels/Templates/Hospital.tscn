@@ -58,15 +58,48 @@ use_collision = true
 size = Vector3(1.3, 1, 0.2)
 material = SubResource("Ivory")
 
-[node name="Back" type="CSGBox3D" parent="." unique_id=939569905]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4.1)
+[node name="BackLeft" type="CSGBox3D" parent="."]
+position = Vector3(-1.825, 1.6, 4.1)
 use_collision = true
-size = Vector3(6, 3.2, 0.2)
+size = Vector3(2.35, 3.2, 0.2)
 material = SubResource("Ivory")
 
-[node name="BackTrim" type="CSGBox3D" parent="." unique_id=652481430]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 4.0795)
-size = Vector3(6, 1.12, 0.2)
+[node name="BackRight" type="CSGBox3D" parent="."]
+position = Vector3(1.825, 1.6, 4.1)
+use_collision = true
+size = Vector3(2.35, 3.2, 0.2)
+material = SubResource("Ivory")
+
+[node name="BackTop" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.7, 4.1)
+use_collision = true
+size = Vector3(1.3, 1.0, 0.2)
+material = SubResource("Ivory")
+
+[node name="BackTrimLeft" type="CSGBox3D" parent="."]
+position = Vector3(-1.825, 0.56, 4.0795)
+size = Vector3(2.35, 1.12, 0.2)
+material = SubResource("Mint")
+
+[node name="BackTrimRight" type="CSGBox3D" parent="."]
+position = Vector3(1.825, 0.56, 4.0795)
+size = Vector3(2.35, 1.12, 0.2)
+material = SubResource("Mint")
+
+[node name="EntrySocket" type="Marker3D" parent="."]
+position = Vector3(0, 0, 4.0)
+
+[node name="Cap" type="Node3D" parent="EntrySocket"]
+
+[node name="Fill" type="CSGBox3D" parent="EntrySocket/Cap"]
+position = Vector3(0, 1.1, 0.1)
+use_collision = true
+size = Vector3(1.3, 2.2, 0.2)
+material = SubResource("Ivory")
+
+[node name="Trim" type="CSGBox3D" parent="EntrySocket/Cap"]
+position = Vector3(0, 0.56, 0.0795)
+size = Vector3(1.3, 1.12, 0.2)
 material = SubResource("Mint")
 
 [node name="Left" type="CSGBox3D" parent="." unique_id=1458201370]
