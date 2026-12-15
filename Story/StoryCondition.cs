@@ -1,5 +1,8 @@
 using Godot;
 
+/// <summary>
+/// 检查本轮游戏中的一项剧情事实。Expected 为 false 时，要求该事实不成立。
+/// </summary>
 [GlobalClass]
 public partial class StoryCondition : Resource
 {
@@ -8,13 +11,31 @@ public partial class StoryCondition : Resource
     [Export] public string Key { get; set; } = "";
     [Export] public bool Expected { get; set; } = true;
 
-    internal bool Test(StoryState state) => Expected == (Kind switch
+    internal bool Test(StoryState state)
     {
-        Fact.Flag => state.Flags.Contains(Key),
-        Fact.Item => state.Items.Contains(Key),
-        Fact.Visited => state.Visited.Contains(Key),
-        Fact.Event => state.Events.Contains(Key),
-        Fact.Read => state.Read.Contains(Key),
-        _ => throw new System.ArgumentOutOfRangeException(nameof(Kind))
-    });
+        bool result;
+
+        switch (Kind)
+        {
+            case Fact.Flag:
+                result = state.Flags.Contains(Key);
+                break;
+            case Fact.Item:
+                result = state.Items.Contains(Key);
+                break;
+            case Fact.Visited:
+                result = state.Visited.Contains(Key);
+                break;
+            case Fact.Event:
+                result = state.Events.Contains(Key);
+                break;
+            case Fact.Read:
+                result = state.Read.Contains(Key);
+                break;
+            default:
+                throw new System.ArgumentOutOfRangeException(nameof(Kind));
+        }
+
+        return Expected == result;
+    }
 }

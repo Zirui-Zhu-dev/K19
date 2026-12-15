@@ -1,5 +1,8 @@
 using Godot;
 
+/// <summary>
+/// 处理第一人称视角、行走和碰撞。阅读时或鼠标释放后暂停移动输入和视角控制。
+/// </summary>
 public partial class FirstPersonPlayer : CharacterBody3D
 {
 	[Export(PropertyHint.Range, "0.5,8,0.1")]
@@ -47,6 +50,7 @@ public partial class FirstPersonPlayer : CharacterBody3D
 		else if (GameplayInputEnabled && e is InputEventMouseMotion motion)
 		{
 			Vector2 look = motion.ScreenRelative * Mathf.DegToRad(DegreesPerPixel);
+			// 角色只负责水平转向，俯仰留给相机，避免抬头或低头改变行走方向。
 			RotateY(-look.X);
 			float limit = Mathf.DegToRad(85f);
 			float pitch = Mathf.Clamp(_camera.Rotation.X - look.Y, -limit, limit);

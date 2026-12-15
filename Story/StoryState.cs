@@ -1,7 +1,9 @@
 using Godot;
 using System.Collections.Generic;
 
-// Per run, never written back into the shared .tres assets.
+/// <summary>
+/// 保存本轮游戏的物品、分支选择和门状态。重载关卡时沿用这些记录，避免改写共享的 .tres 资源。
+/// </summary>
 internal sealed class StoryState
 {
     public readonly HashSet<string> Items = new();

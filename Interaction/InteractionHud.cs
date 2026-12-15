@@ -1,5 +1,8 @@
 using Godot;
 
+/// <summary>
+/// 显示交互提示、限时字幕和文档阅读面板。
+/// </summary>
 public partial class InteractionHud : CanvasLayer
 {
     private Label _prompt;

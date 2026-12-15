@@ -1,6 +1,9 @@
 using Godot;
 using Godot.Collections;
 
+/// <summary>
+/// 用场景模板、道具布置和灯光配置生成房间，供编辑器预览和运行时加载共用。
+/// </summary>
 [Tool, GlobalClass]
 public partial class LevelDefinition : Resource
 {
@@ -16,6 +19,7 @@ public partial class LevelDefinition : Resource
     [Export] public Texture2D InitialImage { get; set; }
     [Export] public Array<Texture2D> ReferenceImages { get; set; } = new();
 
+    /// <summary>先在场景树外组装房间，交给调用方定位并挂载。组装中途失败时由这里释放实例。</summary>
     internal Node3D CreateRoom()
     {
         var room = LevelScene.Instantiate<Node3D>();
@@ -49,7 +53,7 @@ public partial class LevelDefinition : Resource
         }
     }
 
-    // Nested resource edits and array edits don't always emit Resource.Changed.
+    // 嵌套资源和数组的改动有时不会触发 Changed，预览按影响场景外观的字段判断是否刷新。
     internal int GeometryKey()
     {
         var hash = new System.HashCode();

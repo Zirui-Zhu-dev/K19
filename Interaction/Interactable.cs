@@ -1,5 +1,8 @@
 using Godot;
 
+/// <summary>
+/// 用球形区域检测玩家进出，向玩家的交互控制器登记附近的交互点。
+/// </summary>
 [Tool, GlobalClass]
 public partial class Interactable : Area3D
 {
@@ -40,7 +43,7 @@ public partial class Interactable : Area3D
 
     private void UpdateShape()
     {
-        // Each instance owns its sphere, including in the editor.
+        // 每个实例单独创建球形碰撞体，避免调整半径时影响同一预制体的其他实例。
         GetNode<CollisionShape3D>("Range").Shape = new SphereShape3D { Radius = Radius };
     }
 

@@ -3,6 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
+/// <summary>
+/// 接收游戏事件，执行当前节点的响应，并根据剧情状态选择下一节点
+/// </summary>
 public partial class StoryDirector : Node
 {
     [Export] public Godot.Collections.Array<StoryNode> Nodes { get; set; } = new();
@@ -46,7 +49,7 @@ public partial class StoryDirector : Node
         foreach (var (key, locked) in _state.Locks) _levels.LockDoor(key, locked);
     }
 
-    // Explicit debug jumps start a clean session. They never count as doorway events.
+    // 调试跳转会清空本轮进度，直接进入目标节点，跳过正常跨门时的剧情事件。
     public bool RestartAt(string id)
     {
         var target = Nodes.FirstOrDefault(n => n.Id == id);
@@ -70,8 +73,10 @@ public partial class StoryDirector : Node
         EmitSignal(SignalName.NodeEntered, node.Id);
     }
 
+    /// <summary>同一事件先执行所有匹配的响应，再用更新后的状态选择第一条匹配的分支。</summary>
     public void Report(StoryEvent kind, string source)
     {
+        // 动作发出的信号可能同步回调 Report，避免在当前事件处理完之前再次跳转。
         if (_current.Ending || _processing) return;
         _processing = true;
         try
@@ -139,6 +144,7 @@ public partial class StoryDirector : Node
 
     private void Schedule(StoryEvent kind, string key, float seconds)
     {
+        // 计时器可能在切换节点后才到期。用进场序号丢弃旧回调，即使重开后回到同一节点也能区分。
         int generation = _generation;
         GetTree().CreateTimer(seconds, false).Timeout += () =>
         {

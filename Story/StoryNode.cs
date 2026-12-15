@@ -1,6 +1,7 @@
 using Godot;
 using Godot.Collections;
 
+/// <summary>配置一个剧情节点的入口空间、进场动作、事件响应和分支。多个节点可以共用同一空间。</summary>
 [GlobalClass]
 public partial class StoryNode : Resource
 {

@@ -3,6 +3,9 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 
+/// <summary>
+/// 在编辑器中预览单个房间，运行时拼接整条路线，并在玩家跨门时切换当前房间。
+/// </summary>
 [Tool]
 public partial class LevelManager : Node3D
 {
@@ -58,7 +61,7 @@ public partial class LevelManager : Node3D
 		return HashCode.Combine(PreviewIndex, preview?.GeometryKey());
 	}
 
-	// The scene tree survives C# reloads even when managed references are lost.
+	// C# 重载后，旧预览节点仍可能留在场景树中。直接清空容器，避免重复生成。
 	private static void ClearChildren(Node root)
 	{
 		foreach (var child in root.GetChildren())
@@ -86,7 +89,7 @@ public partial class LevelManager : Node3D
 		}
 		catch (Exception error)
 		{
-			// An unfinished Inspector edit should leave the last valid preview visible.
+			// Inspector 里可能只填了一半。新房间创建失败时保留上一次有效预览。
 			_warning = $"Preview {PreviewIndex}: {error.Message}";
 		}
 		UpdateConfigurationWarnings();
@@ -95,7 +98,7 @@ public partial class LevelManager : Node3D
 	public override string[] _GetConfigurationWarnings() =>
 		string.IsNullOrEmpty(_warning) ? Array.Empty<string>() : new[] { _warning };
 
-	// Links are independent of the debug menu order. Include earlier rooms on reload.
+	// 从指定房间沿前驱回到起点，再按 NextLevelId 排出整条路线。调试菜单的顺序不影响拼接。
 	private List<LevelDefinition> BuildRoute(LevelDefinition start)
 	{
 		var byId = Levels.ToDictionary(level => level.Id);
@@ -125,7 +128,7 @@ public partial class LevelManager : Node3D
 		var doors = new Dictionary<string, SwingDoor>();
 		try
 		{
-			// Physics bodies must enter the scene tree in their final positions.
+			// 先对齐房间并移除入口封板，再加入场景树，避免碰撞体在模板原点挡住玩家。
 			foreach (var level in route) rooms.Add(level, level.CreateRoom());
 			for (int i = 1; i < route.Count; i++)
 			{
@@ -155,12 +158,13 @@ public partial class LevelManager : Node3D
 		_player.ResetPhysicsInterpolation();
 		Current = start;
 		EmitSignal(SignalName.LayoutLoaded);
-		// Restoring story locks must never reopen the way back.
+		// 恢复剧情记录可能会重新解锁已通过的门，最后统一锁住身后的出口。
 		foreach (var prior in route.TakeWhile(level => level != start))
 			_doors[prior.Id].SetLocked(true);
 		ActivateCurrentRoom();
 	}
 
+	/// <summary>将下一间的 EntrySocket 对齐当前房间的 Exit。右乘入口的逆变换，抵消入口相对房间原点的位移和旋转。</summary>
 	private static SwingDoor Align(Node3D from, Node3D to)
 	{
 		var exit = from.GetNode<Marker3D>("Exit");
@@ -172,6 +176,7 @@ public partial class LevelManager : Node3D
 
 	public void LockDoor(string from, bool locked) => _doors[from].SetLocked(locked);
 
+	/// <summary>原位替换尚未开启的门，保留交互 ID、锁定状态和当前房间的交互权限。</summary>
 	public void ChangeDoor(string from, PackedScene scene)
 	{
 		var old = _doors[from];
@@ -202,6 +207,7 @@ public partial class LevelManager : Node3D
 	public override void _PhysicsProcess(double delta)
 	{
 		if (Engine.IsEditorHint() || !_doors.TryGetValue(Current.Id, out var door) || !door.HasStarted) return;
+		// 门的局部负 Z 指向下一间。玩家中心越过门槛至少 5 cm 且仍在门洞内，才算跨门。
 		var local = door.ToLocal(_player.GlobalPosition);
 		if (local.Z >= -0.05f || local.Z < -0.5f || Mathf.Abs(local.X) > 0.65f ||
 			local.Y < -0.2f || local.Y > 2.2f) return;

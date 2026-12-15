@@ -1,5 +1,8 @@
 using Godot;
 
+/// <summary>
+/// 连接玩家交互、剧情和界面，区分拾取、阅读完成与普通交互，向剧情系统报告对应事件。
+/// </summary>
 public partial class Main : Node3D
 {
     private InteractionHud _hud;
@@ -23,6 +26,7 @@ public partial class Main : Node3D
         RestoreInteractions();
     }
 
+    /// <summary>重载后场景里的物件都是新实例。根据本轮记录隐藏已拾取物品，禁用已触发的一次性区域。</summary>
     private void RestoreInteractions()
     {
         _reading = null;
@@ -69,6 +73,7 @@ public partial class Main : Node3D
     {
         if (_reading == null || !(e.IsActionPressed("interact") ||
             e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })) return;
+        // 先消费关闭阅读面板的按键，避免同一次按键又触发附近的交互点或释放鼠标。
         GetViewport().SetInputAsHandled();
         string id = _reading;
         _reading = null;

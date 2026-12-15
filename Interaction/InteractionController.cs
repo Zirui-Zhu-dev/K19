@@ -1,6 +1,9 @@
 using Godot;
 using System.Collections.Generic;
 
+/// <summary>
+/// 管理玩家附近的交互点。按键时选最近的手动目标，自动区域每次进入最多触发一次。
+/// </summary>
 public partial class InteractionController : Node
 {
     [Signal] public delegate void TriggeredEventHandler(Interactable area);
@@ -42,7 +45,7 @@ public partial class InteractionController : Node
 
     public override void _PhysicsProcess(double delta)
     {
-        // Run outside BodyEntered. A listener may unload this entire level.
+        // 把自动触发留到物理帧处理，避免在 BodyEntered 回调中卸载整个房间。
         foreach (var area in _nearby)
         {
             if (area.Mode != Interactable.InteractionMode.Automatic || !area.Available ||

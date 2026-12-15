@@ -1,6 +1,9 @@
 using Godot;
 using System.Linq;
 
+/// <summary>
+/// F1 调试面板，显示玩家位姿和剧情进度，支持重载房间及跳转到指定节点。
+/// </summary>
 public partial class LevelDebug : CanvasLayer
 {
     private LevelManager _levels;

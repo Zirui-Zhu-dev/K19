@@ -1,4 +1,5 @@
 @tool
+## 为剧情资源的 Inspector 字段添加中文悬浮说明，卸载时还原原有提示。
 extends EditorPlugin
 
 const TIPS = {
@@ -50,6 +51,7 @@ func _exit_tree() -> void:
 
 func _added(node: Node) -> void:
     if node is EditorProperty:
+        # 等待属性行完成初始化再查找字段。延迟期间该行可能被重建，所以只传实例 ID。
         _attach.call_deferred(node.get_instance_id())
 
 func _attach(id: int) -> void:
@@ -66,7 +68,7 @@ func _attach(id: int) -> void:
     var text: String = tips.get(row.get_edited_property(), "")
     if text.is_empty():
         return
-    # Godot 4.7 uses the first HBox for the field name, before the value editor.
+    # Godot 4.7 的第一个 HBox 包含字段名，将提示挂在这里，保留右侧控件的原有提示。
     var field := row.get_child(0, true) as HBoxContainer
     if field == null or field.has_meta(&"_k19_previous_tip"):
         return

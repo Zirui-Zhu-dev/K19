@@ -1,5 +1,8 @@
 using Godot;
 
+/// <summary>
+/// 控制朝玩家一侧开启的单向门，处理门扇避让、跨门后的临时阻挡和自动关门。
+/// </summary>
 public partial class SwingDoor : Node3D
 {
     [Export(PropertyHint.Range, "0.25,2,0.05")] public float Duration { get; set; } = 0.85f;
@@ -42,7 +45,7 @@ public partial class SwingDoor : Node3D
     public void SealBehindPlayer()
     {
         SetLocked(true);
-        // Block reversal immediately while the capsule is still straddling the threshold.
+        // 跨门时胶囊体还横跨门槛，先在玩家身后放一块临时挡板，防止立即退回。
         _stop = new StaticBody3D { Position = new Vector3(0, 1.1f, _playerRadius - 0.02f) };
         _stop.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(_width, 2.2f, 0.04f) } });
         AddChild(_stop);
@@ -55,7 +58,7 @@ public partial class SwingDoor : Node3D
         SetPhysicsProcess(true);
     }
 
-    // Keep the capsule clear of the remaining swing arc, even with forward input held.
+    // 用门扇宽度加安全余量估算扫过的圆弧。玩家还在弧内时先推开玩家，再继续转门。
     private bool MakeRoom(float dt)
     {
         var local = ToLocal(_player.GlobalPosition);
@@ -63,6 +66,7 @@ public partial class SwingDoor : Node3D
         if (x < -_margin || x > _width * Mathf.Cos(_leaf.Rotation.Y) + _margin) return true;
 
         float radius = _width + _margin;
+        // 以铰链为圆心，按玩家的横向位置 x 求出沿门法线还需退让的距离。
         float gap = Mathf.Sqrt(Mathf.Max(0, radius * radius - x * x)) - local.Z;
         if (gap <= 0) return true;
 
@@ -78,7 +82,7 @@ public partial class SwingDoor : Node3D
         if (!closing && !MakeRoom((float)delta)) return;
         if (closing && _stop.Position.Z > 0)
         {
-            // Wait for the capsule to clear the door before moving the stop.
+            // 等玩家完全离开门扇厚度范围，再把挡板移到门槛内侧并开始关门。
             if (ToLocal(_player.GlobalPosition).Z > -_margin - 0.04f) return;
             _stop.Position = new Vector3(0, 1.1f, -0.05f);
         }

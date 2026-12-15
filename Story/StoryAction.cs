@@ -1,5 +1,8 @@
 using Godot;
 
+/// <summary>
+/// 配置一条剧情动作。Key 的含义随动作类型变化，例如字幕用正文，换门用出口所在的关卡 ID。
+/// </summary>
 [GlobalClass]
 public partial class StoryAction : Resource
 {
