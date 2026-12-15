@@ -14,7 +14,8 @@ public partial class FirstPersonPlayer : CharacterBody3D
 	private Camera3D _camera = null!;
 	private bool _walkingEnabled;
 	public bool Reading { get; set; }
-	public bool GameplayInputEnabled => _walkingEnabled && !Reading;
+	internal bool WatchingCard { get; set; }
+	public bool GameplayInputEnabled => _walkingEnabled && !Reading && !WatchingCard;
 
 	public override void _Ready()
 	{

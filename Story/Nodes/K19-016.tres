@@ -1,9 +1,48 @@
 [gd_resource type="Resource" script_class="StoryNode" format=3]
 
 [ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
+[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+
+[sub_resource type="Resource" id="enter0"]
+script = ExtResource("action")
+Kind = 2
+Key = "同样在六舱待过……我活了下来，还能站在雨里看他们下葬。"
+
+[sub_resource type="Resource" id="enter1"]
+script = ExtResource("action")
+Kind = 6
+Key = "burial.rain"
+Seconds = 4
+
+[sub_resource type="Resource" id="enter2"]
+script = ExtResource("action")
+Kind = 6
+Key = "burial.end"
+Seconds = 8
+
+[sub_resource type="Resource" id="react0Act0"]
+script = ExtResource("action")
+Kind = 2
+Key = "连那张没洗出来的合影，都不允许刻在他们的墓碑上。"
+
+[sub_resource type="Resource" id="react0"]
+script = ExtResource("rule")
+Trigger = 5
+Sources = PackedStringArray("burial.rain")
+Actions = Array[ExtResource("action")]([SubResource("react0Act0")])
+
+[sub_resource type="Resource" id="go0"]
+script = ExtResource("rule")
+Trigger = 5
+Sources = PackedStringArray("burial.end")
+NextNode = "K19-017"
 
 [resource]
 script = ExtResource("node")
 Id = "K19-016"
-Title = "葬礼 · 停棺区"
+Title = "葬礼 · 秘密下葬"
 EntryLevel = "K19-016"
+OnEnter = Array[ExtResource("action")]([SubResource("enter0"), SubResource("enter1"), SubResource("enter2")])
+Reactions = Array[ExtResource("rule")]([SubResource("react0")])
+Transitions = Array[ExtResource("rule")]([SubResource("go0")])

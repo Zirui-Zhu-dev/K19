@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="StoryNode" format=3]
+
+[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
+[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+
+[sub_resource type="Resource" id="react0Act0"]
+script = ExtResource("action")
+Kind = 2
+Key = "阿尔希波夫　……一共八个人。"
+
+[sub_resource type="Resource" id="react0Act1"]
+script = ExtResource("action")
+Kind = 6
+Key = "crew.embers"
+Seconds = 2.5
+
+[sub_resource type="Resource" id="react0"]
+script = ExtResource("rule")
+Trigger = 0
+Sources = PackedStringArray("crew.touch")
+Actions = Array[ExtResource("action")]([SubResource("react0Act0"), SubResource("react0Act1")])
+
+[sub_resource type="Resource" id="go0"]
+script = ExtResource("rule")
+Trigger = 5
+Sources = PackedStringArray("crew.embers")
+NextNode = "K19-015"
+
+[resource]
+script = ExtResource("node")
+Id = "K19-013"
+Title = "直面士兵 · 居住舱"
+EntryLevel = "K19-013"
+Reactions = Array[ExtResource("rule")]([SubResource("react0")])
+Transitions = Array[ExtResource("rule")]([SubResource("go0")])

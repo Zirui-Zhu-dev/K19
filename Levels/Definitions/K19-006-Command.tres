@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LevelDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://Levels/Props/DistressRadio.tscn" id="DistressRadio"]
+[ext_resource type="Script" path="res://Levels/LevelDefinition.cs" id="level"]
+[ext_resource type="Script" path="res://Levels/LevelSpawn.cs" id="spawn"]
+[ext_resource type="PackedScene" path="res://Levels/Templates/CommandRoom.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://img/K19-006_01.jpeg" id="image"]
+
+[sub_resource type="Resource" id="DistressRadio"]
+script = ExtResource("spawn")
+Prefab = ExtResource("DistressRadio")
+Anchor = "Center"
+
+[resource]
+script = ExtResource("level")
+Id = "K19-006-Command"
+DisplayName = "指挥室 · 失联"
+NextLevelId = "K19-005-Reactor"
+LevelScene = ExtResource("scene")
+Spawns = Array[ExtResource("spawn")]([SubResource("DistressRadio")])
+Emergency = true
+InitialImage = ExtResource("image")

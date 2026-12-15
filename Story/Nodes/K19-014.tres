@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryNode" format=3]
+
+[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+
+[resource]
+script = ExtResource("node")
+Id = "K19-014"
+Title = "结局 D　·　良心的谴责和审判"
+EntryLevel = "K19-014"
+Background = 1
+CardText = "“1961 年 7 月，K-19 号潜艇成功获救。全艇无人死亡。”\n你一遍遍对自己这样复述，直到自己也快要信以为真。\n可有些门一旦关上，就再也没有人能走出来了——连同敲门声一起。"
+Ending = true

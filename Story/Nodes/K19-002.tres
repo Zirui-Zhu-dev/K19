@@ -1,17 +1,27 @@
 [gd_resource type="Resource" script_class="StoryNode" format=3 uid="uid://bofu6kmnagusb"]
 
-[ext_resource type="Script" uid="uid://buhmn14hppa3a" path="res://Story/StoryRule.cs" id="2_141vd"]
-[ext_resource type="Script" uid="uid://dtbmu3gs55bmx" path="res://Story/StoryCondition.cs" id="3_y6jao"]
-[ext_resource type="Script" uid="uid://dft5ghj65kyo1" path="res://Story/StoryAction.cs" id="action"]
-[ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
+[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
 
-[sub_resource type="Resource" id="enter"]
+[sub_resource type="Resource" id="enter0"]
 script = ExtResource("action")
 Kind = 6
 Key = "crew.arrival"
 
-[sub_resource type="Resource" id="leave"]
-script = ExtResource("2_141vd")
+[sub_resource type="Resource" id="react0Act0"]
+script = ExtResource("action")
+Kind = 2
+Key = "阿廖沙　副艇长，那张合影能洗一张给我吗？上次我正好眨眼了。\n阿尔希波夫　能。等返航靠岸。"
+
+[sub_resource type="Resource" id="react0"]
+script = ExtResource("rule")
+Trigger = 3
+Sources = PackedStringArray("crew.greeting")
+Actions = Array[ExtResource("action")]([SubResource("react0Act0")])
+
+[sub_resource type="Resource" id="go0"]
+script = ExtResource("rule")
 Trigger = 4
 Sources = PackedStringArray("K19-003")
 NextNode = "K19-003"
@@ -21,5 +31,6 @@ script = ExtResource("node")
 Id = "K19-002"
 Title = "生活舱"
 EntryLevel = "K19-002"
-OnEnter = Array[ExtResource("action")]([SubResource("enter")])
-Transitions = Array[ExtResource("2_141vd")]([SubResource("leave")])
+OnEnter = Array[ExtResource("action")]([SubResource("enter0")])
+Reactions = Array[ExtResource("rule")]([SubResource("react0")])
+Transitions = Array[ExtResource("rule")]([SubResource("go0")])

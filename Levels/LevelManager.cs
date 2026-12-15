@@ -28,6 +28,8 @@ public partial class LevelManager : Node3D
 	private Dictionary<string, SwingDoor> _doors;
 	private Dictionary<LevelDefinition, Node3D> _rooms;
 	private FirstPersonPlayer _player;
+	private StoryNode _story;
+	private LevelDefinition _returnFrom;
 	private double _elapsed;
 	private int? _previewKey;
 	private string _warning = "";
@@ -117,12 +119,13 @@ public partial class LevelManager : Node3D
 		return route;
 	}
 
-	public void LoadLevel(string id) => Load(Levels.First(level => level.Id == id));
+	public void LoadLevel(string id, bool keepPose = false) => Load(Levels.First(level => level.Id == id), keepPose);
 
 	public void LoadIndex(int index) => Load(Levels[index]);
 
-	private void Load(LevelDefinition start)
+	private void Load(LevelDefinition start, bool keepPose = false)
 	{
+		var pose = keepPose ? _rooms[Current].GlobalTransform.AffineInverse() * _player.GlobalTransform : default;
 		var route = BuildRoute(start);
 		var rooms = new Dictionary<LevelDefinition, Node3D>();
 		var doors = new Dictionary<string, SwingDoor>();
@@ -144,6 +147,7 @@ public partial class LevelManager : Node3D
 
 		var runtime = GetNode<Node3D>("RuntimeRoot");
 		ClearChildren(runtime);
+		_returnFrom = null;
 		_rooms = rooms;
 		_doors = doors;
 		foreach (var room in rooms.Values) runtime.AddChild(room, true);
@@ -152,15 +156,15 @@ public partial class LevelManager : Node3D
 			_doors[from.Id].ConnectRooms(_player, $"door.{from.Id}.{from.NextLevelId}");
 
 		var spawn = _rooms[start].GetNode<Marker3D>("Entrance");
-		_player.GlobalTransform = spawn.GlobalTransform.Orthonormalized();
+		_player.GlobalTransform = keepPose ? _rooms[start].GlobalTransform * pose : spawn.GlobalTransform.Orthonormalized();
 		_player.Velocity = Vector3.Zero;
-		_player.GetNode<Camera3D>("Camera3D").Rotation = Vector3.Zero;
+		if (!keepPose) _player.GetNode<Camera3D>("Camera3D").Rotation = Vector3.Zero;
 		_player.ResetPhysicsInterpolation();
 		Current = start;
 		EmitSignal(SignalName.LayoutLoaded);
 		// 恢复剧情记录可能会重新解锁已通过的门，最后统一锁住身后的出口。
 		foreach (var prior in route.TakeWhile(level => level != start))
-			_doors[prior.Id].SetLocked(true);
+			if (prior != _returnFrom) _doors[prior.Id].SetLocked(true);
 		ActivateCurrentRoom();
 	}
 
@@ -196,24 +200,53 @@ public partial class LevelManager : Node3D
 		old.QueueFree();
 	}
 
-	private void ActivateCurrentRoom()
+	/// <summary>只在当前剧情节点指定的连接上开放双向通行。离开节点立即收回权限。</summary>
+	internal void SetStoryContext(StoryNode node)
+	{
+		_story = node;
+		if (_returnFrom != null) _doors[_returnFrom.Id].ClosePassage();
+		_returnFrom = string.IsNullOrEmpty(node.ReturnVia) ? null : _rooms.Keys.First(l => l.Id == node.ReturnVia);
+		if (_returnFrom != null) _doors[_returnFrom.Id].SetLocked(false);
+		RefreshAreas();
+	}
+
+	private void RefreshAreas()
 	{
 		foreach (var (definition, room) in _rooms)
 			foreach (var area in room.FindChildren("*", "Area3D", true, false).OfType<Interactable>())
-				area.RoomActive = definition == Current;
+				area.RoomActive = definition == Current &&
+					(string.IsNullOrEmpty(area.RequiredNode) || area.RequiredNode == _story?.Id);
+
+		// 门的 Area 挂在指挥室一侧，从另一侧接近时也要能按 E。
+		if (_returnFrom != null)
+		{
+			var trigger = _doors[_returnFrom.Id].GetNode<Interactable>("Interactable");
+			trigger.RoomActive = true;
+			var other = Current == _returnFrom ? _rooms.Keys.First(l => l.Id == Current.NextLevelId) : _returnFrom;
+			trigger.Prompt = $"开门前往{other.DisplayName}";
+		}
+	}
+
+	private void ActivateCurrentRoom()
+	{
+		RefreshAreas();
 		EmitSignal(SignalName.LevelChanged, Current.Id);
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (Engine.IsEditorHint() || !_doors.TryGetValue(Current.Id, out var door) || !door.HasStarted) return;
+		if (Engine.IsEditorHint()) return;
+		bool reverse = _returnFrom?.NextLevelId == Current.Id;
+		var from = reverse ? _returnFrom : Current;
+		if (!_doors.TryGetValue(from.Id, out var door) || !door.HasStarted) return;
 		// 门的局部负 Z 指向下一间。玩家中心越过门槛至少 5 cm 且仍在门洞内，才算跨门。
 		var local = door.ToLocal(_player.GlobalPosition);
-		if (local.Z >= -0.05f || local.Z < -0.5f || Mathf.Abs(local.X) > 0.65f ||
+		float depth = reverse ? local.Z : -local.Z;
+		if (depth <= 0.05f || depth > 0.5f || Mathf.Abs(local.X) > 0.65f ||
 			local.Y < -0.2f || local.Y > 2.2f) return;
 
-		door.SealBehindPlayer();
-		Current = Levels.First(level => level.Id == Current.NextLevelId);
+		if (from != _returnFrom) door.SealBehindPlayer();
+		Current = reverse ? from : Levels.First(level => level.Id == from.NextLevelId);
 		ActivateCurrentRoom();
 		EmitSignal(SignalName.DoorCrossed, Current.Id);
 	}

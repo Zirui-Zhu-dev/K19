@@ -5,5 +5,7 @@
 [resource]
 script = ExtResource("node")
 Id = "K19-009"
-Title = "军事法庭"
+Title = "结局 C　·　军事法庭"
 EntryLevel = "K19-009"
+CardText = "1961 年 7 月，因为那声求救，K-19 号全体艇员在救援船抵达后安全撤离。\n阿廖沙活了下来。而你的军装、勋章与名字，被留在了军事法庭的卷宗里。\n世界继续沿着另一条看不见的河道流淌，再也没有一艘潜艇向你敞开舱门。"
+Ending = true

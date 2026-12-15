@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="LevelDefinition" format=3 uid="uid://bj5kbny5aoxpm"]
 
+[ext_resource type="PackedScene" path="res://Levels/Props/CrewGreeting.tscn" id="CrewGreeting"]
 [ext_resource type="Script" uid="uid://lxhulkcmqss7" path="res://Levels/LevelDefinition.cs" id="1_def"]
 [ext_resource type="Script" uid="uid://6ypioryjaanf" path="res://Levels/LevelSpawn.cs" id="2_spawn"]
 [ext_resource type="PackedScene" path="res://Levels/Props/Case.tscn" id="3_prop"]
@@ -11,11 +12,16 @@ script = ExtResource("2_spawn")
 Prefab = ExtResource("3_prop")
 Anchor = "LeftFar"
 
+[sub_resource type="Resource" id="CrewGreeting"]
+script = ExtResource("2_spawn")
+Prefab = ExtResource("CrewGreeting")
+Anchor = "Center"
+
 [resource]
 script = ExtResource("1_def")
 Id = "K19-002"
 DisplayName = "休息舱"
 NextLevelId = "K19-003"
 LevelScene = ExtResource("6_room")
-Spawns = Array[ExtResource("2_spawn")]([SubResource("Spawn")])
+Spawns = Array[ExtResource("2_spawn")]([SubResource("Spawn"), SubResource("CrewGreeting")])
 InitialImage = ExtResource("4_initial")

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Interaction/Interactable.tscn" id="area"]
+[ext_resource type="PackedScene" path="res://Levels/Props/YellowSoldier.tscn" id="soldier"]
+
+
+[node name="CrewGreeting" type="Node3D"]
+
+[node name="Alyosha" instance=ExtResource("soldier") parent="."]
+position = Vector3(0.78, 0, 1.1)
+[node name="Greeting" instance=ExtResource("area") parent="."]
+position = Vector3(0, 0.95, 1.22)
+Id = "crew.greeting"
+Prompt = ""
+Radius = 1.35
+RequiredNode = "K19-002"
+Mode = 1

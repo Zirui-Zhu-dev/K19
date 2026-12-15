@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="LevelDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://Levels/Props/Confrontation.tscn" id="Confrontation"]
+[ext_resource type="PackedScene" path="res://Levels/Props/BlueLeak.tscn" id="BlueLeak"]
+[ext_resource type="Script" path="res://Levels/LevelDefinition.cs" id="level"]
+[ext_resource type="Script" path="res://Levels/LevelSpawn.cs" id="spawn"]
+[ext_resource type="PackedScene" path="res://Levels/Templates/ReactorRoom.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://img/K19-008_04.png" id="image"]
+
+[sub_resource type="Resource" id="Confrontation"]
+script = ExtResource("spawn")
+Prefab = ExtResource("Confrontation")
+Anchor = "Center"
+
+[sub_resource type="Resource" id="BlueLeak"]
+script = ExtResource("spawn")
+Prefab = ExtResource("BlueLeak")
+Anchor = "Breach"
+YawDegrees = 90
+
+[resource]
+script = ExtResource("level")
+Id = "K19-010"
+DisplayName = "反应堆舱 · 归来"
+NextLevelId = "K19-013"
+LevelScene = ExtResource("scene")
+Spawns = Array[ExtResource("spawn")]([SubResource("Confrontation"), SubResource("BlueLeak")])
+Emergency = true
+InitialImage = ExtResource("image")

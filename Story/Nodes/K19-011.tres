@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="StoryNode" format=3]
+
+[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
+[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+
+[sub_resource type="Resource" id="enter0"]
+script = ExtResource("action")
+Kind = 3
+Key = "K19-010"
+
+[sub_resource type="Resource" id="enter1"]
+script = ExtResource("action")
+Kind = 2
+Key = "阿廖沙　副艇长……那张照片……您还留着吗？\n为什么是我们进去？"
+
+[sub_resource type="Resource" id="enter2"]
+script = ExtResource("action")
+Kind = 6
+Key = "crew.question"
+Seconds = 3.5
+
+[sub_resource type="Resource" id="react0Act0"]
+script = ExtResource("action")
+Kind = 4
+Key = "K19-010"
+
+[sub_resource type="Resource" id="react0"]
+script = ExtResource("rule")
+Trigger = 5
+Sources = PackedStringArray("crew.question")
+Actions = Array[ExtResource("action")]([SubResource("react0Act0")])
+
+[sub_resource type="Resource" id="go0"]
+script = ExtResource("rule")
+Trigger = 4
+Sources = PackedStringArray("K19-013")
+NextNode = "K19-013"
+
+[resource]
+script = ExtResource("node")
+Id = "K19-011"
+Title = "直面士兵 · 反应堆舱"
+EntryLevel = "K19-010"
+OnEnter = Array[ExtResource("action")]([SubResource("enter0"), SubResource("enter1"), SubResource("enter2")])
+Reactions = Array[ExtResource("rule")]([SubResource("react0")])
+Transitions = Array[ExtResource("rule")]([SubResource("go0")])

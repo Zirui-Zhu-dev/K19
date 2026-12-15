@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="LevelDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://Levels/Props/BlueLeak.tscn" id="BlueLeak"]
+[ext_resource type="Script" path="res://Levels/LevelDefinition.cs" id="level"]
+[ext_resource type="Script" path="res://Levels/LevelSpawn.cs" id="spawn"]
+[ext_resource type="PackedScene" path="res://Levels/Templates/RestCabin.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://img/K19-012_01.png" id="image"]
+
+[sub_resource type="Resource" id="BlueLeak"]
+script = ExtResource("spawn")
+Prefab = ExtResource("BlueLeak")
+Anchor = "Center"
+Offset = Vector3(0, 0.66, -4.25)
+
+[resource]
+script = ExtResource("level")
+Id = "K19-012"
+DisplayName = "生活舱 · 撤离"
+NextLevelId = "K19-014"
+LevelScene = ExtResource("scene")
+Spawns = Array[ExtResource("spawn")]([SubResource("BlueLeak")])
+Emergency = true
+InitialImage = ExtResource("image")

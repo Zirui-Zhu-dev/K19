@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="LevelDefinition" format=3 uid="uid://di0mcfn3h6pi1"]
 
+[ext_resource type="PackedScene" path="res://Levels/Props/RepairTeam.tscn" id="RepairTeam"]
 [ext_resource type="PackedScene" path="res://Levels/Props/BlueLeak.tscn" id="blue"]
 [ext_resource type="Texture2D" uid="uid://juggl5n20ri7" path="res://img/K19-005_02.jpeg" id="image"]
 [ext_resource type="Script" uid="uid://lxhulkcmqss7" path="res://Levels/LevelDefinition.cs" id="level"]
@@ -18,11 +19,16 @@ script = ExtResource("spawn")
 Prefab = ExtResource("steam")
 Anchor = "Leak"
 
+[sub_resource type="Resource" id="RepairTeam"]
+script = ExtResource("spawn")
+Prefab = ExtResource("RepairTeam")
+Anchor = "Center"
+
 [resource]
 script = ExtResource("level")
 Id = "K19-005-Reactor"
 DisplayName = "反应堆舱 · 警报"
 LevelScene = ExtResource("scene")
-Spawns = Array[ExtResource("spawn")]([SubResource("glow"), SubResource("leak")])
+Spawns = Array[ExtResource("spawn")]([SubResource("glow"), SubResource("leak"), SubResource("RepairTeam")])
 Emergency = true
 InitialImage = ExtResource("image")

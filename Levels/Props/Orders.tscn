@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Interaction/Interactable.tscn" id="area"]
+[ext_resource type="Script" path="res://Interaction/Pickup.cs" id="pickup"]
+
+[sub_resource type="StandardMaterial3D" id="FolderMat"]
+albedo_color = Color(0.65, 0.02, 0.025, 1)
+emission_enabled = true
+emission = Color(0.65, 0.02, 0.025, 1)
+emission_energy_multiplier = 0.17
+
+[sub_resource type="BoxMesh" id="Folder"]
+size = Vector3(0.33, 0.025, 0.42)
+material = SubResource("FolderMat")
+[sub_resource type="StandardMaterial3D" id="SealMat"]
+albedo_color = Color(1, 0.8, 0.45, 1)
+
+[sub_resource type="BoxMesh" id="Seal"]
+size = Vector3(0.19, 0.005, 0.06)
+material = SubResource("SealMat")
+
+[node name="Orders" type="Node3D"]
+script = ExtResource("pickup")
+ItemName = "北方舰队司令部密电　·　绝密"
+Body = "发往　K-19 号潜艇指挥部\n\n一、任务期间潜艇须严格维持全频段无线电静默，直至返航进入我方领海。\n\n二、严禁在北大西洋演习海区暴露本艇机动坐标及动力系统工况。\n\n三、一切未获舰队司令部授权的对外通联，均视为严重违纪及泄密行为，依战时军法惩处。"
+
+[node name="Folder" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.045, 0)
+mesh = SubResource("Folder")
+[node name="Seal" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.066, 0.08)
+mesh = SubResource("Seal")
+[node name="Read" instance=ExtResource("area") parent="."]
+position = Vector3(0, 0.15, 0)
+Id = "command.orders"
+Prompt = "翻阅《极地》演习命令书"
+Radius = 1.52
+RequiredNode = "K19-003"

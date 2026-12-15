@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Interaction/Interactable.tscn" id="area"]
+[ext_resource type="PackedScene" path="res://Levels/Props/YellowSoldier.tscn" id="soldier"]
+
+
+[node name="GhostSailor" type="Node3D"]
+
+[node name="Sailor" instance=ExtResource("soldier") parent="."]
+position = Vector3(-0.76, 0, -0.74)
+[node name="BlueGlow" type="OmniLight3D" parent="."]
+position = Vector3(-0.6, 1.15, -0.55)
+light_color = Color(0.05, 0.46, 1, 1)
+light_energy = 5.5
+omni_range = 2.6
+[node name="Touch" instance=ExtResource("area") parent="."]
+position = Vector3(-0.76, 1, -0.74)
+Id = "crew.touch"
+Prompt = "伸手触碰水兵"
+Radius = 1.17
+RequiredNode = "K19-013"

@@ -52,11 +52,13 @@ flowchart TD
     N020 -->|白屏切入| N022
 ```
 
+[Godot 白盒操作和节点配置](TechnicalDesign.md#白盒流程验收)
+
 ## 按结局查路线
 
 共同开场　[001](Story.md#k19-001) → [002](Story.md#k19-002) → [003](Story.md#k19-003) → [004](Story.md#k19-004) → [005](Story.md#k19-005) → [006](Story.md#k19-006)。下表从无线电失联开始，点击编号即可打开对应文本框的记录。
 
-| 结局 | 标题 | 推测路径 |
+| 结局 | 标题 | 剧情路径 |
 |---|---|---|
 | A | 核弹头爆炸 | [006](Story.md#k19-006) → [008](Story.md#k19-008) → [010](Story.md#k19-010) → [011](Story.md#k19-011) → [013](Story.md#k19-013) → [015](Story.md#k19-015) → [016](Story.md#k19-016) → [017](Story.md#k19-017) → [018](Story.md#k19-018) → [020](Story.md#k19-020) → [022](Story.md#k19-022) |
 | B | 病床上的蓝火 | [006](Story.md#k19-006) → [008](Story.md#k19-008) → [010](Story.md#k19-010) → [011](Story.md#k19-011) → [013](Story.md#k19-013) → [015](Story.md#k19-015) → [016](Story.md#k19-016) → [017](Story.md#k19-017) → [018](Story.md#k19-018) → [019](Story.md#k19-019) → [021](Story.md#k19-021) |

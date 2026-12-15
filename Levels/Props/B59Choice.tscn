@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Interaction/Interactable.tscn" id="area"]
+
+[sub_resource type="StandardMaterial3D" id="BaseMat"]
+albedo_color = Color(0.07, 0.1, 0.11, 1)
+
+[sub_resource type="BoxMesh" id="Base"]
+size = Vector3(1.64, 0.11, 0.32)
+material = SubResource("BaseMat")
+[sub_resource type="StandardMaterial3D" id="GreenMat"]
+albedo_color = Color(0.015, 0.89, 0.23, 1)
+emission_enabled = true
+emission = Color(0.015, 0.89, 0.23, 1)
+emission_energy_multiplier = 1.35
+
+[sub_resource type="BoxMesh" id="Green"]
+size = Vector3(0.25, 0.085, 0.2)
+material = SubResource("GreenMat")
+[sub_resource type="StandardMaterial3D" id="RedMat"]
+albedo_color = Color(1, 0.035, 0.025, 1)
+emission_enabled = true
+emission = Color(1, 0.035, 0.025, 1)
+emission_energy_multiplier = 1.35
+
+[sub_resource type="BoxMesh" id="Red"]
+size = Vector3(0.25, 0.085, 0.2)
+material = SubResource("RedMat")
+
+[node name="B59Choice" type="Node3D"]
+
+[node name="Approach" instance=ExtResource("area") parent="."]
+position = Vector3(0, 1, 1)
+Id = "bridge.approach"
+Prompt = ""
+Radius = 1.03
+RequiredNode = "K19-017"
+Mode = 1
+[node name="Base" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.997, -1.135)
+mesh = SubResource("Base")
+[node name="Green" type="MeshInstance3D" parent="."]
+position = Vector3(-0.55, 1.093, -1.135)
+mesh = SubResource("Green")
+[node name="Red" type="MeshInstance3D" parent="."]
+position = Vector3(0.55, 1.093, -1.135)
+mesh = SubResource("Red")
+[node name="Left" instance=ExtResource("area") parent="."]
+position = Vector3(-0.55, 1.1, -1.09)
+Id = "bridge.green"
+Prompt = "绿色按钮　·　拒绝"
+Radius = 1.04
+RequiredNode = "K19-018"
+[node name="Right" instance=ExtResource("area") parent="."]
+position = Vector3(0.55, 1.1, -1.09)
+Id = "bridge.red"
+Prompt = "红色按钮　·　同意"
+Radius = 1.04
+RequiredNode = "K19-018"

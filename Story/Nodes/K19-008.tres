@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="StoryNode" format=3]
+
+[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
+[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+
+[sub_resource type="Resource" id="enter0"]
+script = ExtResource("action")
+Kind = 6
+Key = "crew.return"
+Seconds = 5.5
+
+[sub_resource type="Resource" id="go0"]
+script = ExtResource("rule")
+Trigger = 5
+Sources = PackedStringArray("crew.return")
+NextNode = "K19-010"
+
+[resource]
+script = ExtResource("node")
+Id = "K19-008"
+Title = "命令抢修组"
+EntryLevel = "K19-005-Reactor"
+OnEnter = Array[ExtResource("action")]([SubResource("enter0")])
+Transitions = Array[ExtResource("rule")]([SubResource("go0")])
+CardText = "阿尔希波夫　第一组进去，每人十分钟，换班出来。\n阿廖沙　明白，副艇长。\n\n“接……接上了……副艇长，嘴里全是铁锈味……我什么都看不清了……”"

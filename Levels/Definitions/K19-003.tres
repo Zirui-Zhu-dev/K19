@@ -1,9 +1,16 @@
 [gd_resource type="Resource" script_class="LevelDefinition" format=3 uid="uid://bj5olnul7jqid"]
 
+[ext_resource type="PackedScene" path="res://Levels/Props/Orders.tscn" id="Orders"]
 [ext_resource type="Script" uid="uid://6ypioryjaanf" path="res://Levels/LevelSpawn.cs" id="3_4rjpo"]
 [ext_resource type="Texture2D" uid="uid://i2eo2uxg8yuq" path="res://img/K19-003_01.png" id="image"]
 [ext_resource type="Script" uid="uid://lxhulkcmqss7" path="res://Levels/LevelDefinition.cs" id="level"]
 [ext_resource type="PackedScene" path="res://Levels/Templates/CommandRoom.tscn" id="scene"]
+
+[sub_resource type="Resource" id="Orders"]
+script = ExtResource("3_4rjpo")
+Prefab = ExtResource("Orders")
+Anchor = "Charts"
+Offset = Vector3(-0.65, 0, 0.14)
 
 [resource]
 script = ExtResource("level")
@@ -11,4 +18,5 @@ Id = "K19-003"
 DisplayName = "指挥室"
 NextLevelId = "K19-004"
 LevelScene = ExtResource("scene")
+Spawns = Array[ExtResource("3_4rjpo")]([SubResource("Orders")])
 InitialImage = ExtResource("image")

@@ -1,11 +1,26 @@
 [gd_resource type="Resource" script_class="StoryNode" format=3 uid="uid://ds662rqxtpyhb"]
 
-[ext_resource type="Script" uid="uid://dft5ghj65kyo1" path="res://Story/StoryAction.cs" id="1_bhb24"]
-[ext_resource type="Script" uid="uid://dtbmu3gs55bmx" path="res://Story/StoryCondition.cs" id="3_6q1sx"]
-[ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="node"]
-[ext_resource type="Script" uid="uid://buhmn14hppa3a" path="res://Story/StoryRule.cs" id="rule"]
+[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
+[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
 
-[sub_resource type="Resource" id="cross"]
+[sub_resource type="Resource" id="enter0"]
+script = ExtResource("action")
+Kind = 2
+Key = "无线电员　长波静默保持正常。右舷两海里外有不明舰艇。"
+
+[sub_resource type="Resource" id="react0Act0"]
+script = ExtResource("action")
+Kind = 2
+Key = "阿尔希波夫　继续保持静默。按计划航速去反应堆舱例行巡检。"
+
+[sub_resource type="Resource" id="react0"]
+script = ExtResource("rule")
+Trigger = 2
+Sources = PackedStringArray("command.orders")
+Actions = Array[ExtResource("action")]([SubResource("react0Act0")])
+
+[sub_resource type="Resource" id="go0"]
 script = ExtResource("rule")
 Trigger = 4
 Sources = PackedStringArray("K19-004")
@@ -16,4 +31,6 @@ script = ExtResource("node")
 Id = "K19-003"
 Title = "指挥室"
 EntryLevel = "K19-003"
-Transitions = Array[ExtResource("rule")]([SubResource("cross")])
+OnEnter = Array[ExtResource("action")]([SubResource("enter0")])
+Reactions = Array[ExtResource("rule")]([SubResource("react0")])
+Transitions = Array[ExtResource("rule")]([SubResource("go0")])

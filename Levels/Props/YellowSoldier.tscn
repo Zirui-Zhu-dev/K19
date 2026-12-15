@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="YellowMat"]
+albedo_color = Color(1, 0.76, 0.015, 1)
+emission_enabled = true
+emission = Color(1, 0.76, 0.015, 1)
+emission_energy_multiplier = 0.65
+
+[sub_resource type="BoxMesh" id="Yellow"]
+size = Vector3(0.54, 1.66, 0.5)
+material = SubResource("YellowMat")
+
+[node name="YellowSoldier" type="Node3D"]
+
+[node name="Block" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.83, 0)
+mesh = SubResource("Yellow")

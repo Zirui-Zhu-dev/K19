@@ -5,11 +5,17 @@ using Godot.Collections;
 [GlobalClass]
 public partial class StoryNode : Resource
 {
+	public enum Backdrop { Scene, Black, White }
+
 	[Export] public string Id { get; set; } = "";
 	[Export] public string Title { get; set; } = "";
 	[Export] public string EntryLevel { get; set; } = "";
+	[Export] public string ReturnVia { get; set; } = "";
+	[Export] public bool KeepPose { get; set; }
 	[Export] public Array<StoryAction> OnEnter { get; set; } = new();
 	[Export] public Array<StoryRule> Reactions { get; set; } = new();
 	[Export] public Array<StoryRule> Transitions { get; set; } = new();
+	[Export] public Backdrop Background { get; set; }
+	[Export(PropertyHint.MultilineText)] public string CardText { get; set; } = "";
 	[Export] public bool Ending { get; set; }
 }

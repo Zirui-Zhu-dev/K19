@@ -1,7 +1,7 @@
 using Godot;
 
 /// <summary>
-/// 控制朝玩家一侧开启的单向门，处理门扇避让、跨门后的临时阻挡和自动关门。
+/// 控制朝玩家一侧开启的舱门，处理门扇避让、跨门后的临时阻挡和自动关门。
 /// </summary>
 public partial class SwingDoor : Node3D
 {
@@ -11,6 +11,8 @@ public partial class SwingDoor : Node3D
     private CharacterBody3D _player;
     private float _width, _margin, _playerRadius;
     private float _elapsed;
+    private float _side = 1;
+    private bool _closing;
     private const float OpenAngle = -Mathf.Pi / 2;
     private StaticBody3D _stop;
     public bool Locked { get; private set; }
@@ -42,18 +44,26 @@ public partial class SwingDoor : Node3D
         GetNode<Interactable>("Interactable").Enabled = !locked && !HasStarted;
     }
 
-    public void SealBehindPlayer()
+    public void ClosePassage()
     {
         SetLocked(true);
+        _closing = true;
+        SetPhysicsProcess(true);
+    }
+
+    public void SealBehindPlayer()
+    {
+        ClosePassage();
         // 跨门时胶囊体还横跨门槛，先在玩家身后放一块临时挡板，防止立即退回。
         _stop = new StaticBody3D { Position = new Vector3(0, 1.1f, _playerRadius - 0.02f) };
         _stop.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(_width, 2.2f, 0.04f) } });
         AddChild(_stop);
-        SetPhysicsProcess(true);
     }
 
     private void Open()
     {
+        // 从门背面开门时，旋转方向和避让方向同时反转。
+        _side = ToLocal(_player.GlobalPosition).Z < 0 ? -1 : 1;
         HasStarted = true;
         SetPhysicsProcess(true);
     }
@@ -67,10 +77,10 @@ public partial class SwingDoor : Node3D
 
         float radius = _width + _margin;
         // 以铰链为圆心，按玩家的横向位置 x 求出沿门法线还需退让的距离。
-        float gap = Mathf.Sqrt(Mathf.Max(0, radius * radius - x * x)) - local.Z;
+        float gap = Mathf.Sqrt(Mathf.Max(0, radius * radius - x * x)) - local.Z * _side;
         if (gap <= 0) return true;
 
-        Vector3 away = GlobalBasis.Z.Normalized();
+        Vector3 away = GlobalBasis.Z.Normalized() * _side;
         float step = (3.2f + Mathf.Max(0, -_player.Velocity.Dot(away))) * dt;
         _player.MoveAndCollide(away * Mathf.Min(step, gap));
         return gap <= step;
@@ -78,24 +88,23 @@ public partial class SwingDoor : Node3D
 
     public override void _PhysicsProcess(double delta)
     {
-        bool closing = _stop != null;
-        if (!closing && !MakeRoom((float)delta)) return;
-        if (closing && _stop.Position.Z > 0)
+        if (!_closing && !MakeRoom((float)delta)) return;
+        if (_stop != null && _stop.Position.Z > 0)
         {
             // 等玩家完全离开门扇厚度范围，再把挡板移到门槛内侧并开始关门。
             if (ToLocal(_player.GlobalPosition).Z > -_margin - 0.04f) return;
             _stop.Position = new Vector3(0, 1.1f, -0.05f);
         }
 
-        float target = closing ? 0 : Duration;
+        float target = _closing ? 0 : Duration;
         _elapsed = Mathf.MoveToward(_elapsed, target, (float)delta);
-        float yaw = OpenAngle * Mathf.SmoothStep(0, 1, _elapsed / Duration);
+        float yaw = _side * OpenAngle * Mathf.SmoothStep(0, 1, _elapsed / Duration);
         _leaf.Rotation = new Vector3(0, yaw, 0);
         IsOpen = _elapsed == Duration;
         if (_elapsed != target) return;
 
         SetPhysicsProcess(false);
-        if (closing)
+        if (_stop != null)
         {
             _stop.QueueFree();
             _stop = null;

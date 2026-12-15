@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="StoryNode" format=3]
+
+[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
+[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+
+[sub_resource type="Resource" id="enter0"]
+script = ExtResource("action")
+Kind = 2
+Key = "门后传来拍打声　“副艇长！拉我们出去……门打不开了！”"
+
+[sub_resource type="Resource" id="go0"]
+script = ExtResource("rule")
+Trigger = 4
+Sources = PackedStringArray("K19-014")
+NextNode = "K19-014"
+
+[resource]
+script = ExtResource("node")
+Id = "K19-012"
+Title = "逃跑 · 辐射扩散"
+EntryLevel = "K19-012"
+OnEnter = Array[ExtResource("action")]([SubResource("enter0")])
+Transitions = Array[ExtResource("rule")]([SubResource("go0")])

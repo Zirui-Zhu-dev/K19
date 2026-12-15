@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryNode" format=3]
+
+[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+
+[resource]
+script = ExtResource("node")
+Id = "K19-022"
+Title = "结局 A　·　核弹头爆炸"
+EntryLevel = "K19-017"
+Background = 1
+CardText = "1962 年 10 月 27 日，一枚特制核鱼雷在加勒比海引爆，随后的一切失控了。\n再也没有 1998 年的病床，也没有人会记得 K-19，或去追问那八个人的名字。"
+Ending = true

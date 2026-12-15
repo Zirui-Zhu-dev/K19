@@ -25,6 +25,27 @@
 [ext_resource type="Resource" path="res://Levels/Definitions/K19-017.tres" id="room017"]
 [ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="story"]
 
+[ext_resource type="Resource" path="res://Story/Nodes/K19-006.tres" id="node006"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-007.tres" id="node007"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-008.tres" id="node008"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-010.tres" id="node010"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-011.tres" id="node011"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-012.tres" id="node012"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-013.tres" id="node013"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-014.tres" id="node014"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-015.tres" id="node015"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-018.tres" id="node018"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-019.tres" id="node019"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-020.tres" id="node020"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-021.tres" id="node021"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-022.tres" id="node022"]
+[ext_resource type="Resource" path="res://Levels/Definitions/K19-006-Command.tres" id="room006"]
+[ext_resource type="Resource" path="res://Levels/Definitions/K19-010.tres" id="room010"]
+[ext_resource type="Resource" path="res://Levels/Definitions/K19-012.tres" id="room012"]
+[ext_resource type="Resource" path="res://Levels/Definitions/K19-013.tres" id="room013"]
+[ext_resource type="Resource" path="res://Levels/Definitions/K19-014.tres" id="room014"]
+[ext_resource type="Resource" path="res://Levels/Definitions/K19-015.tres" id="room015"]
+
 [sub_resource type="Environment" id="Ambient"]
 background_mode = 1
 background_color = Color(0.25, 0.32, 0.36, 1)
@@ -44,7 +65,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 2.5)
 
 [node name="LevelManager" type="Node3D" parent="." unique_id=1248399663]
 script = ExtResource("3_manager")
-Levels = Array[ExtResource("4_def")]([ExtResource("5_hospital"), ExtResource("6_cabin"), ExtResource("room003"), ExtResource("room004"), ExtResource("room005"), ExtResource("room009"), ExtResource("room016"), ExtResource("room017")])
+Levels = Array[ExtResource("4_def")]([ExtResource("5_hospital"), ExtResource("6_cabin"), ExtResource("room003"), ExtResource("room004"), ExtResource("room005"), ExtResource("room009"), ExtResource("room016"), ExtResource("room017"), ExtResource("room006"), ExtResource("room010"), ExtResource("room012"), ExtResource("room013"), ExtResource("room014"), ExtResource("room015")])
 
 [node name="PreviewRoot" type="Node3D" parent="LevelManager" unique_id=1889222741]
 
@@ -52,7 +73,7 @@ Levels = Array[ExtResource("4_def")]([ExtResource("5_hospital"), ExtResource("6_
 
 [node name="StoryDirector" type="Node" parent="." unique_id=1650409189]
 script = ExtResource("director")
-Nodes = Array[ExtResource("story")]([ExtResource("intro"), ExtResource("crew"), ExtResource("node003"), ExtResource("node004"), ExtResource("node005"), ExtResource("node009"), ExtResource("node016"), ExtResource("node017")])
+Nodes = Array[ExtResource("story")]([ExtResource("intro"), ExtResource("crew"), ExtResource("node003"), ExtResource("node004"), ExtResource("node005"), ExtResource("node006"), ExtResource("node007"), ExtResource("node008"), ExtResource("node009"), ExtResource("node010"), ExtResource("node011"), ExtResource("node012"), ExtResource("node013"), ExtResource("node014"), ExtResource("node015"), ExtResource("node016"), ExtResource("node017"), ExtResource("node018"), ExtResource("node019"), ExtResource("node020"), ExtResource("node021"), ExtResource("node022")])
 
 [node name="LevelDebug" parent="." unique_id=68545197 instance=ExtResource("8_debug")]
 

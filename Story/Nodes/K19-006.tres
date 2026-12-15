@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="StoryNode" format=3]
+
+[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
+[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+
+[sub_resource type="Resource" id="enter0"]
+script = ExtResource("action")
+Kind = 2
+Key = "抢修组长　副艇长，我们在反应堆旁等您的命令！\n无线电员　主天线断了！请回指挥室，国际遇险频道还能用！"
+
+[sub_resource type="Resource" id="react0Act0"]
+script = ExtResource("action")
+Kind = 2
+Key = "无线电员　附近有船。电台就在海图桌旁，我们应该广播求救！"
+
+[sub_resource type="Resource" id="react0"]
+script = ExtResource("rule")
+Trigger = 4
+Sources = PackedStringArray("K19-006-Command")
+Actions = Array[ExtResource("action")]([SubResource("react0Act0")])
+
+[sub_resource type="Resource" id="react1Act0"]
+script = ExtResource("action")
+Kind = 2
+Key = "抢修组长　温度快到九百度了！人得进去……可里面没有屏蔽！"
+
+[sub_resource type="Resource" id="react1"]
+script = ExtResource("rule")
+Trigger = 4
+Sources = PackedStringArray("K19-005-Reactor")
+Actions = Array[ExtResource("action")]([SubResource("react1Act0")])
+
+[sub_resource type="Resource" id="go0"]
+script = ExtResource("rule")
+Trigger = 0
+Sources = PackedStringArray("radio.distress")
+NextNode = "K19-007"
+
+[sub_resource type="Resource" id="go1"]
+script = ExtResource("rule")
+Trigger = 0
+Sources = PackedStringArray("reactor.repair")
+NextNode = "K19-008"
+
+[resource]
+script = ExtResource("node")
+Id = "K19-006"
+Title = "无线电失联"
+EntryLevel = "K19-005-Reactor"
+ReturnVia = "K19-006-Command"
+OnEnter = Array[ExtResource("action")]([SubResource("enter0")])
+Reactions = Array[ExtResource("rule")]([SubResource("react0"), SubResource("react1")])
+Transitions = Array[ExtResource("rule")]([SubResource("go0"), SubResource("go1")])

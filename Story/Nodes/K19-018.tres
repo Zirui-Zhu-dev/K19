@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="StoryNode" format=3]
+
+[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
+[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+
+[sub_resource type="Resource" id="enter0"]
+script = ExtResource("action")
+Kind = 2
+Key = "艇长　如果战争已经打响，我们一浮上去就是把艇拱手让给美国人！\n政委　瓦西里，这是唯一的反击机会。"
+
+[sub_resource type="Resource" id="go0"]
+script = ExtResource("rule")
+Trigger = 0
+Sources = PackedStringArray("bridge.green")
+NextNode = "K19-019"
+
+[sub_resource type="Resource" id="go1"]
+script = ExtResource("rule")
+Trigger = 0
+Sources = PackedStringArray("bridge.red")
+NextNode = "K19-020"
+
+[resource]
+script = ExtResource("node")
+Id = "K19-018"
+Title = "B-59 · 是否发射"
+EntryLevel = "K19-017"
+OnEnter = Array[ExtResource("action")]([SubResource("enter0")])
+Transitions = Array[ExtResource("rule")]([SubResource("go0"), SubResource("go1")])

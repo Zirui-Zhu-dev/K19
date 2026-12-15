@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Interaction/Interactable.tscn" id="area"]
+[ext_resource type="PackedScene" path="res://Levels/Props/YellowSoldier.tscn" id="soldier"]
+
+
+[node name="RepairTeam" type="Node3D"]
+
+[node name="Alyosha" instance=ExtResource("soldier") parent="."]
+position = Vector3(0.78, 0, -2.8)
+[node name="Repair" instance=ExtResource("area") parent="."]
+position = Vector3(0.84, 1, -1.1)
+Id = "reactor.repair"
+Prompt = "命令抢修组进入"
+Radius = 1.42
+RequiredNode = "K19-006"
+[node name="Station" type="Label3D" parent="."]
+position = Vector3(1.05, 1.56, -1.12)
+text = "06   /   反应堆"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+modulate = Color(1, 0.91, 0.63, 1)
+rotation = Vector3(0, -0.88, 0)

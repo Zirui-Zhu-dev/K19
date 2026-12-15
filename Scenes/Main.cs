@@ -21,9 +21,16 @@ public partial class Main : Node3D
         controller.PromptChanged += _hud.SetPrompt;
         controller.Triggered += OnInteraction;
         _story.Subtitle += _hud.Notify;
+        _story.NodeEntered += _ => ShowStoryCard();
         _story.Start(_levels);
         _levels.LayoutLoaded += RestoreInteractions;
-        RestoreInteractions();
+    }
+
+    private void ShowStoryCard()
+    {
+        var node = _story.Current;
+        _player.WatchingCard = node.Ending || node.CardText.Length > 0;
+        _hud.ShowCard(node);
     }
 
     /// <summary>重载后场景里的物件都是新实例。根据本轮记录隐藏已拾取物品，禁用已触发的一次性区域。</summary>
@@ -48,7 +55,7 @@ public partial class Main : Node3D
             Collect(pickup, area.Id);
         else if (area.Mode == Interactable.InteractionMode.Automatic)
         {
-            _hud.Notify(area.Prompt);
+            if (area.Prompt.Length > 0) _hud.Notify(area.Prompt);
             _story.Report(StoryEvent.AreaEntered, area.Id);
         }
         else
@@ -71,6 +78,12 @@ public partial class Main : Node3D
 
     public override void _Input(InputEvent e)
     {
+        if (_story.Current.Ending && e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Enter })
+        {
+            GetViewport().SetInputAsHandled();
+            _story.RestartAt(_story.Nodes[0].Id);
+            return;
+        }
         if (_reading == null || !(e.IsActionPressed("interact") ||
             e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })) return;
         // 先消费关闭阅读面板的按键，避免同一次按键又触发附近的交互点或释放鼠标。

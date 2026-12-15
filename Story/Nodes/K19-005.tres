@@ -1,9 +1,31 @@
 [gd_resource type="Resource" script_class="StoryNode" format=3]
 
 [ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
+[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+
+[sub_resource type="Resource" id="enter0"]
+script = ExtResource("action")
+Kind = 2
+Key = "值班轮机员　主循环泵掉压！冷却管爆了！\n广播　六舱冷却系统失效，全艇立刻应急上浮！"
+
+[sub_resource type="Resource" id="enter1"]
+script = ExtResource("action")
+Kind = 6
+Key = "reactor.breach"
+Seconds = 4
+
+[sub_resource type="Resource" id="go0"]
+script = ExtResource("rule")
+Trigger = 5
+Sources = PackedStringArray("reactor.breach")
+NextNode = "K19-006"
 
 [resource]
 script = ExtResource("node")
 Id = "K19-005"
-Title = "反应堆舱 · 警报"
+Title = "主冷却系统破裂"
 EntryLevel = "K19-005-Reactor"
+KeepPose = true
+OnEnter = Array[ExtResource("action")]([SubResource("enter0"), SubResource("enter1")])
+Transitions = Array[ExtResource("rule")]([SubResource("go0")])

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="StoryNode" format=3]
+
+[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" path="res://Story/StoryRule.cs" id="rule"]
+[ext_resource type="Script" path="res://Story/StoryAction.cs" id="action"]
+
+[sub_resource type="Resource" id="enter0"]
+script = ExtResource("action")
+Kind = 3
+Key = "K19-010"
+
+[sub_resource type="Resource" id="enter1"]
+script = ExtResource("action")
+Kind = 2
+Key = "阿廖沙　好冷……副艇长，这舱里为什么这么冷……"
+
+[sub_resource type="Resource" id="go0"]
+script = ExtResource("rule")
+Trigger = 0
+Sources = PackedStringArray("alyosha.reach")
+NextNode = "K19-011"
+
+[sub_resource type="Resource" id="go1"]
+script = ExtResource("rule")
+Trigger = 3
+Sources = PackedStringArray("reactor.retreat")
+NextNode = "K19-012"
+
+[resource]
+script = ExtResource("node")
+Id = "K19-010"
+Title = "逃跑还是直面"
+EntryLevel = "K19-010"
+OnEnter = Array[ExtResource("action")]([SubResource("enter0"), SubResource("enter1")])
+Transitions = Array[ExtResource("rule")]([SubResource("go0"), SubResource("go1")])

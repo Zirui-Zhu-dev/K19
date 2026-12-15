@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Interaction/Interactable.tscn" id="area"]
+
+
+[node name="Inspection" type="Node3D"]
+
+[node name="InspectionZone" instance=ExtResource("area") parent="."]
+position = Vector3(0, 1, 0)
+Id = "reactor.inspection"
+Prompt = ""
+Radius = 1.55
+RequiredNode = "K19-004"
+Mode = 1
+[node name="Reading" type="Label3D" parent="."]
+position = Vector3(0.84, 1.52, -0.4)
+text = "06   /   290 °C"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+modulate = Color(1, 0.91, 0.63, 1)
+rotation = Vector3(0, -0.75, 0)

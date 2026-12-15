@@ -20,6 +20,7 @@ public partial class StoryDirector : Node
     private readonly Queue<string> _log = new();
     private bool _processing;
     private int _generation;
+    internal StoryNode Current => _current;
     public string CurrentId => _current.Id;
     public bool HasFlag(string key) => _state.Flags.Contains(key);
     public bool HasItem(string key) => _state.Items.Contains(key);
@@ -39,12 +40,13 @@ public partial class StoryDirector : Node
     {
         _levels = levels;
         _levels.DoorCrossed += id => Report(StoryEvent.DoorCrossed, id);
-        _levels.LayoutLoaded += RestoreDoors;
+        _levels.LayoutLoaded += RestoreLayout;
         Enter(Nodes.First(n => n.EntryLevel == levels.Current.Id));
     }
 
-    private void RestoreDoors()
+    private void RestoreLayout()
     {
+        _levels.SetStoryContext(_current);
         foreach (var (key, prefab) in _state.Doors) _levels.ChangeDoor(key, prefab);
         foreach (var (key, locked) in _state.Locks) _levels.LockDoor(key, locked);
     }
@@ -56,18 +58,28 @@ public partial class StoryDirector : Node
         if (target == null || _processing) return false;
 
         _state = new();
-        _levels.LoadLevel(target.EntryLevel);
         _log.Clear();
-        Enter(target);
+        Enter(target, restart: true);
         return true;
     }
 
-    private void Enter(StoryNode node)
+    /// <summary>普通跨门已由关卡系统完成定位。只有切到另一段空间或调试重开时才重建场景。</summary>
+    private void Enter(StoryNode node, bool restart = false)
     {
         _generation++;
         _current = node;
         _state.Visited.Add(node.Id);
         _state.Fired.Clear();
+        if (restart || _levels.Current.Id != node.EntryLevel)
+        {
+            // 门实例属于当前路线。切景保留剧情选择和物品，丢弃旧路线的门记录。
+            _state.Locks.Clear();
+            _state.Doors.Clear();
+            _levels.LoadLevel(node.EntryLevel, node.KeepPose && !restart);
+        }
+        else
+            _levels.SetStoryContext(node);
+
         Log($"→ {node.Id}");
         Run(node.OnEnter);
         EmitSignal(SignalName.NodeEntered, node.Id);
