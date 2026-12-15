@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="StoryNode" format=3]
+
+[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+
+[resource]
+script = ExtResource("node")
+Id = "K19-005"
+Title = "反应堆舱 · 警报"
+EntryLevel = "K19-005-Reactor"

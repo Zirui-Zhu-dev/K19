@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Levels/Materials/Ship/Patina.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://Levels/Materials/Ship/Grain.tres" id="texture"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/grime = ExtResource("texture")
+shader_parameter/paint = Color(0.7804, 0.749, 0.6196, 1)
+shader_parameter/rough = 0.62
+shader_parameter/metal = 0.16
+shader_parameter/weathering = 0.63
+shader_parameter/tiling = Vector3(1, 1, 1)

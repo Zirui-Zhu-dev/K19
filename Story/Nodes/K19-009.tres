@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="StoryNode" format=3]
+
+[ext_resource type="Script" path="res://Story/StoryNode.cs" id="node"]
+
+[resource]
+script = ExtResource("node")
+Id = "K19-009"
+Title = "军事法庭"
+EntryLevel = "K19-009"

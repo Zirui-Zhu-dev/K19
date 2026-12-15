@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="part_0"]
+offsets = PackedFloat32Array(0,0.38,1)
+colors = PackedColorArray(1,1,1,0.55, 0.79,0.88,0.94,0.24, 0.64,0.69,0.77,0)
+
+[sub_resource type="GradientTexture2D" id="part_1"]
+gradient = SubResource("part_0")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5,0.5)
+fill_to = Vector2(0.5,0)
+
+[sub_resource type="StandardMaterial3D" id="part_2"]
+transparency = 1
+billboard_mode = 1
+billboard_keep_scale = true
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("part_1")
+distance_fade_mode = 0
+
+[sub_resource type="QuadMesh" id="part_3"]
+material = SubResource("part_2")
+size = Vector2(1,1)
+
+[sub_resource type="Gradient" id="part_4"]
+offsets = PackedFloat32Array(0,0.14,1)
+colors = PackedColorArray(1,1,1,0, 1,1,1,0.62, 1,1,1,0)
+
+[sub_resource type="GradientTexture1D" id="part_5"]
+gradient = SubResource("part_4")
+
+[sub_resource type="ParticleProcessMaterial" id="part_6"]
+direction = Vector3(-0.43,1,0.2)
+spread = 29.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.2
+gravity = Vector3(0,0.38,0)
+scale_min = 0.45
+scale_max = 1.2
+color_ramp = SubResource("part_5")
+
+[node name="Steam" type="Node3D"]
+
+[node name="Vapor" type="GPUParticles3D" parent="."]
+amount = 32
+lifetime = 1.63
+preprocess = 1.4
+visibility_aabb = AABB(-2,-1,-2,4,5,4)
+process_material = SubResource("part_6")
+draw_pass_1 = SubResource("part_3")

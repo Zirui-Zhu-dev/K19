@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Alloy.tres" id="Alloy"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Black.tres" id="Black"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Iron.tres" id="Iron"]
+
+[sub_resource type="CylinderMesh" id="part_0"]
+material = ExtResource("Alloy")
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.007
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="part_1"]
+material = ExtResource("Black")
+size = Vector3(0.197, 0.005, 0.981)
+
+[sub_resource type="BoxMesh" id="part_2"]
+material = ExtResource("Iron")
+size = Vector3(0.17, 0.007, 0.022)
+
+[node name="TreadStrip" type="Node3D"]
+
+[node name="Stud" type="MeshInstance3D" parent="."]
+position = Vector3(0.093, 0.001, -0.419)
+mesh = SubResource("part_0")
+
+[node name="Stud2" type="MeshInstance3D" parent="."]
+position = Vector3(0.093, 0.001, 0.419)
+mesh = SubResource("part_0")
+
+[node name="Stud3" type="MeshInstance3D" parent="."]
+position = Vector3(0.622, 0.001, -0.419)
+mesh = SubResource("part_0")
+
+[node name="Stud4" type="MeshInstance3D" parent="."]
+position = Vector3(0.622, 0.001, 0.419)
+mesh = SubResource("part_0")
+
+[node name="Edge" type="MeshInstance3D" parent="."]
+position = Vector3(0.845, 0.002, 0)
+mesh = SubResource("part_1")
+
+[node name="Tread" type="MeshInstance3D" parent="."]
+position = Vector3(0.844, 0.005, -0.424)
+mesh = SubResource("part_2")
+
+[node name="Tread2" type="MeshInstance3D" parent="."]
+position = Vector3(0.844, 0.005, -0.34)
+mesh = SubResource("part_2")
+
+[node name="Tread3" type="MeshInstance3D" parent="."]
+position = Vector3(0.844, 0.005, -0.256)
+mesh = SubResource("part_2")
+
+[node name="Tread4" type="MeshInstance3D" parent="."]
+position = Vector3(0.844, 0.005, -0.172)
+mesh = SubResource("part_2")
+
+[node name="Tread5" type="MeshInstance3D" parent="."]
+position = Vector3(0.844, 0.005, -0.088)
+mesh = SubResource("part_2")
+
+[node name="Tread6" type="MeshInstance3D" parent="."]
+position = Vector3(0.844, 0.005, -0.004)
+mesh = SubResource("part_2")
+
+[node name="Tread7" type="MeshInstance3D" parent="."]
+position = Vector3(0.844, 0.005, 0.08)
+mesh = SubResource("part_2")
+
+[node name="Tread8" type="MeshInstance3D" parent="."]
+position = Vector3(0.844, 0.005, 0.164)
+mesh = SubResource("part_2")
+
+[node name="Tread9" type="MeshInstance3D" parent="."]
+position = Vector3(0.844, 0.005, 0.248)
+mesh = SubResource("part_2")
+
+[node name="Tread10" type="MeshInstance3D" parent="."]
+position = Vector3(0.844, 0.005, 0.332)
+mesh = SubResource("part_2")
+
+[node name="Tread11" type="MeshInstance3D" parent="."]
+position = Vector3(0.844, 0.005, 0.416)
+mesh = SubResource("part_2")

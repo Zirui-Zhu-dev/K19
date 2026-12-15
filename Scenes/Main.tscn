@@ -7,7 +7,23 @@
 [ext_resource type="Resource" uid="uid://imh52iw6s4bj" path="res://Levels/Definitions/K19-001.tres" id="5_hospital"]
 [ext_resource type="Resource" uid="uid://bj5kbny5aoxpm" path="res://Levels/Definitions/K19-002.tres" id="6_cabin"]
 [ext_resource type="PackedScene" path="res://Levels/LevelDebug.tscn" id="8_debug"]
-[ext_resource type="PackedScene" path="res://Interaction/InteractionHud.tscn" id="9_hud"]
+[ext_resource type="PackedScene" uid="uid://bv6u1lmxrj3yw" path="res://Interaction/InteractionHud.tscn" id="9_hud"]
+[ext_resource type="Resource" uid="uid://bofu6kmnagusb" path="res://Story/Nodes/K19-002.tres" id="crew"]
+[ext_resource type="Script" uid="uid://drt0rnir25yyq" path="res://Story/StoryDirector.cs" id="director"]
+[ext_resource type="Resource" uid="uid://cno2w8y50qd8n" path="res://Story/Nodes/K19-001.tres" id="intro"]
+[ext_resource type="Resource" uid="uid://ds662rqxtpyhb" path="res://Story/Nodes/K19-003.tres" id="node003"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-004.tres" id="node004"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-005.tres" id="node005"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-009.tres" id="node009"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-016.tres" id="node016"]
+[ext_resource type="Resource" path="res://Story/Nodes/K19-017.tres" id="node017"]
+[ext_resource type="Resource" uid="uid://bj5olnul7jqid" path="res://Levels/Definitions/K19-003.tres" id="room003"]
+[ext_resource type="Resource" uid="uid://cie1aw5cdv46s" path="res://Levels/Definitions/K19-004.tres" id="room004"]
+[ext_resource type="Resource" uid="uid://di0mcfn3h6pi1" path="res://Levels/Definitions/K19-005-Reactor.tres" id="room005"]
+[ext_resource type="Resource" uid="uid://vjnpymqvowka" path="res://Levels/Definitions/K19-009.tres" id="room009"]
+[ext_resource type="Resource" path="res://Levels/Definitions/K19-016.tres" id="room016"]
+[ext_resource type="Resource" path="res://Levels/Definitions/K19-017.tres" id="room017"]
+[ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="story"]
 
 [sub_resource type="Environment" id="Ambient"]
 background_mode = 1
@@ -28,13 +44,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 2.5)
 
 [node name="LevelManager" type="Node3D" parent="." unique_id=1248399663]
 script = ExtResource("3_manager")
-Levels = Array[ExtResource("4_def")]([ExtResource("5_hospital"), ExtResource("6_cabin")])
+Levels = Array[ExtResource("4_def")]([ExtResource("5_hospital"), ExtResource("6_cabin"), ExtResource("room003"), ExtResource("room004"), ExtResource("room005"), ExtResource("room009"), ExtResource("room016"), ExtResource("room017")])
 
 [node name="PreviewRoot" type="Node3D" parent="LevelManager" unique_id=1889222741]
 
 [node name="RuntimeRoot" type="Node3D" parent="LevelManager" unique_id=279113172]
 
+[node name="StoryDirector" type="Node" parent="." unique_id=1650409189]
+script = ExtResource("director")
+Nodes = Array[ExtResource("story")]([ExtResource("intro"), ExtResource("crew"), ExtResource("node003"), ExtResource("node004"), ExtResource("node005"), ExtResource("node009"), ExtResource("node016"), ExtResource("node017")])
+
 [node name="LevelDebug" parent="." unique_id=68545197 instance=ExtResource("8_debug")]
-visible = true
 
 [node name="InteractionHud" parent="." unique_id=127475189 instance=ExtResource("9_hud")]

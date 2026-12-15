@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Black.tres" id="Black"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Warm.tres" id="Warm"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Iron.tres" id="Iron"]
+
+[sub_resource type="CylinderMesh" id="part_0"]
+material = ExtResource("Black")
+top_radius = 0.158
+bottom_radius = 0.158
+height = 0.09
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="part_1"]
+material = ExtResource("Warm")
+top_radius = 0.108
+bottom_radius = 0.108
+height = 0.128
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="part_2"]
+material = ExtResource("Iron")
+top_radius = 0.123
+bottom_radius = 0.123
+height = 0.012
+radial_segments = 24
+rings = 1
+
+[sub_resource type="BoxMesh" id="part_3"]
+material = ExtResource("Iron")
+size = Vector3(0.012, 0.14, 0.012)
+
+[node name="RoundLamp" type="Node3D"]
+
+[node name="Socket" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.045, 0)
+mesh = SubResource("part_0")
+
+[node name="Glass" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.149, 0)
+mesh = SubResource("part_1")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.095, 0)
+mesh = SubResource("part_2")
+
+[node name="Band2" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.168, 0)
+mesh = SubResource("part_2")
+
+[node name="Band3" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.215, 0)
+mesh = SubResource("part_2")
+
+[node name="Cage" type="MeshInstance3D" parent="."]
+position = Vector3(0.114, -0.15, 0)
+mesh = SubResource("part_3")
+
+[node name="Cage2" type="MeshInstance3D" parent="."]
+position = Vector3(0.08061, -0.15, 0.08061)
+mesh = SubResource("part_3")
+
+[node name="Cage3" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.15, 0.114)
+mesh = SubResource("part_3")
+
+[node name="Cage4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.08061, -0.15, 0.08061)
+mesh = SubResource("part_3")
+
+[node name="Cage5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.114, -0.15, 0)
+mesh = SubResource("part_3")
+
+[node name="Cage6" type="MeshInstance3D" parent="."]
+position = Vector3(-0.08061, -0.15, -0.08061)
+mesh = SubResource("part_3")
+
+[node name="Cage7" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.15, -0.114)
+mesh = SubResource("part_3")
+
+[node name="Cage8" type="MeshInstance3D" parent="."]
+position = Vector3(0.08061, -0.15, -0.08061)
+mesh = SubResource("part_3")

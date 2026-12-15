@@ -6,9 +6,12 @@ public partial class SwingDoor : Node3D
 
     private AnimatableBody3D _leaf;
     private CharacterBody3D _player;
-    private float _width, _margin;
+    private float _width, _margin, _playerRadius;
     private float _elapsed;
-    private float _angle;
+    private const float OpenAngle = -Mathf.Pi / 2;
+    private StaticBody3D _stop;
+    public bool Locked { get; private set; }
+    public bool HasStarted { get; private set; }
     public bool IsOpen { get; private set; }
 
     public override void _Ready()
@@ -23,18 +26,32 @@ public partial class SwingDoor : Node3D
         _player = player;
         var box = (BoxShape3D)_leaf.GetNode<CollisionShape3D>("CollisionShape3D").Shape;
         _width = box.Size.X;
-        _margin = ((CapsuleShape3D)player.GetNode<CollisionShape3D>("CollisionShape3D").Shape).Radius
-            + box.Size.Z / 2 + 0.02f;
+        _playerRadius = ((CapsuleShape3D)player.GetNode<CollisionShape3D>("CollisionShape3D").Shape).Radius;
+        _margin = _playerRadius + box.Size.Z / 2 + 0.02f;
         var trigger = GetNode<Interactable>("Interactable");
         trigger.Id = id;
         trigger.Enabled = true;
     }
 
+    public void SetLocked(bool locked)
+    {
+        Locked = locked;
+        GetNode<Interactable>("Interactable").Enabled = !locked && !HasStarted;
+    }
+
+    public void SealBehindPlayer()
+    {
+        SetLocked(true);
+        // Block reversal immediately while the capsule is still straddling the threshold.
+        _stop = new StaticBody3D { Position = new Vector3(0, 1.1f, _playerRadius - 0.02f) };
+        _stop.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(_width, 2.2f, 0.04f) } });
+        AddChild(_stop);
+        SetPhysicsProcess(true);
+    }
+
     private void Open()
     {
-        if (_player == null || _angle != 0) return;
-        // The leaf extends along +X from the left jamb. Negative yaw swings toward +Z.
-        _angle = ToLocal(_player.GlobalPosition).Z >= 0 ? -Mathf.Pi / 2 : Mathf.Pi / 2;
+        HasStarted = true;
         SetPhysicsProcess(true);
     }
 
@@ -45,12 +62,11 @@ public partial class SwingDoor : Node3D
         float x = local.X - _leaf.Position.X;
         if (x < -_margin || x > _width * Mathf.Cos(_leaf.Rotation.Y) + _margin) return true;
 
-        float side = _angle < 0 ? 1 : -1;
         float radius = _width + _margin;
-        float gap = Mathf.Sqrt(Mathf.Max(0, radius * radius - x * x)) - side * local.Z;
+        float gap = Mathf.Sqrt(Mathf.Max(0, radius * radius - x * x)) - local.Z;
         if (gap <= 0) return true;
 
-        Vector3 away = GlobalBasis.Z.Normalized() * side;
+        Vector3 away = GlobalBasis.Z.Normalized();
         float step = (3.2f + Mathf.Max(0, -_player.Velocity.Dot(away))) * dt;
         _player.MoveAndCollide(away * Mathf.Min(step, gap));
         return gap <= step;
@@ -58,12 +74,27 @@ public partial class SwingDoor : Node3D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (!MakeRoom((float)delta)) return;
-        _elapsed += (float)delta;
-        float t = Mathf.Clamp(_elapsed / Duration, 0, 1);
-        _leaf.Rotation = new Vector3(0, _angle * Mathf.SmoothStep(0, 1, t), 0);
-        if (t < 1) return;
-        IsOpen = true;
+        bool closing = _stop != null;
+        if (!closing && !MakeRoom((float)delta)) return;
+        if (closing && _stop.Position.Z > 0)
+        {
+            // Wait for the capsule to clear the door before moving the stop.
+            if (ToLocal(_player.GlobalPosition).Z > -_margin - 0.04f) return;
+            _stop.Position = new Vector3(0, 1.1f, -0.05f);
+        }
+
+        float target = closing ? 0 : Duration;
+        _elapsed = Mathf.MoveToward(_elapsed, target, (float)delta);
+        float yaw = OpenAngle * Mathf.SmoothStep(0, 1, _elapsed / Duration);
+        _leaf.Rotation = new Vector3(0, yaw, 0);
+        IsOpen = _elapsed == Duration;
+        if (_elapsed != target) return;
+
         SetPhysicsProcess(false);
+        if (closing)
+        {
+            _stop.QueueFree();
+            _stop = null;
+        }
     }
 }

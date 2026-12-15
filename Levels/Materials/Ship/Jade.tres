@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cld1tv13cf5tx"]
+
+[ext_resource type="Shader" uid="uid://dodh08nf3jch4" path="res://Levels/Materials/Ship/Patina.gdshader" id="shader"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("shader")
+shader_parameter/paint = Color(0.1961, 0.3098, 0.2784, 1)
+shader_parameter/metal = 0.03
+shader_parameter/weathering = 0.9
+shader_parameter/rough = 0.56
+shader_parameter/tiling = Vector3(1, 1, 1)

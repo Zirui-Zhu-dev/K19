@@ -15,6 +15,7 @@ Anchor = "LeftFar"
 script = ExtResource("1_def")
 Id = "K19-002"
 DisplayName = "休息舱"
+NextLevelId = "K19-003"
 LevelScene = ExtResource("6_room")
 Spawns = Array[ExtResource("2_spawn")]([SubResource("Spawn")])
 InitialImage = ExtResource("4_initial")

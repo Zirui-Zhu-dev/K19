@@ -1,0 +1,1002 @@
+[gd_scene format=3 uid="uid://caa1247f1ogxb"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Alloy.tres" id="Alloy"]
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Black.tres" id="Black"]
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Cement.tres" id="Cement"]
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Cold.tres" id="Cold"]
+[ext_resource type="PackedScene" path="res://Levels/Props/CourtBench.tscn" id="CourtBench"]
+[ext_resource type="PackedScene" path="res://Levels/Props/DutyChair.tscn" id="DutyChair"]
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Gold.tres" id="Gold"]
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Iron.tres" id="Iron"]
+[ext_resource type="Material" uid="uid://cld1tv13cf5tx" path="res://Levels/Materials/Ship/Jade.tres" id="Jade"]
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Leather.tres" id="Leather"]
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Oxblood.tres" id="Oxblood"]
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Paper.tres" id="Paper"]
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Tar.tres" id="Tar"]
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Timber.tres" id="Timber"]
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Wet.tres" id="Wet"]
+
+[sub_resource type="BoxMesh" id="part_0"]
+material = ExtResource("Wet")
+size = Vector3(7.72, 0.2, 11)
+
+[sub_resource type="BoxShape3D" id="part_1"]
+size = Vector3(7.72, 0.2, 11)
+
+[sub_resource type="BoxMesh" id="part_2"]
+size = Vector3(7.72, 0.18, 11)
+
+[sub_resource type="BoxMesh" id="part_3"]
+size = Vector3(0.2, 5.15, 11)
+
+[sub_resource type="BoxShape3D" id="part_4"]
+size = Vector3(0.2, 5.15, 11)
+
+[sub_resource type="BoxMesh" id="part_5"]
+material = ExtResource("Black")
+size = Vector3(0.066, 0.19, 11)
+
+[sub_resource type="BoxMesh" id="part_6"]
+material = ExtResource("Iron")
+size = Vector3(0.11, 0.21, 11)
+
+[sub_resource type="BoxMesh" id="part_7"]
+size = Vector3(7.72, 5.15, 0.18)
+
+[sub_resource type="BoxShape3D" id="part_8"]
+size = Vector3(7.72, 5.15, 0.18)
+
+[sub_resource type="BoxMesh" id="part_9"]
+material = ExtResource("Jade")
+size = Vector3(7.72, 2.26, 0.06)
+
+[sub_resource type="BoxMesh" id="part_10"]
+material = ExtResource("Jade")
+size = Vector3(0.073, 2.26, 11)
+
+[sub_resource type="BoxMesh" id="part_11"]
+material = ExtResource("Iron")
+size = Vector3(0.116, 0.069, 11)
+
+[sub_resource type="BoxMesh" id="part_12"]
+material = ExtResource("Iron")
+size = Vector3(7.72, 0.069, 0.092)
+
+[sub_resource type="BoxMesh" id="part_13"]
+material = ExtResource("Cement")
+size = Vector3(0.222, 5.15, 0.31)
+
+[sub_resource type="BoxMesh" id="part_14"]
+material = ExtResource("Jade")
+size = Vector3(0.219, 2.26, 0.332)
+
+[sub_resource type="BoxMesh" id="part_15"]
+material = ExtResource("Cement")
+size = Vector3(7.722, 0.254, 0.341)
+
+[sub_resource type="BoxMesh" id="part_16"]
+material = ExtResource("Black")
+size = Vector3(0.271, 0.042, 11)
+
+[sub_resource type="BoxMesh" id="part_17"]
+material = ExtResource("Iron")
+size = Vector3(0.271, 0.042, 11)
+
+[sub_resource type="CylinderMesh" id="part_41"]
+material = ExtResource("Tar")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 1.83
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="part_42"]
+material = ExtResource("Iron")
+top_radius = 0.067
+bottom_radius = 0.067
+height = 0.148
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="part_43"]
+material = ExtResource("Black")
+top_radius = 0.076
+bottom_radius = 0.357
+height = 0.165
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="part_44"]
+material = ExtResource("Alloy")
+top_radius = 0.367
+bottom_radius = 0.367
+height = 0.018
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="part_45"]
+material = ExtResource("Cold")
+top_radius = 0.31
+bottom_radius = 0.31
+height = 0.022
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="part_46"]
+material = ExtResource("Tar")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 1.505
+radial_segments = 24
+rings = 1
+
+[sub_resource type="BoxMesh" id="part_18"]
+material = ExtResource("Timber")
+size = Vector3(6.11, 0.408, 3.349)
+
+[sub_resource type="BoxShape3D" id="part_19"]
+size = Vector3(6.11, 0.408, 3.349)
+
+[sub_resource type="BoxMesh" id="part_20"]
+material = ExtResource("Timber")
+size = Vector3(5.789, 0.136, 0.39)
+
+[sub_resource type="BoxShape3D" id="part_21"]
+size = Vector3(5.789, 0.136, 0.39)
+
+[sub_resource type="BoxMesh" id="part_22"]
+material = ExtResource("Timber")
+size = Vector3(5.789, 0.272, 0.39)
+
+[sub_resource type="BoxShape3D" id="part_23"]
+size = Vector3(5.789, 0.272, 0.39)
+
+[sub_resource type="BoxMesh" id="part_24"]
+material = ExtResource("Leather")
+size = Vector3(0.6, 0.84, 0.085)
+
+[sub_resource type="CylinderMesh" id="part_25"]
+material = ExtResource("Iron")
+top_radius = 0.626
+bottom_radius = 0.626
+height = 0.138
+radial_segments = 24
+rings = 1
+
+[sub_resource type="TorusMesh" id="part_26"]
+material = ExtResource("Gold")
+inner_radius = 0.533
+outer_radius = 0.595
+rings = 32
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="part_27"]
+material = ExtResource("Oxblood")
+top_radius = 0.47
+bottom_radius = 0.47
+height = 0.051
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="part_28"]
+material = ExtResource("Gold")
+top_radius = 0.008
+bottom_radius = 0.145
+height = 0.456
+radial_segments = 4
+rings = 1
+
+[sub_resource type="BoxMesh" id="part_29"]
+material = ExtResource("Gold")
+size = Vector3(0.051, 0.119, 0.052)
+
+[sub_resource type="BoxMesh" id="part_30"]
+material = ExtResource("Timber")
+size = Vector3(1.97, 0.076, 0.85)
+
+[sub_resource type="BoxShape3D" id="part_31"]
+size = Vector3(1.97, 0.076, 0.85)
+
+[sub_resource type="BoxMesh" id="part_32"]
+material = ExtResource("Timber")
+size = Vector3(0.12, 0.802, 0.746)
+
+[sub_resource type="BoxShape3D" id="part_33"]
+size = Vector3(0.12, 0.802, 0.746)
+
+[sub_resource type="BoxMesh" id="part_34"]
+material = ExtResource("Leather")
+size = Vector3(0.406, 0.033, 0.537)
+
+[sub_resource type="BoxMesh" id="part_35"]
+material = ExtResource("Paper")
+size = Vector3(0.339, 0.017, 0.46)
+
+[sub_resource type="CylinderMesh" id="part_36"]
+material = ExtResource("Tar")
+top_radius = 0.058
+bottom_radius = 0.058
+height = 0.132
+radial_segments = 24
+rings = 1
+
+[sub_resource type="BoxMesh" id="part_37"]
+material = ExtResource("Black")
+size = Vector3(0.012, 0.012, 0.179)
+
+[sub_resource type="BoxMesh" id="part_38"]
+material = ExtResource("Timber")
+size = Vector3(0.127, 0.115, 2.282)
+
+[sub_resource type="BoxMesh" id="part_39"]
+material = ExtResource("Timber")
+size = Vector3(0.056, 0.92, 0.056)
+
+[sub_resource type="BoxShape3D" id="part_40"]
+size = Vector3(0.14, 1, 2.31)
+
+[node name="Courtroom" type="Node3D" unique_id=1947117607]
+
+[node name="Shell" type="Node3D" parent="." unique_id=1063664465]
+
+[node name="Floor" type="MeshInstance3D" parent="Shell" unique_id=1841692443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.115, 0)
+mesh = SubResource("part_0")
+
+[node name="DeckCollision" type="StaticBody3D" parent="Shell" unique_id=458860323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Shell/DeckCollision" unique_id=1540296600]
+shape = SubResource("part_1")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Shell" unique_id=319664509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.24, 0)
+mesh = SubResource("part_2")
+
+[node name="Side" type="MeshInstance3D" parent="Shell" unique_id=556434757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.96, 2.575, 0)
+mesh = SubResource("part_3")
+
+[node name="SideBody" type="StaticBody3D" parent="Shell" unique_id=938310248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.96, 2.575, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Shell/SideBody" unique_id=1455119122]
+shape = SubResource("part_4")
+
+[node name="WallBase" type="MeshInstance3D" parent="Shell" unique_id=1053967381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.84, 0.095, 0)
+mesh = SubResource("part_5")
+
+[node name="Sill" type="MeshInstance3D" parent="Shell" unique_id=317814628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.815, 4.99, 0)
+mesh = SubResource("part_6")
+
+[node name="Side2" type="MeshInstance3D" parent="Shell" unique_id=1730173762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.96, 2.575, 0)
+mesh = SubResource("part_3")
+
+[node name="SideBody2" type="StaticBody3D" parent="Shell" unique_id=1657265729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.96, 2.575, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Shell/SideBody2" unique_id=1652239877]
+shape = SubResource("part_4")
+
+[node name="WallBase2" type="MeshInstance3D" parent="Shell" unique_id=1588831384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.84, 0.095, 0)
+mesh = SubResource("part_5")
+
+[node name="Sill2" type="MeshInstance3D" parent="Shell" unique_id=1994878534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.815, 4.99, 0)
+mesh = SubResource("part_6")
+
+[node name="EndWall" type="MeshInstance3D" parent="Shell" unique_id=1254747696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.575, -5.59)
+mesh = SubResource("part_7")
+
+[node name="EndWallBody" type="StaticBody3D" parent="Shell" unique_id=2034223623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.575, -5.59)
+
+[node name="Shape" type="CollisionShape3D" parent="Shell/EndWallBody" unique_id=435474637]
+shape = SubResource("part_8")
+
+[node name="Paint" type="MeshInstance3D" parent="Shell" unique_id=245584703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, -5.478)
+mesh = SubResource("part_9")
+
+[node name="Paint2" type="MeshInstance3D" parent="Shell" unique_id=2073633036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.827, 1.13, 0)
+mesh = SubResource("part_10")
+
+[node name="Moulding" type="MeshInstance3D" parent="Shell" unique_id=1964213025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.806, 2.26, 0)
+mesh = SubResource("part_11")
+
+[node name="Rail" type="MeshInstance3D" parent="Shell" unique_id=158956768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.26, -5.411)
+mesh = SubResource("part_12")
+
+[node name="Upright" type="MeshInstance3D" parent="Shell" unique_id=1777927744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.77, 2.575, 4.8)
+mesh = SubResource("part_13")
+
+[node name="Trim" type="MeshInstance3D" parent="Shell" unique_id=434074474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.751, 1.13, 4.8)
+mesh = SubResource("part_14")
+
+[node name="Upright2" type="MeshInstance3D" parent="Shell" unique_id=83016277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.77, 2.575, 2.4)
+mesh = SubResource("part_13")
+
+[node name="Trim2" type="MeshInstance3D" parent="Shell" unique_id=1373116751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.751, 1.13, 2.4)
+mesh = SubResource("part_14")
+
+[node name="Upright3" type="MeshInstance3D" parent="Shell" unique_id=1025058174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.77, 2.575, 0)
+mesh = SubResource("part_13")
+
+[node name="Trim3" type="MeshInstance3D" parent="Shell" unique_id=616131875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.751, 1.13, 0)
+mesh = SubResource("part_14")
+
+[node name="Upright4" type="MeshInstance3D" parent="Shell" unique_id=726960060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.77, 2.575, -2.4)
+mesh = SubResource("part_13")
+
+[node name="Trim4" type="MeshInstance3D" parent="Shell" unique_id=1770729088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.751, 1.13, -2.4)
+mesh = SubResource("part_14")
+
+[node name="Upright5" type="MeshInstance3D" parent="Shell" unique_id=725164881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.77, 2.575, -4.8)
+mesh = SubResource("part_13")
+
+[node name="Trim5" type="MeshInstance3D" parent="Shell" unique_id=1500735670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.751, 1.13, -4.8)
+mesh = SubResource("part_14")
+
+[node name="EndWall2" type="MeshInstance3D" parent="Shell" unique_id=1538574202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.575, 5.59)
+mesh = SubResource("part_7")
+
+[node name="EndWallBody2" type="StaticBody3D" parent="Shell" unique_id=883623098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.575, 5.59)
+
+[node name="Shape" type="CollisionShape3D" parent="Shell/EndWallBody2" unique_id=1533600254]
+shape = SubResource("part_8")
+
+[node name="Paint3" type="MeshInstance3D" parent="Shell" unique_id=334648623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 5.478)
+mesh = SubResource("part_9")
+
+[node name="Paint4" type="MeshInstance3D" parent="Shell" unique_id=1029127758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.827, 1.13, 0)
+mesh = SubResource("part_10")
+
+[node name="Moulding2" type="MeshInstance3D" parent="Shell" unique_id=1383106079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.806, 2.26, 0)
+mesh = SubResource("part_11")
+
+[node name="Rail2" type="MeshInstance3D" parent="Shell" unique_id=25821607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.26, 5.411)
+mesh = SubResource("part_12")
+
+[node name="Upright6" type="MeshInstance3D" parent="Shell" unique_id=1521051402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.77, 2.575, 4.8)
+mesh = SubResource("part_13")
+
+[node name="Trim6" type="MeshInstance3D" parent="Shell" unique_id=2124935141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.751, 1.13, 4.8)
+mesh = SubResource("part_14")
+
+[node name="Upright7" type="MeshInstance3D" parent="Shell" unique_id=1919813957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.77, 2.575, 2.4)
+mesh = SubResource("part_13")
+
+[node name="Trim7" type="MeshInstance3D" parent="Shell" unique_id=1062566244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.751, 1.13, 2.4)
+mesh = SubResource("part_14")
+
+[node name="Upright8" type="MeshInstance3D" parent="Shell" unique_id=1314706669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.77, 2.575, 0)
+mesh = SubResource("part_13")
+
+[node name="Trim8" type="MeshInstance3D" parent="Shell" unique_id=1833682129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.751, 1.13, 0)
+mesh = SubResource("part_14")
+
+[node name="Upright9" type="MeshInstance3D" parent="Shell" unique_id=502981196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.77, 2.575, -2.4)
+mesh = SubResource("part_13")
+
+[node name="Trim9" type="MeshInstance3D" parent="Shell" unique_id=415986211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.751, 1.13, -2.4)
+mesh = SubResource("part_14")
+
+[node name="Upright10" type="MeshInstance3D" parent="Shell" unique_id=1509969482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.77, 2.575, -4.8)
+mesh = SubResource("part_13")
+
+[node name="Trim10" type="MeshInstance3D" parent="Shell" unique_id=911086235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.751, 1.13, -4.8)
+mesh = SubResource("part_14")
+
+[node name="Beam" type="MeshInstance3D" parent="Shell" unique_id=1618206891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.019, 4.8)
+mesh = SubResource("part_15")
+
+[node name="Beam2" type="MeshInstance3D" parent="Shell" unique_id=2073342603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.019, 2.4)
+mesh = SubResource("part_15")
+
+[node name="Beam3" type="MeshInstance3D" parent="Shell" unique_id=905895100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.019, 0)
+mesh = SubResource("part_15")
+
+[node name="Beam4" type="MeshInstance3D" parent="Shell" unique_id=1442889645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.019, -2.4)
+mesh = SubResource("part_15")
+
+[node name="Beam5" type="MeshInstance3D" parent="Shell" unique_id=58497334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.019, -4.8)
+mesh = SubResource("part_15")
+
+[node name="Plank" type="MeshInstance3D" parent="Shell" unique_id=2102458139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7125, -0.021, 0)
+mesh = SubResource("part_16")
+
+[node name="Plank2" type="MeshInstance3D" parent="Shell" unique_id=1079985233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4375, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank3" type="MeshInstance3D" parent="Shell" unique_id=1821068179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1625, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank4" type="MeshInstance3D" parent="Shell" unique_id=1339132846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8875, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank5" type="MeshInstance3D" parent="Shell" unique_id=1007956437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6125, -0.021, 0)
+mesh = SubResource("part_16")
+
+[node name="Plank6" type="MeshInstance3D" parent="Shell" unique_id=214204500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3375, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank7" type="MeshInstance3D" parent="Shell" unique_id=1615566268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0625, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank8" type="MeshInstance3D" parent="Shell" unique_id=1604902356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7875, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank9" type="MeshInstance3D" parent="Shell" unique_id=226212812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5125, -0.021, 0)
+mesh = SubResource("part_16")
+
+[node name="Plank10" type="MeshInstance3D" parent="Shell" unique_id=675054535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2375, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank11" type="MeshInstance3D" parent="Shell" unique_id=660903126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9625, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank12" type="MeshInstance3D" parent="Shell" unique_id=399529933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6875, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank13" type="MeshInstance3D" parent="Shell" unique_id=352718757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4125, -0.021, 0)
+mesh = SubResource("part_16")
+
+[node name="Plank14" type="MeshInstance3D" parent="Shell" unique_id=1659066331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1375, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank15" type="MeshInstance3D" parent="Shell" unique_id=795496677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1375, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank16" type="MeshInstance3D" parent="Shell" unique_id=1328449006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4125, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank17" type="MeshInstance3D" parent="Shell" unique_id=1476267889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6875, -0.021, 0)
+mesh = SubResource("part_16")
+
+[node name="Plank18" type="MeshInstance3D" parent="Shell" unique_id=1845191071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9625, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank19" type="MeshInstance3D" parent="Shell" unique_id=219457626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2375, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank20" type="MeshInstance3D" parent="Shell" unique_id=380997772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5125, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank21" type="MeshInstance3D" parent="Shell" unique_id=479381006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7875, -0.021, 0)
+mesh = SubResource("part_16")
+
+[node name="Plank22" type="MeshInstance3D" parent="Shell" unique_id=1422840282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0625, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank23" type="MeshInstance3D" parent="Shell" unique_id=425421032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3375, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank24" type="MeshInstance3D" parent="Shell" unique_id=788939975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6125, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank25" type="MeshInstance3D" parent="Shell" unique_id=2096766566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8875, -0.021, 0)
+mesh = SubResource("part_16")
+
+[node name="Plank26" type="MeshInstance3D" parent="Shell" unique_id=1152631894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1625, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank27" type="MeshInstance3D" parent="Shell" unique_id=2005253213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4375, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Plank28" type="MeshInstance3D" parent="Shell" unique_id=57970919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7125, -0.021, 0)
+mesh = SubResource("part_17")
+
+[node name="Lighting" type="Node3D" parent="." unique_id=304042343]
+
+[node name="Pendant" type="Node3D" parent="Lighting" unique_id=459757580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.895, 3.329, -2.736)
+
+[node name="Chain" type="MeshInstance3D" parent="Lighting/Pendant" unique_id=626884622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.915, 0)
+mesh = SubResource("part_41")
+
+[node name="Holder" type="MeshInstance3D" parent="Lighting/Pendant" unique_id=1919644534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.054, 0)
+mesh = SubResource("part_42")
+
+[node name="Shade" type="MeshInstance3D" parent="Lighting/Pendant" unique_id=623813635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.063, 0)
+mesh = SubResource("part_43")
+
+[node name="Lip" type="MeshInstance3D" parent="Lighting/Pendant" unique_id=825336145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.144, 0)
+mesh = SubResource("part_44")
+
+[node name="Diffuser" type="MeshInstance3D" parent="Lighting/Pendant" unique_id=1116036432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.159, 0)
+mesh = SubResource("part_45")
+
+[node name="Light" type="OmniLight3D" parent="Lighting/Pendant" unique_id=664811024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.341, 0)
+light_color = Color(0.851, 0.9255, 0.9294, 1)
+light_energy = 1.489
+omni_range = 5.1
+
+[node name="Downlight" type="SpotLight3D" parent="Lighting/Pendant" unique_id=1032732132]
+transform = Transform3D(1, 0, 0, 0, -3.6199901e-06, 1, 0, -1, -3.6199901e-06, 0, -0.22, 0)
+light_color = Color(1, 0.905, 0.73, 1)
+light_energy = 6.5
+shadow_enabled = true
+spot_range = 6.0
+spot_angle = 44.0
+spot_angle_attenuation = 1.33
+
+[node name="Pendant2" type="Node3D" parent="Lighting" unique_id=2101977777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.895, 3.329, -2.736)
+
+[node name="Chain" type="MeshInstance3D" parent="Lighting/Pendant2" unique_id=364646055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.915, 0)
+mesh = SubResource("part_41")
+
+[node name="Holder" type="MeshInstance3D" parent="Lighting/Pendant2" unique_id=2145239241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.054, 0)
+mesh = SubResource("part_42")
+
+[node name="Shade" type="MeshInstance3D" parent="Lighting/Pendant2" unique_id=1932093301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.063, 0)
+mesh = SubResource("part_43")
+
+[node name="Lip" type="MeshInstance3D" parent="Lighting/Pendant2" unique_id=644009318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.144, 0)
+mesh = SubResource("part_44")
+
+[node name="Diffuser" type="MeshInstance3D" parent="Lighting/Pendant2" unique_id=1820726253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.159, 0)
+mesh = SubResource("part_45")
+
+[node name="Light" type="OmniLight3D" parent="Lighting/Pendant2" unique_id=1150197352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.341, 0)
+light_color = Color(0.851, 0.9255, 0.9294, 1)
+light_energy = 1.489
+omni_range = 5.1
+
+[node name="Downlight" type="SpotLight3D" parent="Lighting/Pendant2" unique_id=1825267138]
+transform = Transform3D(1, 0, 0, 0, -3.6199901e-06, 1, 0, -1, -3.6199901e-06, 0, -0.22, 0)
+light_color = Color(1, 0.905, 0.73, 1)
+light_energy = 6.5
+shadow_enabled = true
+spot_range = 6.0
+spot_angle = 44.0
+spot_angle_attenuation = 1.33
+
+[node name="Pendant3" type="Node3D" parent="Lighting" unique_id=800562295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.647, 1.099)
+
+[node name="Chain" type="MeshInstance3D" parent="Lighting/Pendant3" unique_id=1168019430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7525, 0)
+mesh = SubResource("part_46")
+
+[node name="Holder" type="MeshInstance3D" parent="Lighting/Pendant3" unique_id=1460134756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.054, 0)
+mesh = SubResource("part_42")
+
+[node name="Shade" type="MeshInstance3D" parent="Lighting/Pendant3" unique_id=1793819753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.063, 0)
+mesh = SubResource("part_43")
+
+[node name="Lip" type="MeshInstance3D" parent="Lighting/Pendant3" unique_id=90700237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.144, 0)
+mesh = SubResource("part_44")
+
+[node name="Diffuser" type="MeshInstance3D" parent="Lighting/Pendant3" unique_id=1266447764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.159, 0)
+mesh = SubResource("part_45")
+
+[node name="Light" type="OmniLight3D" parent="Lighting/Pendant3" unique_id=1782007607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.341, 0)
+light_color = Color(0.851, 0.9255, 0.9294, 1)
+light_energy = 1.489
+omni_range = 5.1
+
+[node name="Downlight" type="SpotLight3D" parent="Lighting/Pendant3" unique_id=385468173]
+transform = Transform3D(1, 0, 0, 0, -3.6199901e-06, 1, 0, -1, -3.6199901e-06, 0, -0.22, 0)
+light_color = Color(1, 0.905, 0.73, 1)
+light_energy = 6.5
+shadow_enabled = true
+spot_range = 6.0
+spot_angle = 44.0
+spot_angle_attenuation = 1.33
+
+[node name="Bounce" type="OmniLight3D" parent="Lighting" unique_id=82753900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.229, -0.794)
+light_color = Color(0.8941, 0.7961, 0.6667, 1)
+light_energy = 0.68
+omni_range = 3.515
+
+[node name="Accent" type="OmniLight3D" parent="Lighting" unique_id=776684116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.73, -4.192)
+light_color = Color(1, 0.8667, 0.6784, 1)
+light_energy = 0.746
+omni_range = 2.477
+
+[node name="Entrance" type="Marker3D" parent="." unique_id=985582222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 4.334)
+
+[node name="Exit" type="Marker3D" parent="." unique_id=836677793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.5)
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=782081192]
+
+[node name="Center" type="Marker3D" parent="SpawnPoints" unique_id=1034884862]
+
+[node name="Judge1" type="Marker3D" parent="SpawnPoints" unique_id=1091082030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.36, 0.41, -4.38)
+
+[node name="Judge2" type="Marker3D" parent="SpawnPoints" unique_id=1378306950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, -4.38)
+
+[node name="Judge3" type="Marker3D" parent="SpawnPoints" unique_id=1944786064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.36, 0.41, -4.38)
+
+[node name="Defendant" type="Marker3D" parent="SpawnPoints" unique_id=1227606862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.18)
+
+[node name="Tribunal" type="Node3D" parent="." unique_id=1540412366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.414)
+
+[node name="Dais" type="MeshInstance3D" parent="Tribunal" unique_id=617261750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.204, -0.386)
+mesh = SubResource("part_18")
+
+[node name="DaisBody" type="StaticBody3D" parent="Tribunal" unique_id=1477743291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.204, -0.386)
+
+[node name="Shape" type="CollisionShape3D" parent="Tribunal/DaisBody" unique_id=527424751]
+shape = SubResource("part_19")
+
+[node name="Step" type="MeshInstance3D" parent="Tribunal" unique_id=893857732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.068, 1.732)
+mesh = SubResource("part_20")
+
+[node name="StepBody" type="StaticBody3D" parent="Tribunal" unique_id=815092323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.068, 1.732)
+
+[node name="Shape" type="CollisionShape3D" parent="Tribunal/StepBody" unique_id=1067282514]
+shape = SubResource("part_21")
+
+[node name="Step2" type="MeshInstance3D" parent="Tribunal" unique_id=896434466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.136, 1.442)
+mesh = SubResource("part_22")
+
+[node name="StepBody2" type="StaticBody3D" parent="Tribunal" unique_id=1629699960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.136, 1.442)
+
+[node name="Shape" type="CollisionShape3D" parent="Tribunal/StepBody2" unique_id=1924679879]
+shape = SubResource("part_23")
+
+[node name="CourtBench" parent="Tribunal" unique_id=996353707 instance=ExtResource("CourtBench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+
+[node name="DutyChair" parent="Tribunal" unique_id=844945815 instance=ExtResource("DutyChair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.36, 0.41, -0.983)
+
+[node name="HighBack" type="MeshInstance3D" parent="Tribunal" unique_id=297028181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.36, 1.564, -1.235)
+mesh = SubResource("part_24")
+
+[node name="DutyChair2" parent="Tribunal" unique_id=146749797 instance=ExtResource("DutyChair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, -0.983)
+
+[node name="HighBack2" type="MeshInstance3D" parent="Tribunal" unique_id=715676920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.564, -1.235)
+mesh = SubResource("part_24")
+
+[node name="DutyChair3" parent="Tribunal" unique_id=1679701392 instance=ExtResource("DutyChair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.36, 0.41, -0.983)
+
+[node name="HighBack3" type="MeshInstance3D" parent="Tribunal" unique_id=1922005461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.36, 1.564, -1.235)
+mesh = SubResource("part_24")
+
+[node name="Medallion" type="Node3D" parent="." unique_id=2125856607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.519, -5.317)
+
+[node name="Shadow" type="MeshInstance3D" parent="Medallion" unique_id=2107334288]
+transform = Transform3D(1, 0, 0, 0, -3.6199901e-06, -1, 0, 1, -3.6199901e-06, 0, 0, 0)
+mesh = SubResource("part_25")
+
+[node name="Border" type="MeshInstance3D" parent="Medallion" unique_id=607093266]
+transform = Transform3D(1, 0, 0, 0, -3.6199901e-06, -1, 0, 1, -3.6199901e-06, 0, 0, 0.09)
+mesh = SubResource("part_26")
+
+[node name="Shield" type="MeshInstance3D" parent="Medallion" unique_id=1096727752]
+transform = Transform3D(1, 0, 0, 0, -3.6199901e-06, -1, 0, 1, -3.6199901e-06, 0, 0, 0.097)
+mesh = SubResource("part_27")
+
+[node name="Ray" type="Node3D" parent="Medallion" unique_id=1426659120]
+
+[node name="Star" type="MeshInstance3D" parent="Medallion/Ray" unique_id=1411067179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.172, 0.162)
+mesh = SubResource("part_28")
+
+[node name="Ray2" type="Node3D" parent="Medallion" unique_id=770910864]
+transform = Transform3D(0.30901423, -0.95105743, 0, 0.95105743, 0.30901423, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Star" type="MeshInstance3D" parent="Medallion/Ray2" unique_id=760922367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.172, 0.162)
+mesh = SubResource("part_28")
+
+[node name="Ray3" type="Node3D" parent="Medallion" unique_id=113151308]
+transform = Transform3D(-0.8090145, -0.58778864, 0, 0.58778864, -0.8090145, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Star" type="MeshInstance3D" parent="Medallion/Ray3" unique_id=617111507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.172, 0.162)
+mesh = SubResource("part_28")
+
+[node name="Ray4" type="Node3D" parent="Medallion" unique_id=840398467]
+transform = Transform3D(-0.80901766, 0.58778435, 0, -0.58778435, -0.80901766, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Star" type="MeshInstance3D" parent="Medallion/Ray4" unique_id=1566817110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.172, 0.162)
+mesh = SubResource("part_28")
+
+[node name="Ray5" type="Node3D" parent="Medallion" unique_id=1138251138]
+transform = Transform3D(0.3090185, 0.951056, 0, -0.951056, 0.3090185, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Star" type="MeshInstance3D" parent="Medallion/Ray5" unique_id=1250354990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.172, 0.162)
+mesh = SubResource("part_28")
+
+[node name="Laurel" type="MeshInstance3D" parent="Medallion" unique_id=1152010601]
+transform = Transform3D(0.8869949, -0.46177918, 0, 0.46177918, 0.8869949, 0, 0, 0, 1, -0.15894, -0.49617, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel2" type="MeshInstance3D" parent="Medallion" unique_id=4017376]
+transform = Transform3D(0.97297806, -0.23089749, 0, 0.23089749, 0.97297806, 0, 0, 0, 1, -0.27542, -0.44225, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel3" type="MeshInstance3D" parent="Medallion" unique_id=226446207]
+transform = Transform3D(0.999902, 0.013999543, 0, -0.013999543, 0.999902, 0, 0, 0, 1, -0.37519, -0.36149, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel4" type="MeshInstance3D" parent="Medallion" unique_id=1484695604]
+transform = Transform3D(0.9661324, 0.2580468, 0, -0.2580468, 0.9661324, 0, 0, 0, 1, -0.45219, -0.25878, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel5" type="MeshInstance3D" parent="Medallion" unique_id=777575303]
+transform = Transform3D(0.8737191, 0.4864308, 0, -0.4864308, 0.8737191, 0, 0, 0, 1, -0.50173, -0.14037, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel6" type="MeshInstance3D" parent="Medallion" unique_id=413402167]
+transform = Transform3D(0.72827154, 0.68528867, 0, -0.68528867, 0.72827154, 0, 0, 0, 1, -0.52083, -0.01344, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel7" type="MeshInstance3D" parent="Medallion" unique_id=569173984]
+transform = Transform3D(0.5386183, 0.8425499, 0, -0.8425499, 0.5386183, 0, 0, 0, 1, -0.50831, 0.11431, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel8" type="MeshInstance3D" parent="Medallion" unique_id=1309840538]
+transform = Transform3D(0.31627125, 0.94866884, 0, -0.94866884, 0.31627125, 0, 0, 0, 1, -0.46493, 0.23512, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel9" type="MeshInstance3D" parent="Medallion" unique_id=1052306141]
+transform = Transform3D(0.8869949, 0.46177918, 0, -0.46177918, 0.8869949, 0, 0, 0, 1, 0.15894, -0.49617, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel10" type="MeshInstance3D" parent="Medallion" unique_id=1013096152]
+transform = Transform3D(0.97297806, 0.23089749, 0, -0.23089749, 0.97297806, 0, 0, 0, 1, 0.27542, -0.44225, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel11" type="MeshInstance3D" parent="Medallion" unique_id=2057445639]
+transform = Transform3D(0.999902, -0.013999543, 0, 0.013999543, 0.999902, 0, 0, 0, 1, 0.37519, -0.36149, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel12" type="MeshInstance3D" parent="Medallion" unique_id=809250413]
+transform = Transform3D(0.9661324, -0.2580468, 0, 0.2580468, 0.9661324, 0, 0, 0, 1, 0.45219, -0.25878, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel13" type="MeshInstance3D" parent="Medallion" unique_id=1636750496]
+transform = Transform3D(0.8737191, -0.4864308, 0, 0.4864308, 0.8737191, 0, 0, 0, 1, 0.50173, -0.14037, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel14" type="MeshInstance3D" parent="Medallion" unique_id=608880287]
+transform = Transform3D(0.72827154, -0.68528867, 0, 0.68528867, 0.72827154, 0, 0, 0, 1, 0.52083, -0.01344, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel15" type="MeshInstance3D" parent="Medallion" unique_id=1294951127]
+transform = Transform3D(0.5386183, -0.8425499, 0, 0.8425499, 0.5386183, 0, 0, 0, 1, 0.50831, 0.11431, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Laurel16" type="MeshInstance3D" parent="Medallion" unique_id=1206173259]
+transform = Transform3D(0.31627125, -0.94866884, 0, 0.94866884, 0.31627125, 0, 0, 0, 1, 0.46493, 0.23512, 0.124)
+mesh = SubResource("part_29")
+
+[node name="Accused" type="Node3D" parent="." unique_id=501080082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.293)
+
+[node name="Tabletop" type="MeshInstance3D" parent="Accused" unique_id=215196190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.835, 0)
+mesh = SubResource("part_30")
+
+[node name="TabletopBody" type="StaticBody3D" parent="Accused" unique_id=2041416360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.835, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Accused/TabletopBody" unique_id=1507827591]
+shape = SubResource("part_31")
+
+[node name="Leg" type="MeshInstance3D" parent="Accused" unique_id=433907848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.786, 0.399, 0)
+mesh = SubResource("part_32")
+
+[node name="LegBody" type="StaticBody3D" parent="Accused" unique_id=464384364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.786, 0.399, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Accused/LegBody" unique_id=1590797107]
+shape = SubResource("part_33")
+
+[node name="Leg2" type="MeshInstance3D" parent="Accused" unique_id=1878017926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.786, 0.399, 0)
+mesh = SubResource("part_32")
+
+[node name="LegBody2" type="StaticBody3D" parent="Accused" unique_id=330185777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.786, 0.399, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Accused/LegBody2" unique_id=287537908]
+shape = SubResource("part_33")
+
+[node name="Dossier" type="MeshInstance3D" parent="Accused" unique_id=361852560]
+transform = Transform3D(0.9887711, 0, 0.14943814, 0, 1, 0, -0.14943814, 0, 0.9887711, 0.344, 0.893, 0)
+mesh = SubResource("part_34")
+
+[node name="Page" type="MeshInstance3D" parent="Accused" unique_id=1030756821]
+transform = Transform3D(0.9954909, 0, 0.094857164, 0, 1, 0, -0.094857164, 0, 0.9954909, 0.34, 0.917, 0)
+mesh = SubResource("part_35")
+
+[node name="Ink" type="MeshInstance3D" parent="Accused" unique_id=1873286297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0.944, -0.187)
+mesh = SubResource("part_36")
+
+[node name="Pen" type="MeshInstance3D" parent="Accused" unique_id=1546931708]
+transform = Transform3D(0.9689124, 0, 0.24740396, 0, 1, 0, -0.24740396, 0, 0.9689124, 0.452, 0.931, 0)
+mesh = SubResource("part_37")
+
+[node name="DutyChair" parent="Accused" unique_id=1303825984 instance=ExtResource("DutyChair")]
+transform = Transform3D(-1, 0, 2.5351817e-06, 0, 1, 0, -2.5351817e-06, 0, -1, 0, 0, 0.884)
+
+[node name="SideRail" type="MeshInstance3D" parent="Accused" unique_id=745894205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, 0.96, 0.721)
+mesh = SubResource("part_38")
+
+[node name="Baluster" type="MeshInstance3D" parent="Accused" unique_id=597174120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, 0.459, -0.329)
+mesh = SubResource("part_39")
+
+[node name="Baluster2" type="MeshInstance3D" parent="Accused" unique_id=1412558300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, 0.459, 0.021)
+mesh = SubResource("part_39")
+
+[node name="Baluster3" type="MeshInstance3D" parent="Accused" unique_id=482986977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, 0.459, 0.371)
+mesh = SubResource("part_39")
+
+[node name="Baluster4" type="MeshInstance3D" parent="Accused" unique_id=560041118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, 0.459, 0.721)
+mesh = SubResource("part_39")
+
+[node name="Baluster5" type="MeshInstance3D" parent="Accused" unique_id=1469347258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, 0.459, 1.071)
+mesh = SubResource("part_39")
+
+[node name="Baluster6" type="MeshInstance3D" parent="Accused" unique_id=120115449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, 0.459, 1.421)
+mesh = SubResource("part_39")
+
+[node name="Baluster7" type="MeshInstance3D" parent="Accused" unique_id=819021382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, 0.459, 1.771)
+mesh = SubResource("part_39")
+
+[node name="Side" type="StaticBody3D" parent="Accused" unique_id=535671501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, 0.5, 0.74)
+
+[node name="Shape" type="CollisionShape3D" parent="Accused/Side" unique_id=404859497]
+shape = SubResource("part_40")
+
+[node name="SideRail2" type="MeshInstance3D" parent="Accused" unique_id=31107179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, 0.96, 0.721)
+mesh = SubResource("part_38")
+
+[node name="Baluster8" type="MeshInstance3D" parent="Accused" unique_id=1174023036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, 0.459, -0.329)
+mesh = SubResource("part_39")
+
+[node name="Baluster9" type="MeshInstance3D" parent="Accused" unique_id=1208401382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, 0.459, 0.021)
+mesh = SubResource("part_39")
+
+[node name="Baluster10" type="MeshInstance3D" parent="Accused" unique_id=254939952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, 0.459, 0.371)
+mesh = SubResource("part_39")
+
+[node name="Baluster11" type="MeshInstance3D" parent="Accused" unique_id=259709150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, 0.459, 0.721)
+mesh = SubResource("part_39")
+
+[node name="Baluster12" type="MeshInstance3D" parent="Accused" unique_id=1494523905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, 0.459, 1.071)
+mesh = SubResource("part_39")
+
+[node name="Baluster13" type="MeshInstance3D" parent="Accused" unique_id=1233514738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, 0.459, 1.421)
+mesh = SubResource("part_39")
+
+[node name="Baluster14" type="MeshInstance3D" parent="Accused" unique_id=927185106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, 0.459, 1.771)
+mesh = SubResource("part_39")
+
+[node name="Side2" type="StaticBody3D" parent="Accused" unique_id=76192431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, 0.5, 0.74)
+
+[node name="Shape" type="CollisionShape3D" parent="Accused/Side2" unique_id=779766205]
+shape = SubResource("part_40")

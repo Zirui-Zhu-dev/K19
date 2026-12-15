@@ -47,8 +47,8 @@ public partial class Interactable : Area3D
     private void Enter(Node3D body)
     {
         if (body is not FirstPersonPlayer) return;
-        _inside = body.GetNodeOrNull<InteractionController>("InteractionController");
-        _inside?.Register(this);
+        _inside = body.GetNode<InteractionController>("InteractionController");
+        _inside.Register(this);
     }
 
     private void Leave(Node3D body)

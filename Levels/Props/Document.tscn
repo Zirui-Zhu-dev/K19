@@ -9,6 +9,7 @@ size = Vector3(0.21, 0.01, 0.297)
 [node name="Document" type="Node3D"]
 script = ExtResource("2_pickup")
 ItemName = "病危通知单"
+Body = "莫斯科第六临床医院 · 病危通知书\n\n患者：阿尔希波夫·V·A（1926 年生）\n住院号：98-0814-6\n\n临床诊断：骨髓造血功能衰竭并发多器官衰竭。\n医嘱：患者生命体征持续衰减，请直系亲属保持陪护。"
 
 [node name="Paper" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.006, 0)
@@ -16,5 +17,5 @@ mesh = SubResource("Paper")
 
 [node name="Interactable" parent="." instance=ExtResource("1_area")]
 Id = "hospital.medical_notice"
-Prompt = "拾取病危通知单"
+Prompt = "阅读病危通知单"
 Radius = 1.35

@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Azure.tres" id="Azure"]
+
+[sub_resource type="TorusMesh" id="part_0"]
+material = ExtResource("Azure")
+inner_radius = 0.45599999999999996
+outer_radius = 0.484
+rings = 32
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="part_1"]
+material = ExtResource("Azure")
+inner_radius = 0.746
+outer_radius = 0.774
+rings = 32
+ring_segments = 8
+
+[node name="BlueLeak" type="Node3D"]
+
+[node name="Arc" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.204)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_0")
+
+[node name="Arc2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.204)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_1")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 0, 0.85)
+light_color = Color(0.098, 0.5725, 1, 1)
+light_energy = 4.3
+omni_range = 2.48
+shadow_enabled = false

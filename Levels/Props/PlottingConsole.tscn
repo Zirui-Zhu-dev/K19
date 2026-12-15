@@ -1,0 +1,437 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/HullPaint.tres" id="HullPaint"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Black.tres" id="Black"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Alloy.tres" id="Alloy"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Panel.tres" id="Panel"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Iron.tres" id="Iron"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Slate.tres" id="Slate"]
+
+[ext_resource type="PackedScene" path="res://Levels/Props/Dial.tscn" id="Dial"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Oxblood.tres" id="Oxblood"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Phosphor.tres" id="Phosphor"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Green.tres" id="Green"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Amber.tres" id="Amber"]
+
+[sub_resource type="BoxMesh" id="part_0"]
+material = ExtResource("HullPaint")
+size = Vector3(1.62, 0.874, 0.78)
+
+[sub_resource type="BoxShape3D" id="part_1"]
+size = Vector3(1.62, 0.874, 0.78)
+
+[sub_resource type="BoxMesh" id="part_2"]
+material = ExtResource("Black")
+size = Vector3(1.72, 0.11, 0.83)
+
+[sub_resource type="BoxMesh" id="part_3"]
+material = ExtResource("Alloy")
+size = Vector3(1.76, 0.063, 0.91)
+
+[sub_resource type="BoxMesh" id="part_4"]
+material = ExtResource("Panel")
+size = Vector3(0.745, 0.642, 0.032)
+
+[sub_resource type="BoxMesh" id="part_5"]
+material = ExtResource("Iron")
+size = Vector3(0.028, 0.16, 0.06)
+
+[sub_resource type="BoxMesh" id="part_6"]
+material = ExtResource("Slate")
+size = Vector3(1.69, 0.57, 0.37)
+
+[sub_resource type="BoxMesh" id="part_7"]
+material = ExtResource("Panel")
+size = Vector3(1.63, 0.515, 0.02)
+
+[sub_resource type="CylinderMesh" id="part_8"]
+material = ExtResource("Oxblood")
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.055
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="part_9"]
+material = ExtResource("Black")
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.055
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="part_10"]
+material = ExtResource("Black")
+top_radius = 0.218
+bottom_radius = 0.218
+height = 0.1
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="part_11"]
+material = ExtResource("Phosphor")
+top_radius = 0.191
+bottom_radius = 0.191
+height = 0.012
+radial_segments = 24
+rings = 1
+
+[sub_resource type="TorusMesh" id="part_12"]
+material = ExtResource("Green")
+inner_radius = 0.057999999999999996
+outer_radius = 0.062
+rings = 32
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="part_13"]
+material = ExtResource("Green")
+inner_radius = 0.11499999999999999
+outer_radius = 0.119
+rings = 32
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="part_14"]
+material = ExtResource("Green")
+inner_radius = 0.172
+outer_radius = 0.176
+rings = 32
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="part_15"]
+material = ExtResource("Green")
+size = Vector3(0.36, 0.002, 0.003)
+
+[sub_resource type="BoxMesh" id="part_16"]
+material = ExtResource("Green")
+size = Vector3(0.003, 0.165, 0.002)
+
+[sub_resource type="BoxMesh" id="part_17"]
+material = ExtResource("Black")
+size = Vector3(0.48, 0.032, 0.35)
+
+[sub_resource type="CylinderMesh" id="part_18"]
+material = ExtResource("Alloy")
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.045
+radial_segments = 24
+rings = 1
+
+[sub_resource type="BoxMesh" id="part_19"]
+material = ExtResource("Phosphor")
+size = Vector3(0.05, 0.014, 0.036)
+
+[sub_resource type="BoxMesh" id="part_20"]
+material = ExtResource("Amber")
+size = Vector3(0.05, 0.014, 0.036)
+
+[sub_resource type="CylinderMesh" id="part_21"]
+material = ExtResource("Oxblood")
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.045
+radial_segments = 24
+rings = 1
+
+[node name="PlottingConsole" type="Node3D"]
+
+[node name="Stand" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.437, 0)
+mesh = SubResource("part_0")
+
+[node name="StandBody" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.437, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="StandBody"]
+shape = SubResource("part_1")
+
+[node name="Plinth" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.055, 0)
+mesh = SubResource("part_2")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.904, 0)
+mesh = SubResource("part_3")
+
+[node name="Cabinet" type="MeshInstance3D" parent="."]
+position = Vector3(-0.396, 0.461, 0.4)
+mesh = SubResource("part_4")
+
+[node name="Pull" type="MeshInstance3D" parent="."]
+position = Vector3(-0.06, 0.548, 0.431)
+mesh = SubResource("part_5")
+
+[node name="Cabinet2" type="MeshInstance3D" parent="."]
+position = Vector3(0.396, 0.461, 0.4)
+mesh = SubResource("part_4")
+
+[node name="Pull2" type="MeshInstance3D" parent="."]
+position = Vector3(0.06, 0.548, 0.431)
+mesh = SubResource("part_5")
+
+[node name="Binnacle" type="Node3D" parent="."]
+position = Vector3(0, 1.18, -0.25)
+rotation = Vector3(-0.18, 0, 0)
+
+[node name="Housing" type="MeshInstance3D" parent="Binnacle"]
+mesh = SubResource("part_6")
+
+[node name="Fascia" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0, 0, 0.191)
+mesh = SubResource("part_7")
+
+[node name="Dial" instance=ExtResource("Dial") parent="Binnacle"]
+position = Vector3(-0.66, 0.066, 0.217)
+rotation = Vector3(0, 0, 0.3)
+
+[node name="Button" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(-0.722, -0.144, 0.227)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_8")
+
+[node name="Button2" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(-0.66, -0.144, 0.227)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_9")
+
+[node name="Button3" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(-0.598, -0.144, 0.227)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_8")
+
+[node name="Dial2" instance=ExtResource("Dial") parent="Binnacle"]
+position = Vector3(-0.38, 0.066, 0.217)
+rotation = Vector3(0, 0, -0.3)
+
+[node name="Button4" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(-0.442, -0.144, 0.227)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_8")
+
+[node name="Button5" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(-0.38, -0.144, 0.227)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_9")
+
+[node name="Button6" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(-0.318, -0.144, 0.227)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_8")
+
+[node name="Dial3" instance=ExtResource("Dial") parent="Binnacle"]
+position = Vector3(0.38, 0.066, 0.217)
+rotation = Vector3(0, 0, -0.3)
+
+[node name="Button7" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0.318, -0.144, 0.227)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_8")
+
+[node name="Button8" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0.38, -0.144, 0.227)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_9")
+
+[node name="Button9" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0.442, -0.144, 0.227)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_8")
+
+[node name="Dial4" instance=ExtResource("Dial") parent="Binnacle"]
+position = Vector3(0.66, 0.066, 0.217)
+rotation = Vector3(0, 0, 0.3)
+
+[node name="Button10" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0.598, -0.144, 0.227)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_8")
+
+[node name="Button11" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0.66, -0.144, 0.227)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_9")
+
+[node name="Button12" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0.722, -0.144, 0.227)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_8")
+
+[node name="Hood" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0, 0, 0.244)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_10")
+
+[node name="CRT" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0, 0, 0.298)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_11")
+
+[node name="Circle" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0, 0, 0.307)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_12")
+
+[node name="Circle2" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0, 0, 0.307)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_13")
+
+[node name="Circle3" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0, 0, 0.307)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_14")
+
+[node name="Axis" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0, 0, 0.309)
+mesh = SubResource("part_15")
+
+[node name="Axis2" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0, 0, 0.309)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("part_15")
+
+[node name="Scan" type="MeshInstance3D" parent="Binnacle"]
+position = Vector3(0.055, 0.06, 0.311)
+rotation = Vector3(0, 0, -0.74)
+mesh = SubResource("part_16")
+
+[node name="Controls" type="MeshInstance3D" parent="."]
+position = Vector3(-0.59, 0.947, 0.203)
+mesh = SubResource("part_17")
+
+[node name="Switch" type="MeshInstance3D" parent="."]
+position = Vector3(-0.756, 0.98, 0.266)
+mesh = SubResource("part_18")
+
+[node name="Indicator" type="MeshInstance3D" parent="."]
+position = Vector3(-0.756, 0.972, 0.12)
+mesh = SubResource("part_19")
+
+[node name="Switch2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.673, 0.98, 0.266)
+mesh = SubResource("part_18")
+
+[node name="Indicator2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.673, 0.972, 0.12)
+mesh = SubResource("part_19")
+
+[node name="Switch3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.59, 0.98, 0.266)
+mesh = SubResource("part_18")
+
+[node name="Indicator3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.59, 0.972, 0.12)
+mesh = SubResource("part_20")
+
+[node name="Switch4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.507, 0.98, 0.266)
+mesh = SubResource("part_18")
+
+[node name="Indicator4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.507, 0.972, 0.12)
+mesh = SubResource("part_19")
+
+[node name="Switch5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.424, 0.98, 0.266)
+mesh = SubResource("part_21")
+
+[node name="Indicator5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.424, 0.972, 0.12)
+mesh = SubResource("part_19")
+
+[node name="Controls2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.947, 0.203)
+mesh = SubResource("part_17")
+
+[node name="Switch6" type="MeshInstance3D" parent="."]
+position = Vector3(-0.166, 0.98, 0.266)
+mesh = SubResource("part_18")
+
+[node name="Indicator6" type="MeshInstance3D" parent="."]
+position = Vector3(-0.166, 0.972, 0.12)
+mesh = SubResource("part_19")
+
+[node name="Switch7" type="MeshInstance3D" parent="."]
+position = Vector3(-0.083, 0.98, 0.266)
+mesh = SubResource("part_18")
+
+[node name="Indicator7" type="MeshInstance3D" parent="."]
+position = Vector3(-0.083, 0.972, 0.12)
+mesh = SubResource("part_19")
+
+[node name="Switch8" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.98, 0.266)
+mesh = SubResource("part_18")
+
+[node name="Indicator8" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.972, 0.12)
+mesh = SubResource("part_20")
+
+[node name="Switch9" type="MeshInstance3D" parent="."]
+position = Vector3(0.083, 0.98, 0.266)
+mesh = SubResource("part_18")
+
+[node name="Indicator9" type="MeshInstance3D" parent="."]
+position = Vector3(0.083, 0.972, 0.12)
+mesh = SubResource("part_19")
+
+[node name="Switch10" type="MeshInstance3D" parent="."]
+position = Vector3(0.166, 0.98, 0.266)
+mesh = SubResource("part_21")
+
+[node name="Indicator10" type="MeshInstance3D" parent="."]
+position = Vector3(0.166, 0.972, 0.12)
+mesh = SubResource("part_19")
+
+[node name="Controls3" type="MeshInstance3D" parent="."]
+position = Vector3(0.59, 0.947, 0.203)
+mesh = SubResource("part_17")
+
+[node name="Switch11" type="MeshInstance3D" parent="."]
+position = Vector3(0.424, 0.98, 0.266)
+mesh = SubResource("part_18")
+
+[node name="Indicator11" type="MeshInstance3D" parent="."]
+position = Vector3(0.424, 0.972, 0.12)
+mesh = SubResource("part_19")
+
+[node name="Switch12" type="MeshInstance3D" parent="."]
+position = Vector3(0.507, 0.98, 0.266)
+mesh = SubResource("part_18")
+
+[node name="Indicator12" type="MeshInstance3D" parent="."]
+position = Vector3(0.507, 0.972, 0.12)
+mesh = SubResource("part_19")
+
+[node name="Switch13" type="MeshInstance3D" parent="."]
+position = Vector3(0.59, 0.98, 0.266)
+mesh = SubResource("part_18")
+
+[node name="Indicator13" type="MeshInstance3D" parent="."]
+position = Vector3(0.59, 0.972, 0.12)
+mesh = SubResource("part_20")
+
+[node name="Switch14" type="MeshInstance3D" parent="."]
+position = Vector3(0.673, 0.98, 0.266)
+mesh = SubResource("part_18")
+
+[node name="Indicator14" type="MeshInstance3D" parent="."]
+position = Vector3(0.673, 0.972, 0.12)
+mesh = SubResource("part_19")
+
+[node name="Switch15" type="MeshInstance3D" parent="."]
+position = Vector3(0.756, 0.98, 0.266)
+mesh = SubResource("part_21")
+
+[node name="Indicator15" type="MeshInstance3D" parent="."]
+position = Vector3(0.756, 0.972, 0.12)
+mesh = SubResource("part_19")

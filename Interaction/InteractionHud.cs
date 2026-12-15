@@ -27,8 +27,17 @@ public partial class InteractionHud : CanvasLayer
         _timer.Start();
     }
 
+    public void ShowDocument(string title, string text)
+    {
+        Clear();
+        GetNode<Label>("Reader/Stack/Title").Text = title;
+        GetNode<Label>("Reader/Stack/Body").Text = text;
+        GetNode<Control>("Reader").Show();
+    }
+
     public void Clear()
     {
+        GetNode<Control>("Reader").Hide();
         _timer.Stop();
         _notice.Hide();
         _prompt.Hide();

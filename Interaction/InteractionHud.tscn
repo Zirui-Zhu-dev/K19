@@ -1,56 +1,88 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bv6u1lmxrj3yw"]
 
-[ext_resource type="Script" path="res://Interaction/InteractionHud.cs" id="1_hud"]
+[ext_resource type="Script" uid="uid://d2kn4u0acjqjk" path="res://Interaction/InteractionHud.cs" id="1_hud"]
 
 [sub_resource type="StyleBoxFlat" id="Bar"]
-bg_color = Color(0.035, 0.068, 0.076, 0.91)
 content_margin_left = 22.0
-content_margin_right = 22.0
 content_margin_top = 8.0
+content_margin_right = 22.0
 content_margin_bottom = 8.0
+bg_color = Color(0.035, 0.068, 0.076, 0.91)
 border_width_left = 3
 border_color = Color(0.87, 0.68, 0.36, 1)
 
-[node name="InteractionHud" type="CanvasLayer"]
+[node name="InteractionHud" type="CanvasLayer" unique_id=132242512]
 layer = 10
 script = ExtResource("1_hud")
 
-[node name="Prompt" type="Label" parent="."]
+[node name="Prompt" type="Label" parent="." unique_id=791061193]
 visible = false
 anchors_preset = 7
 anchor_left = 0.5
-anchor_right = 0.5
 anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
 offset_top = -108.0
 offset_bottom = -62.0
 grow_horizontal = 2
 grow_vertical = 0
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.96, 0.83, 1)
 theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("Bar")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Notice" type="Label" parent="."]
+[node name="Notice" type="Label" parent="." unique_id=1563679415]
 visible = false
 anchors_preset = 7
 anchor_left = 0.5
-anchor_right = 0.5
 anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
 offset_top = -166.0
 offset_bottom = -120.0
 grow_horizontal = 2
 grow_vertical = 0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.72, 0.94, 0.87, 1)
 theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("Bar")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=1879082036]
 wait_time = 2.5
 one_shot = true
+
+[node name="Reader" type="PanelContainer" parent="." unique_id=1022351986]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -285.0
+offset_right = 285.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Bar")
+
+[node name="Stack" type="VBoxContainer" parent="Reader" unique_id=680312485]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Title" type="Label" parent="Reader/Stack" unique_id=2009983747]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.78, 0.5, 1)
+theme_override_font_sizes/font_size = 25
+
+[node name="Body" type="Label" parent="Reader/Stack" unique_id=1001675341]
+layout_mode = 2
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Close" type="Label" parent="Reader/Stack" unique_id=496364544]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57, 0.82, 0.77, 1)
+text = "E  /  Esc    收起"
+horizontal_alignment = 2

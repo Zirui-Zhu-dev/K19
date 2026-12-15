@@ -1,0 +1,210 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Timber.tres" id="Timber"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/HullPaint.tres" id="HullPaint"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Paper.tres" id="Paper"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/MapSea.tres" id="MapSea"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Oxblood.tres" id="Oxblood"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Ivory.tres" id="Ivory"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Leather.tres" id="Leather"]
+
+[sub_resource type="BoxMesh" id="part_0"]
+material = ExtResource("Timber")
+size = Vector3(2.04, 0.1, 0.89)
+
+[sub_resource type="BoxShape3D" id="part_1"]
+size = Vector3(2, 0.91, 0.87)
+
+[sub_resource type="BoxMesh" id="part_2"]
+material = ExtResource("HullPaint")
+size = Vector3(0.24, 0.82, 0.774)
+
+[sub_resource type="BoxMesh" id="part_3"]
+material = ExtResource("Paper")
+size = Vector3(1.33, 0.01, 0.697)
+
+[sub_resource type="BoxMesh" id="part_4"]
+material = ExtResource("MapSea")
+size = Vector3(0.002, 0.002, 0.615)
+
+[sub_resource type="BoxMesh" id="part_5"]
+material = ExtResource("MapSea")
+size = Vector3(1.25, 0.002, 0.002)
+
+[sub_resource type="BoxMesh" id="part_6"]
+material = ExtResource("Oxblood")
+size = Vector3(0.197, 0.002, 0.006)
+
+[sub_resource type="CylinderMesh" id="part_7"]
+material = ExtResource("Paper")
+top_radius = 0.047
+bottom_radius = 0.047
+height = 0.744
+radial_segments = 24
+rings = 1
+
+[sub_resource type="BoxMesh" id="part_8"]
+material = ExtResource("Oxblood")
+size = Vector3(0.226, 0.04, 0.32)
+
+[sub_resource type="CylinderMesh" id="part_9"]
+material = ExtResource("Ivory")
+top_radius = 0.066
+bottom_radius = 0.066
+height = 0.17
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="part_10"]
+material = ExtResource("Leather")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.005
+radial_segments = 24
+rings = 1
+
+[node name="ChartDesk" type="Node3D"]
+
+[node name="Desk" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.864, 0)
+mesh = SubResource("part_0")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.455, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Collision"]
+shape = SubResource("part_1")
+
+[node name="Leg" type="MeshInstance3D" parent="."]
+position = Vector3(-0.834, 0.41, 0)
+mesh = SubResource("part_2")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+position = Vector3(0.834, 0.41, 0)
+mesh = SubResource("part_2")
+
+[node name="Map" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.921, 0.02)
+rotation = Vector3(0, 0.035, 0)
+mesh = SubResource("part_3")
+
+[node name="Chart" type="Node3D" parent="."]
+position = Vector3(0, 0.929, 0.02)
+rotation = Vector3(0, 0.035, 0)
+
+[node name="Meridian" type="MeshInstance3D" parent="Chart"]
+position = Vector3(-0.6, 0, 0)
+mesh = SubResource("part_4")
+
+[node name="Meridian2" type="MeshInstance3D" parent="Chart"]
+position = Vector3(-0.467, 0, 0)
+mesh = SubResource("part_4")
+
+[node name="Meridian3" type="MeshInstance3D" parent="Chart"]
+position = Vector3(-0.334, 0, 0)
+mesh = SubResource("part_4")
+
+[node name="Meridian4" type="MeshInstance3D" parent="Chart"]
+position = Vector3(-0.201, 0, 0)
+mesh = SubResource("part_4")
+
+[node name="Meridian5" type="MeshInstance3D" parent="Chart"]
+position = Vector3(-0.068, 0, 0)
+mesh = SubResource("part_4")
+
+[node name="Meridian6" type="MeshInstance3D" parent="Chart"]
+position = Vector3(0.065, 0, 0)
+mesh = SubResource("part_4")
+
+[node name="Meridian7" type="MeshInstance3D" parent="Chart"]
+position = Vector3(0.198, 0, 0)
+mesh = SubResource("part_4")
+
+[node name="Meridian8" type="MeshInstance3D" parent="Chart"]
+position = Vector3(0.331, 0, 0)
+mesh = SubResource("part_4")
+
+[node name="Meridian9" type="MeshInstance3D" parent="Chart"]
+position = Vector3(0.464, 0, 0)
+mesh = SubResource("part_4")
+
+[node name="Meridian10" type="MeshInstance3D" parent="Chart"]
+position = Vector3(0.597, 0, 0)
+mesh = SubResource("part_4")
+
+[node name="Parallel" type="MeshInstance3D" parent="Chart"]
+position = Vector3(0, 0, -0.28)
+mesh = SubResource("part_5")
+
+[node name="Parallel2" type="MeshInstance3D" parent="Chart"]
+position = Vector3(0, 0, -0.14)
+mesh = SubResource("part_5")
+
+[node name="Parallel3" type="MeshInstance3D" parent="Chart"]
+mesh = SubResource("part_5")
+
+[node name="Parallel4" type="MeshInstance3D" parent="Chart"]
+position = Vector3(0, 0, 0.14)
+mesh = SubResource("part_5")
+
+[node name="Parallel5" type="MeshInstance3D" parent="Chart"]
+position = Vector3(0, 0, 0.28)
+mesh = SubResource("part_5")
+
+[node name="Bearing" type="MeshInstance3D" parent="Chart"]
+position = Vector3(-0.48, 0.002, 0.1)
+mesh = SubResource("part_6")
+
+[node name="Bearing2" type="MeshInstance3D" parent="Chart"]
+position = Vector3(-0.289, 0.002, 0.05403)
+rotation = Vector3(0, 0.37866, 0)
+mesh = SubResource("part_6")
+
+[node name="Bearing3" type="MeshInstance3D" parent="Chart"]
+position = Vector3(-0.098, 0.002, -0.04161)
+rotation = Vector3(0, 0.40918, 0)
+mesh = SubResource("part_6")
+
+[node name="Bearing4" type="MeshInstance3D" parent="Chart"]
+position = Vector3(0.093, 0.002, -0.099)
+rotation = Vector3(0, 0.0635, 0)
+mesh = SubResource("part_6")
+
+[node name="Bearing5" type="MeshInstance3D" parent="Chart"]
+position = Vector3(0.284, 0.002, -0.06536)
+rotation = Vector3(0, -0.34056, 0)
+mesh = SubResource("part_6")
+
+[node name="Bearing6" type="MeshInstance3D" parent="Chart"]
+position = Vector3(0.475, 0.002, 0.02837)
+rotation = Vector3(0, -0.43152, 0)
+mesh = SubResource("part_6")
+
+[node name="Scroll" type="MeshInstance3D" parent="."]
+position = Vector3(-0.665, 0.969, 0)
+rotation = Vector3(1.5708, 0.035, 0)
+mesh = SubResource("part_7")
+
+[node name="Scroll2" type="MeshInstance3D" parent="."]
+position = Vector3(0.665, 0.969, 0)
+rotation = Vector3(1.5708, 0.035, 0)
+mesh = SubResource("part_7")
+
+[node name="Folder" type="MeshInstance3D" parent="."]
+position = Vector3(-0.82, 0.937, 0.108)
+rotation = Vector3(0, 0.17, 0)
+mesh = SubResource("part_8")
+
+[node name="Cup" type="MeshInstance3D" parent="."]
+position = Vector3(0.846, 1.004, 0.14)
+mesh = SubResource("part_9")
+
+[node name="Tea" type="MeshInstance3D" parent="."]
+position = Vector3(0.846, 1.091, 0.14)
+mesh = SubResource("part_10")

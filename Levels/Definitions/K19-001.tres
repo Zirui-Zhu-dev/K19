@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://olq6jtj0g7sp" path="res://img/K19-001_01.jpeg" id="4_initial"]
 [ext_resource type="Texture2D" uid="uid://e55d4m4rfjyw" path="res://img/K19-001_02.jpeg" id="5_ref"]
 [ext_resource type="PackedScene" uid="uid://dvsao3bjy0vbb" path="res://Levels/Templates/Hospital.tscn" id="6_room"]
+[ext_resource type="PackedScene" path="res://Levels/Props/OldPhoto.tscn" id="photo"]
 
 [sub_resource type="Resource" id="Spawn"]
 script = ExtResource("2_spawn")
@@ -13,12 +14,19 @@ Prefab = ExtResource("3_prop")
 Anchor = "Desk"
 YawDegrees = -14.0
 
+[sub_resource type="Resource" id="Photo"]
+script = ExtResource("2_spawn")
+Prefab = ExtResource("photo")
+Anchor = "Desk"
+Offset = Vector3(0.43, 0, 0.16)
+YawDegrees = 9.0
+
 [resource]
 script = ExtResource("1_def")
 Id = "K19-001"
 DisplayName = "医院醒来"
 NextLevelId = "K19-002"
 LevelScene = ExtResource("6_room")
-Spawns = Array[ExtResource("2_spawn")]([SubResource("Spawn")])
+Spawns = Array[ExtResource("2_spawn")]([SubResource("Spawn"), SubResource("Photo")])
 InitialImage = ExtResource("4_initial")
 ReferenceImages = Array[Texture2D]([ExtResource("5_ref")])

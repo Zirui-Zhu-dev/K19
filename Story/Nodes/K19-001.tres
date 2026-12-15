@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="StoryNode" format=3 uid="uid://cno2w8y50qd8n"]
+
+[ext_resource type="Script" uid="uid://dft5ghj65kyo1" path="res://Story/StoryAction.cs" id="action"]
+[ext_resource type="Script" uid="uid://dtbmu3gs55bmx" path="res://Story/StoryCondition.cs" id="cond"]
+[ext_resource type="PackedScene" path="res://Levels/Props/Hatch.tscn" id="hatch"]
+[ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Script" uid="uid://buhmn14hppa3a" path="res://Story/StoryRule.cs" id="rule"]
+
+[sub_resource type="Resource" id="lock"]
+script = ExtResource("action")
+Kind = 3
+Key = "K19-001"
+
+[sub_resource type="Resource" id="wake"]
+script = ExtResource("action")
+Kind = 6
+Key = "hospital.wake"
+
+[sub_resource type="Resource" id="notice"]
+script = ExtResource("action")
+Kind = 2
+Key = "七十二岁了……比我想的还多活了十几年。"
+
+[sub_resource type="Resource" id="noticeRead"]
+script = ExtResource("rule")
+Trigger = 2
+Sources = PackedStringArray("hospital.medical_notice")
+Actions = Array[ExtResource("action")]([SubResource("notice")])
+
+[sub_resource type="Resource" id="photo"]
+script = ExtResource("action")
+Kind = 2
+Key = "……我还没来得及洗出来寄给你妈呢，阿廖沙。"
+
+[sub_resource type="Resource" id="photoRead"]
+script = ExtResource("rule")
+Trigger = 2
+Sources = PackedStringArray("hospital.old_photo")
+Actions = Array[ExtResource("action")]([SubResource("photo")])
+
+[sub_resource type="Resource" id="sound"]
+script = ExtResource("action")
+Kind = 6
+Key = "hospital.sonar"
+
+[sub_resource type="Resource" id="replace"]
+script = ExtResource("action")
+Kind = 5
+Key = "K19-001"
+DoorScene = ExtResource("hatch")
+
+[sub_resource type="Resource" id="unlock"]
+script = ExtResource("action")
+Kind = 4
+Key = "K19-001"
+
+[sub_resource type="Resource" id="flag"]
+script = ExtResource("action")
+Key = "hospital.door_changed"
+
+[sub_resource type="Resource" id="visual"]
+script = ExtResource("action")
+Kind = 7
+Key = "hospital.hatch_appeared"
+
+[sub_resource type="Resource" id="firstRead"]
+script = ExtResource("rule")
+Trigger = 2
+Sources = PackedStringArray("hospital.medical_notice", "hospital.old_photo")
+Actions = Array[ExtResource("action")]([SubResource("sound"), SubResource("replace"), SubResource("unlock"), SubResource("flag"), SubResource("visual")])
+
+[sub_resource type="Resource" id="ready"]
+script = ExtResource("cond")
+Key = "hospital.door_changed"
+
+[sub_resource type="Resource" id="cross"]
+script = ExtResource("rule")
+Trigger = 4
+Sources = PackedStringArray("K19-002")
+Conditions = Array[ExtResource("cond")]([SubResource("ready")])
+NextNode = "K19-002"
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("node")
+Id = "K19-001"
+Title = "医院醒来"
+EntryLevel = "K19-001"
+OnEnter = Array[ExtResource("action")]([SubResource("lock"), SubResource("wake")])
+Reactions = Array[ExtResource("rule")]([SubResource("noticeRead"), SubResource("photoRead"), SubResource("firstRead")])
+Transitions = Array[ExtResource("rule")]([SubResource("cross")])

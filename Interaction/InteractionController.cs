@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public partial class InteractionController : Node
 {
-    [Signal] public delegate void TriggeredEventHandler(string id);
+    [Signal] public delegate void TriggeredEventHandler(Interactable area);
     [Signal] public delegate void PromptChangedEventHandler(string text);
 
     private readonly List<Interactable> _nearby = new();
@@ -65,9 +65,8 @@ public partial class InteractionController : Node
 
     private void Trigger(Interactable area)
     {
-        string id = area.Id;
         area.Activate();
-        EmitSignal(SignalName.Triggered, id);
+        EmitSignal(SignalName.Triggered, area);
     }
 
     private void UpdatePrompt()

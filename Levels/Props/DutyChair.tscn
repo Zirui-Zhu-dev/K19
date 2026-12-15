@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Leather.tres" id="Leather"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Timber.tres" id="Timber"]
+
+[sub_resource type="BoxMesh" id="part_0"]
+material = ExtResource("Leather")
+size = Vector3(0.505, 0.103, 0.47)
+
+[sub_resource type="BoxMesh" id="part_1"]
+material = ExtResource("Timber")
+size = Vector3(0.508, 0.535, 0.102)
+
+[sub_resource type="BoxMesh" id="part_2"]
+material = ExtResource("Timber")
+size = Vector3(0.044, 0.48, 0.044)
+
+[sub_resource type="BoxShape3D" id="part_3"]
+size = Vector3(0.505, 1.04, 0.47)
+
+[node name="DutyChair" type="Node3D"]
+
+[node name="Seat" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.51, 0)
+mesh = SubResource("part_0")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.843, -0.22)
+rotation = Vector3(-0.11, 0, 0)
+mesh = SubResource("part_1")
+
+[node name="Leg" type="MeshInstance3D" parent="."]
+position = Vector3(-0.21, 0.24, -0.194)
+mesh = SubResource("part_2")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.21, 0.24, 0.194)
+mesh = SubResource("part_2")
+
+[node name="Leg3" type="MeshInstance3D" parent="."]
+position = Vector3(0.21, 0.24, -0.194)
+mesh = SubResource("part_2")
+
+[node name="Leg4" type="MeshInstance3D" parent="."]
+position = Vector3(0.21, 0.24, 0.194)
+mesh = SubResource("part_2")
+
+[node name="SeatBody" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.52, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="SeatBody"]
+shape = SubResource("part_3")

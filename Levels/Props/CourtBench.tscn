@@ -1,0 +1,254 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Timber.tres" id="Timber"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Leather.tres" id="Leather"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Gold.tres" id="Gold"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Black.tres" id="Black"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Paper.tres" id="Paper"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Tar.tres" id="Tar"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Oxblood.tres" id="Oxblood"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Ivory.tres" id="Ivory"]
+
+[sub_resource type="BoxMesh" id="part_0"]
+material = ExtResource("Timber")
+size = Vector3(4.38, 1.044, 0.947)
+
+[sub_resource type="BoxShape3D" id="part_1"]
+size = Vector3(4.38, 1.044, 0.947)
+
+[sub_resource type="BoxMesh" id="part_2"]
+material = ExtResource("Leather")
+size = Vector3(0.796, 0.796, 0.046)
+
+[sub_resource type="BoxMesh" id="part_3"]
+material = ExtResource("Timber")
+size = Vector3(0.714, 0.715, 0.024)
+
+[sub_resource type="BoxMesh" id="part_4"]
+material = ExtResource("Leather")
+size = Vector3(4.478, 0.195, 1.04)
+
+[sub_resource type="BoxMesh" id="part_5"]
+material = ExtResource("Leather")
+size = Vector3(4.58, 0.118, 1.122)
+
+[sub_resource type="BoxMesh" id="part_6"]
+material = ExtResource("Gold")
+size = Vector3(4.56, 0.013, 0.008)
+
+[sub_resource type="BoxMesh" id="part_7"]
+material = ExtResource("Black")
+size = Vector3(0.761, 0.019, 0.578)
+
+[sub_resource type="BoxMesh" id="part_8"]
+material = ExtResource("Paper")
+size = Vector3(0.362, 0.015, 0.397)
+
+[sub_resource type="BoxMesh" id="part_9"]
+material = ExtResource("Gold")
+size = Vector3(0.566, 0.147, 0.068)
+
+[sub_resource type="BoxMesh" id="part_10"]
+material = ExtResource("Tar")
+size = Vector3(0.53, 0.12, 0.011)
+
+[sub_resource type="BoxMesh" id="part_11"]
+material = ExtResource("Oxblood")
+size = Vector3(0.273, 0.06, 0.399)
+
+[sub_resource type="BoxMesh" id="part_12"]
+material = ExtResource("Ivory")
+size = Vector3(0.273, 0.06, 0.399)
+
+[node name="CourtBench" type="Node3D"]
+
+[node name="Desk" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.524, 0)
+mesh = SubResource("part_0")
+
+[node name="DeskBody" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.524, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="DeskBody"]
+shape = SubResource("part_1")
+
+[node name="Inlay" type="MeshInstance3D" parent="."]
+position = Vector3(-1.676, 0.516, 0.482)
+mesh = SubResource("part_2")
+
+[node name="Panel" type="MeshInstance3D" parent="."]
+position = Vector3(-1.676, 0.516, 0.509)
+mesh = SubResource("part_3")
+
+[node name="Inlay2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.838, 0.516, 0.482)
+mesh = SubResource("part_2")
+
+[node name="Panel2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.838, 0.516, 0.509)
+mesh = SubResource("part_3")
+
+[node name="Inlay3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.516, 0.482)
+mesh = SubResource("part_2")
+
+[node name="Panel3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.516, 0.509)
+mesh = SubResource("part_3")
+
+[node name="Inlay4" type="MeshInstance3D" parent="."]
+position = Vector3(0.838, 0.516, 0.482)
+mesh = SubResource("part_2")
+
+[node name="Panel4" type="MeshInstance3D" parent="."]
+position = Vector3(0.838, 0.516, 0.509)
+mesh = SubResource("part_3")
+
+[node name="Inlay5" type="MeshInstance3D" parent="."]
+position = Vector3(1.676, 0.516, 0.482)
+mesh = SubResource("part_2")
+
+[node name="Panel5" type="MeshInstance3D" parent="."]
+position = Vector3(1.676, 0.516, 0.509)
+mesh = SubResource("part_3")
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.104, 0)
+mesh = SubResource("part_4")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.034, 0)
+mesh = SubResource("part_5")
+
+[node name="Brass" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.056, 0.564)
+mesh = SubResource("part_6")
+
+[node name="Place" type="Node3D" parent="."]
+position = Vector3(-1.36, 1.104, 0)
+
+[node name="Blotter" type="MeshInstance3D" parent="Place"]
+mesh = SubResource("part_7")
+
+[node name="Notes" type="MeshInstance3D" parent="Place"]
+position = Vector3(0.061, 0.016, -0.031)
+rotation = Vector3(0, -0.07, 0)
+mesh = SubResource("part_8")
+
+[node name="Nameplate" type="MeshInstance3D" parent="Place"]
+position = Vector3(0, 0.09, 0.383)
+mesh = SubResource("part_9")
+
+[node name="Engraving" type="MeshInstance3D" parent="Place"]
+position = Vector3(0, 0.09, 0.419)
+mesh = SubResource("part_10")
+
+[node name="Judge" type="Label3D" parent="Place"]
+position = Vector3(0, 0.088, 0.426)
+text = "СУДЬЯ"
+font_size = 48
+pixel_size = 0.0010416666666666667
+outline_size = 0
+modulate = Color(0.9647, 0.9137, 0.7647, 1)
+
+[node name="File" type="MeshInstance3D" parent="Place"]
+position = Vector3(-0.455, 0.04, 0.026)
+mesh = SubResource("part_11")
+
+[node name="File2" type="MeshInstance3D" parent="Place"]
+position = Vector3(-0.455, 0.101, 0.026)
+rotation = Vector3(0, 0.07, 0)
+mesh = SubResource("part_12")
+
+[node name="File3" type="MeshInstance3D" parent="Place"]
+position = Vector3(-0.455, 0.162, 0.026)
+rotation = Vector3(0, 0.14, 0)
+mesh = SubResource("part_11")
+
+[node name="Place2" type="Node3D" parent="."]
+position = Vector3(0, 1.104, 0)
+
+[node name="Blotter" type="MeshInstance3D" parent="Place2"]
+mesh = SubResource("part_7")
+
+[node name="Notes" type="MeshInstance3D" parent="Place2"]
+position = Vector3(0.061, 0.016, -0.031)
+mesh = SubResource("part_8")
+
+[node name="Nameplate" type="MeshInstance3D" parent="Place2"]
+position = Vector3(0, 0.09, 0.383)
+mesh = SubResource("part_9")
+
+[node name="Engraving" type="MeshInstance3D" parent="Place2"]
+position = Vector3(0, 0.09, 0.419)
+mesh = SubResource("part_10")
+
+[node name="Judge" type="Label3D" parent="Place2"]
+position = Vector3(0, 0.088, 0.426)
+text = "ПРЕДСЕДАТЕЛЬ"
+font_size = 48
+pixel_size = 0.0010416666666666667
+outline_size = 0
+modulate = Color(0.9647, 0.9137, 0.7647, 1)
+
+[node name="File" type="MeshInstance3D" parent="Place2"]
+position = Vector3(-0.455, 0.04, 0.026)
+mesh = SubResource("part_11")
+
+[node name="File2" type="MeshInstance3D" parent="Place2"]
+position = Vector3(-0.455, 0.101, 0.026)
+rotation = Vector3(0, 0.07, 0)
+mesh = SubResource("part_12")
+
+[node name="File3" type="MeshInstance3D" parent="Place2"]
+position = Vector3(-0.455, 0.162, 0.026)
+rotation = Vector3(0, 0.14, 0)
+mesh = SubResource("part_11")
+
+[node name="Place3" type="Node3D" parent="."]
+position = Vector3(1.36, 1.104, 0)
+
+[node name="Blotter" type="MeshInstance3D" parent="Place3"]
+mesh = SubResource("part_7")
+
+[node name="Notes" type="MeshInstance3D" parent="Place3"]
+position = Vector3(0.061, 0.016, -0.031)
+rotation = Vector3(0, 0.07, 0)
+mesh = SubResource("part_8")
+
+[node name="Nameplate" type="MeshInstance3D" parent="Place3"]
+position = Vector3(0, 0.09, 0.383)
+mesh = SubResource("part_9")
+
+[node name="Engraving" type="MeshInstance3D" parent="Place3"]
+position = Vector3(0, 0.09, 0.419)
+mesh = SubResource("part_10")
+
+[node name="Judge" type="Label3D" parent="Place3"]
+position = Vector3(0, 0.088, 0.426)
+text = "СУДЬЯ"
+font_size = 48
+pixel_size = 0.0010416666666666667
+outline_size = 0
+modulate = Color(0.9647, 0.9137, 0.7647, 1)
+
+[node name="File" type="MeshInstance3D" parent="Place3"]
+position = Vector3(-0.455, 0.04, 0.026)
+mesh = SubResource("part_11")
+
+[node name="File2" type="MeshInstance3D" parent="Place3"]
+position = Vector3(-0.455, 0.101, 0.026)
+rotation = Vector3(0, 0.07, 0)
+mesh = SubResource("part_12")
+
+[node name="File3" type="MeshInstance3D" parent="Place3"]
+position = Vector3(-0.455, 0.162, 0.026)
+rotation = Vector3(0, 0.14, 0)
+mesh = SubResource("part_11")

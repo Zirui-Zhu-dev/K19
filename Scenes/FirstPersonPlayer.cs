@@ -10,7 +10,8 @@ public partial class FirstPersonPlayer : CharacterBody3D
 
 	private Camera3D _camera = null!;
 	private bool _walkingEnabled;
-	public bool GameplayInputEnabled => _walkingEnabled;
+	public bool Reading { get; set; }
+	public bool GameplayInputEnabled => _walkingEnabled && !Reading;
 
 	public override void _Ready()
 	{
@@ -43,7 +44,7 @@ public partial class FirstPersonPlayer : CharacterBody3D
 			ReleaseMouse();
 		else if (e is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true })
 			CaptureMouse();
-		else if (_walkingEnabled && e is InputEventMouseMotion motion)
+		else if (GameplayInputEnabled && e is InputEventMouseMotion motion)
 		{
 			Vector2 look = motion.ScreenRelative * Mathf.DegToRad(DegreesPerPixel);
 			RotateY(-look.X);
@@ -55,7 +56,7 @@ public partial class FirstPersonPlayer : CharacterBody3D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		Vector2 move = _walkingEnabled
+		Vector2 move = GameplayInputEnabled
 			? Input.GetVector("move_left", "move_right", "move_forward", "move_back")
 			: Vector2.Zero;
 		Vector3 velocity = GlobalBasis * new Vector3(move.X, 0, move.Y) * WalkSpeed;

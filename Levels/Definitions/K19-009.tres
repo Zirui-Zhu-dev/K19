@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LevelDefinition" format=3 uid="uid://vjnpymqvowka"]
+
+[ext_resource type="Script" uid="uid://6ypioryjaanf" path="res://Levels/LevelSpawn.cs" id="3_g0d8o"]
+[ext_resource type="Texture2D" uid="uid://da18ank8lw31e" path="res://img/K19-009_01.jpeg" id="image"]
+[ext_resource type="Script" uid="uid://lxhulkcmqss7" path="res://Levels/LevelDefinition.cs" id="level"]
+[ext_resource type="PackedScene" uid="uid://caa1247f1ogxb" path="res://Levels/Templates/Courtroom.tscn" id="scene"]
+
+[resource]
+script = ExtResource("level")
+Id = "K19-009"
+DisplayName = "军事法庭"
+LevelScene = ExtResource("scene")
+InitialImage = ExtResource("image")

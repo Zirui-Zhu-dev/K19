@@ -1,4 +1,5 @@
 using Godot;
+using System.Linq;
 
 public partial class LevelDebug : CanvasLayer
 {
@@ -7,6 +8,8 @@ public partial class LevelDebug : CanvasLayer
     private Camera3D _camera;
     private OptionButton _selector;
     private Label _pose;
+    private StoryDirector _story;
+    private Label _status;
 
     public override void _Ready()
     {
@@ -15,25 +18,43 @@ public partial class LevelDebug : CanvasLayer
         _camera = _player.GetNode<Camera3D>("Camera3D");
         _pose = GetNode<Label>("Panel/Stack/Pose");
         _selector = GetNode<OptionButton>("Panel/Stack/Selector");
-        _selector.ItemSelected += index =>
+        _story = GetNode<StoryDirector>("../StoryDirector");
+        _status = GetNode<Label>("Panel/Stack/StoryStatus");
+        var nodes = GetNode<OptionButton>("Panel/Stack/Nodes");
+        _story.NodeEntered += id =>
         {
-            if (!_levels.LoadIndex((int)index)) _selector.Select(_levels.CurrentIndex);
+            nodes.Clear();
+            foreach (var node in _story.Nodes)
+            {
+                nodes.AddItem($"{node.Id}   {node.Title}");
+                if (node.Id == id) nodes.Select(nodes.ItemCount - 1);
+            }
         };
+        GetNode<Button>("Panel/Stack/Jump").Pressed += () =>
+        {
+            if (nodes.Selected >= 0) _story.RestartAt(_story.Nodes[nodes.Selected].Id);
+        };
+        GetNode<Button>("Panel/Stack/Restart").Pressed += () =>
+        {
+            if (_story.Nodes.Count > 0) _story.RestartAt(_story.Nodes[0].Id);
+        };
+        foreach (var level in _levels.Levels)
+            _selector.AddItem($"{level.Id}   {level.DisplayName}");
+        _selector.ItemSelected += index => JumpLevel((int)index);
         _levels.LevelChanged += ShowLevel;
-        ShowLevel(_levels.Current?.Id);
+        ShowLevel(_levels.Current.Id);
+    }
+
+    private void JumpLevel(int index)
+    {
+        var entry = _story.Nodes.First(node => node.EntryLevel == _levels.Levels[index].Id);
+        _story.RestartAt(entry.Id);
     }
 
     private void ShowLevel(string id)
     {
-        if (_selector.ItemCount != _levels.Levels.Count)
-        {
-            _selector.Clear();
-            foreach (var entry in _levels.Levels)
-                _selector.AddItem(entry == null ? "Missing" : $"{entry.Id}   {entry.DisplayName}");
-        }
         _selector.Select(_levels.CurrentIndex);
         var level = _levels.Current;
-        if (level == null) return;
         GetNode<Label>("Panel/Stack/Template").Text =
             level.LevelScene.ResourcePath.GetFile() + (level.Emergency ? " · 警报" : "");
         var image = GetNode<TextureRect>("Panel/Stack/InitialImage");
@@ -44,6 +65,7 @@ public partial class LevelDebug : CanvasLayer
     public override void _Process(double delta)
     {
         if (!Visible) return;
+        _status.Text = _story.Summary;
         var p = _player.GlobalPosition;
         _pose.Text = $"XYZ    {p.X:F2}    {p.Y:F2}    {p.Z:F2} m\nYaw   {_player.RotationDegrees.Y:F1}°    Pitch   {_camera.RotationDegrees.X:F1}°";
     }
@@ -52,14 +74,20 @@ public partial class LevelDebug : CanvasLayer
     {
         if (e is not InputEventKey { Pressed: true, Echo: false } key ||
             key.CtrlPressed || key.AltPressed || key.MetaPressed) return;
+        if (key.Keycode == Key.F1)
+        {
+            Visible = !Visible;
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+        if (!Visible || _player.Reading) return;
         int count = _levels.Levels.Count;
         int index = _levels.CurrentIndex;
         switch (key.Keycode)
         {
-            case Key.F1: Visible = !Visible; break;
-            case Key.Pageup when count > 0: _levels.LoadIndex((index + count - 1) % count); break;
-            case Key.Pagedown when count > 0: _levels.LoadIndex((index + 1) % count); break;
-            case Key.R when index >= 0: _levels.LoadIndex(index); break;
+            case Key.Pageup: JumpLevel((index + count - 1) % count); break;
+            case Key.Pagedown: JumpLevel((index + 1) % count); break;
+            case Key.R: _levels.LoadIndex(index); break;
             default: return;
         }
         GetViewport().SetInputAsHandled();

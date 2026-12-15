@@ -1,0 +1,144 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Iron.tres" id="Iron"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Tar.tres" id="Tar"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Alloy.tres" id="Alloy"]
+
+[sub_resource type="BoxMesh" id="part_0"]
+material = ExtResource("Iron")
+size = Vector3(1.653, 0.059, 0.97)
+
+[sub_resource type="BoxMesh" id="part_1"]
+material = ExtResource("Tar")
+size = Vector3(1.54, 0.006, 0.89)
+
+[sub_resource type="BoxMesh" id="part_2"]
+material = ExtResource("Alloy")
+size = Vector3(1.546, 0.016, 0.011)
+
+[sub_resource type="BoxMesh" id="part_3"]
+material = ExtResource("Iron")
+size = Vector3(0.022, 0.021, 0.91)
+
+[node name="Grating" type="Node3D"]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+mesh = SubResource("part_0")
+
+[node name="Recess" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.031, 0)
+mesh = SubResource("part_1")
+
+[node name="Bar" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, -0.418)
+mesh = SubResource("part_2")
+
+[node name="Bar2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, -0.374)
+mesh = SubResource("part_2")
+
+[node name="Bar3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, -0.33)
+mesh = SubResource("part_2")
+
+[node name="Bar4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, -0.286)
+mesh = SubResource("part_2")
+
+[node name="Bar5" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, -0.242)
+mesh = SubResource("part_2")
+
+[node name="Bar6" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, -0.198)
+mesh = SubResource("part_2")
+
+[node name="Bar7" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, -0.154)
+mesh = SubResource("part_2")
+
+[node name="Bar8" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, -0.11)
+mesh = SubResource("part_2")
+
+[node name="Bar9" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, -0.066)
+mesh = SubResource("part_2")
+
+[node name="Bar10" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, -0.022)
+mesh = SubResource("part_2")
+
+[node name="Bar11" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, 0.022)
+mesh = SubResource("part_2")
+
+[node name="Bar12" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, 0.066)
+mesh = SubResource("part_2")
+
+[node name="Bar13" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, 0.11)
+mesh = SubResource("part_2")
+
+[node name="Bar14" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, 0.154)
+mesh = SubResource("part_2")
+
+[node name="Bar15" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, 0.198)
+mesh = SubResource("part_2")
+
+[node name="Bar16" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, 0.242)
+mesh = SubResource("part_2")
+
+[node name="Bar17" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, 0.286)
+mesh = SubResource("part_2")
+
+[node name="Bar18" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, 0.33)
+mesh = SubResource("part_2")
+
+[node name="Bar19" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, 0.374)
+mesh = SubResource("part_2")
+
+[node name="Bar20" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.042, 0.418)
+mesh = SubResource("part_2")
+
+[node name="Strip" type="MeshInstance3D" parent="."]
+position = Vector3(-0.693, 0.042, 0)
+mesh = SubResource("part_3")
+
+[node name="Strip2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.495, 0.042, 0)
+mesh = SubResource("part_3")
+
+[node name="Strip3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.297, 0.042, 0)
+mesh = SubResource("part_3")
+
+[node name="Strip4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.099, 0.042, 0)
+mesh = SubResource("part_3")
+
+[node name="Strip5" type="MeshInstance3D" parent="."]
+position = Vector3(0.099, 0.042, 0)
+mesh = SubResource("part_3")
+
+[node name="Strip6" type="MeshInstance3D" parent="."]
+position = Vector3(0.297, 0.042, 0)
+mesh = SubResource("part_3")
+
+[node name="Strip7" type="MeshInstance3D" parent="."]
+position = Vector3(0.495, 0.042, 0)
+mesh = SubResource("part_3")
+
+[node name="Strip8" type="MeshInstance3D" parent="."]
+position = Vector3(0.693, 0.042, 0)
+mesh = SubResource("part_3")

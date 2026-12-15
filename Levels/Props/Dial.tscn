@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Black.tres" id="Black"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Ivory.tres" id="Ivory"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Chrome.tres" id="Chrome"]
+
+[ext_resource type="Material" path="res://Levels/Materials/Ship/Oxblood.tres" id="Oxblood"]
+
+[sub_resource type="CylinderMesh" id="part_0"]
+material = ExtResource("Black")
+top_radius = 0.132
+bottom_radius = 0.132
+height = 0.052
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="part_1"]
+material = ExtResource("Ivory")
+top_radius = 0.111
+bottom_radius = 0.111
+height = 0.01
+radial_segments = 24
+rings = 1
+
+[sub_resource type="TorusMesh" id="part_2"]
+material = ExtResource("Chrome")
+inner_radius = 0.10300000000000001
+outer_radius = 0.125
+rings = 32
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="part_3"]
+material = ExtResource("Black")
+size = Vector3(0.007, 0.024, 0.002)
+
+[sub_resource type="BoxMesh" id="part_4"]
+material = ExtResource("Black")
+size = Vector3(0.007, 0.014, 0.002)
+
+[sub_resource type="BoxMesh" id="part_5"]
+material = ExtResource("Oxblood")
+size = Vector3(0.007, 0.014, 0.002)
+
+[sub_resource type="BoxMesh" id="part_6"]
+material = ExtResource("Oxblood")
+size = Vector3(0.007, 0.024, 0.002)
+
+[sub_resource type="BoxMesh" id="part_7"]
+material = ExtResource("Oxblood")
+size = Vector3(0.008, 0.111, 0.004)
+
+[sub_resource type="CylinderMesh" id="part_8"]
+material = ExtResource("Black")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.01
+radial_segments = 24
+rings = 1
+
+[node name="Dial" type="Node3D"]
+
+[node name="Mount" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_0")
+
+[node name="Enamel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.029)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_1")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.034)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_2")
+
+[node name="Tick" type="MeshInstance3D" parent="."]
+position = Vector3(-0.06538, -0.0633, 0.035)
+rotation = Vector3(0, 0, 2.34)
+mesh = SubResource("part_3")
+
+[node name="Tick2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.08454, -0.03369, 0.035)
+rotation = Vector3(0, 0, 1.95)
+mesh = SubResource("part_4")
+
+[node name="Tick3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.09099, 0.00098, 0.035)
+rotation = Vector3(0, 0, 1.56)
+mesh = SubResource("part_4")
+
+[node name="Tick4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.08379, 0.0355, 0.035)
+rotation = Vector3(0, 0, 1.17)
+mesh = SubResource("part_3")
+
+[node name="Tick5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.064, 0.06469, 0.035)
+rotation = Vector3(0, 0, 0.78)
+mesh = SubResource("part_4")
+
+[node name="Tick6" type="MeshInstance3D" parent="."]
+position = Vector3(-0.0346, 0.08417, 0.035)
+rotation = Vector3(0, 0, 0.39)
+mesh = SubResource("part_4")
+
+[node name="Tick7" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.091, 0.035)
+mesh = SubResource("part_3")
+
+[node name="Tick8" type="MeshInstance3D" parent="."]
+position = Vector3(0.0346, 0.08417, 0.035)
+rotation = Vector3(0, 0, -0.39)
+mesh = SubResource("part_4")
+
+[node name="Tick9" type="MeshInstance3D" parent="."]
+position = Vector3(0.064, 0.06469, 0.035)
+rotation = Vector3(0, 0, -0.78)
+mesh = SubResource("part_4")
+
+[node name="Tick10" type="MeshInstance3D" parent="."]
+position = Vector3(0.08379, 0.0355, 0.035)
+rotation = Vector3(0, 0, -1.17)
+mesh = SubResource("part_3")
+
+[node name="Tick11" type="MeshInstance3D" parent="."]
+position = Vector3(0.09099, 0.00098, 0.035)
+rotation = Vector3(0, 0, -1.56)
+mesh = SubResource("part_5")
+
+[node name="Tick12" type="MeshInstance3D" parent="."]
+position = Vector3(0.08454, -0.03369, 0.035)
+rotation = Vector3(0, 0, -1.95)
+mesh = SubResource("part_5")
+
+[node name="Tick13" type="MeshInstance3D" parent="."]
+position = Vector3(0.06538, -0.0633, 0.035)
+rotation = Vector3(0, 0, -2.34)
+mesh = SubResource("part_6")
+
+[node name="Pointer" type="MeshInstance3D" parent="."]
+position = Vector3(0.025, 0.025, 0.04)
+rotation = Vector3(0, 0, -0.785)
+mesh = SubResource("part_7")
+
+[node name="Pivot" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.043)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("part_8")

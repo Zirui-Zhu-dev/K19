@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LevelDefinition" format=3]
+
+[ext_resource type="Script" path="res://Levels/LevelDefinition.cs" id="level"]
+[ext_resource type="PackedScene" path="res://Levels/Templates/B59Command.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://img/K19-017_01.png" id="image"]
+
+[resource]
+script = ExtResource("level")
+Id = "K19-017"
+DisplayName = "B-59 指挥室"
+LevelScene = ExtResource("scene")
+InitialImage = ExtResource("image")

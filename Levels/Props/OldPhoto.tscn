@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Interaction/Interactable.tscn" id="area"]
+[ext_resource type="Script" path="res://Interaction/Pickup.cs" id="pickup"]
+
+[sub_resource type="BoxMesh" id="border"]
+size = Vector3(0.22, 0.008, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="ink"]
+albedo_color = Color(0.23, 0.22, 0.20, 1)
+
+[sub_resource type="BoxMesh" id="print"]
+size = Vector3(0.197, 0.002, 0.125)
+material = SubResource("ink")
+
+[node name="OldPhoto" type="Node3D"]
+script = ExtResource("pickup")
+ItemName = "黑白合影 · 背面"
+Body = "照片边角起毛，前排一个年轻水兵刻意睁大眼睛，笑得有些拘谨。\n\n1961 年 6 月 18 日，科拉半岛码头。\n副艇长，这次千万别把我拍成闭眼的。\n\n——阿列克谢·莫罗佐夫"
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.005, 0)
+mesh = SubResource("border")
+
+[node name="Print" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.01, -0.004)
+mesh = SubResource("print")
+
+[node name="Interactable" parent="." instance=ExtResource("area")]
+Id = "hospital.old_photo"
+Prompt = "查看旧照片"
+Radius = 1.35
