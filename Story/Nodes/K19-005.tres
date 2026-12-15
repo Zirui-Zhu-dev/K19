@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="StoryNode" format=3 uid="uid://b3yn44ocnsll2"]
 
-[ext_resource type="Texture2D" path="res://img/hand/L_Army_GG.png" id="palm"]
 [ext_resource type="Script" uid="uid://dtbmu3gs55bmx" path="res://Story/StoryCondition.cs" id="3_x1uw3"]
 [ext_resource type="Script" uid="uid://dft5ghj65kyo1" path="res://Story/StoryAction.cs" id="action"]
 [ext_resource type="Script" uid="uid://h5ti8rgkjp28" path="res://Story/StoryNode.cs" id="node"]
+[ext_resource type="Texture2D" uid="uid://bp1cu4rwbcqvc" path="res://img/hand/L_Army_GG.png" id="palm"]
 [ext_resource type="Script" uid="uid://buhmn14hppa3a" path="res://Story/StoryRule.cs" id="rule"]
 
 [sub_resource type="Resource" id="showLeft"]
@@ -22,7 +22,6 @@ Key = "值班轮机员　主循环泵掉压！冷却管爆了！
 script = ExtResource("action")
 Kind = 6
 Key = "reactor.breach"
-Seconds = 4
 
 [sub_resource type="Resource" id="go0"]
 script = ExtResource("rule")

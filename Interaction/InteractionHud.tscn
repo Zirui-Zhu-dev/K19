@@ -41,13 +41,13 @@ offset_left = -355.0
 offset_top = 24.0
 offset_right = 355.0
 offset_bottom = 24.0
-autowrap_mode = 3
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.72, 0.94, 0.87, 1)
 theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("Bar")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Timer" type="Timer" parent="." unique_id=1879082036]
 wait_time = 4.5
@@ -87,7 +87,7 @@ theme_override_colors/font_color = Color(0.57, 0.82, 0.77, 1)
 text = "E  /  Esc    收起"
 horizontal_alignment = 2
 
-[node name="Card" type="ColorRect" parent="."]
+[node name="Card" type="ColorRect" parent="." unique_id=251981895]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -96,15 +96,17 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Shade" type="ColorRect" parent="Card"]
+[node name="Shade" type="ColorRect" parent="Card" unique_id=516655891]
+layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -200.0
-color = Color(0.012, 0.027, 0.035, 0.91)
 mouse_filter = 2
+color = Color(0.012, 0.027, 0.035, 0.91)
 
-[node name="Title" type="Label" parent="Card"]
+[node name="Title" type="Label" parent="Card" unique_id=1671751338]
+layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -115,20 +117,22 @@ theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Caption" type="Label" parent="Card"]
+[node name="Caption" type="Label" parent="Card" unique_id=1702038262]
+layout_mode = 0
 anchor_left = 0.08
 anchor_top = 1.0
 anchor_right = 0.92
 anchor_bottom = 1.0
 offset_top = -153.0
 offset_bottom = -44.0
-theme_override_font_sizes/font_size = 18
 theme_override_constants/line_spacing = 3
+theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="Restart" type="Label" parent="Card"]
+[node name="Restart" type="Label" parent="Card" unique_id=1248264065]
+layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -136,5 +140,5 @@ offset_top = -42.0
 offset_bottom = -12.0
 theme_override_colors/font_color = Color(0.89, 0.75, 0.48, 1)
 theme_override_font_sizes/font_size = 16
-horizontal_alignment = 1
 text = "Enter    重新开始"
+horizontal_alignment = 1
