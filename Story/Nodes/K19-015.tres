@@ -20,6 +20,7 @@ Key = "阿尔希波夫　……今天怎么站得这么远？"
 script = ExtResource("action")
 Kind = 6
 Key = "hospital.window"
+Seconds = 5
 
 [sub_resource type="Resource" id="unlock"]
 script = ExtResource("action")

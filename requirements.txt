@@ -1,0 +1,6 @@
+av>=17
+numpy>=1.26
+opencv-python>=4.10
+pillow>=10
+paramiko>=3
+pywin32>=306; sys_platform == "win32"

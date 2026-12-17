@@ -13,6 +13,7 @@ public partial class FirstPersonPlayer : CharacterBody3D
 
 	private Camera3D _camera = null!;
 	private bool _walkingEnabled;
+	public bool ScriptedInput { get; set; }
 	public bool Reading { get; set; }
 	internal bool WatchingCard { get; set; }
 	public bool GameplayInputEnabled => _walkingEnabled && !Reading && !WatchingCard;
@@ -20,12 +21,21 @@ public partial class FirstPersonPlayer : CharacterBody3D
 	public override void _Ready()
 	{
 		_camera = GetNode<Camera3D>("Camera3D");
+		// 自动走查只读进程内的动作，整个生命周期都不更改系统鼠标状态。
+		if (ScriptedInput || DisplayServer.GetName() == "headless")
+		{
+			ScriptedInput = true;
+			_walkingEnabled = true;
+			SetProcessUnhandledInput(false);
+			return;
+		}
 		GetWindow().FocusExited += ReleaseMouse;
 		CaptureMouse();
 	}
 
 	public override void _ExitTree()
 	{
+		if (ScriptedInput) return;
 		GetWindow().FocusExited -= ReleaseMouse;
 		ReleaseMouse();
 	}
@@ -49,14 +59,16 @@ public partial class FirstPersonPlayer : CharacterBody3D
 		else if (e is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true })
 			CaptureMouse();
 		else if (GameplayInputEnabled && e is InputEventMouseMotion motion)
-		{
-			Vector2 look = motion.ScreenRelative * Mathf.DegToRad(DegreesPerPixel);
-			// 角色只负责水平转向，俯仰留给相机，避免抬头或低头改变行走方向。
-			RotateY(-look.X);
-			float limit = Mathf.DegToRad(85f);
-			float pitch = Mathf.Clamp(_camera.Rotation.X - look.Y, -limit, limit);
-			_camera.Rotation = new Vector3(pitch, 0, 0);
-		}
+			Turn(motion.ScreenRelative * DegreesPerPixel);
+	}
+
+	public void Turn(Vector2 degrees)
+	{
+		// 水平转向只影响角色，俯仰只影响相机。
+		RotateY(-Mathf.DegToRad(degrees.X));
+		float limit = Mathf.DegToRad(85f);
+		float pitch = Mathf.Clamp(_camera.Rotation.X - Mathf.DegToRad(degrees.Y), -limit, limit);
+		_camera.Rotation = new Vector3(pitch, 0, 0);
 	}
 
 	public override void _PhysicsProcess(double delta)
