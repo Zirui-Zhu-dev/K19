@@ -25,7 +25,19 @@ public partial class Main : Node3D
         _story.LeftHandRequested += _hands.ShowLeft;
         _story.Subtitle += _hud.Notify;
         _story.NodeEntered += _ => ShowStoryCard();
+        NeuralView neural = null;
+        if (int.TryParse(OS.GetEnvironment("K19_LIVE_PORT"), out int port))
+        {
+            neural = new NeuralView { Name = "NeuralView" };
+            AddChild(neural);
+            neural.Bind(port, _player, _story, _levels);
+        }
         _story.Start(_levels);
+        if (neural != null)
+        {
+            _levels.DoorCrossed += id => neural.Reset("cross." + id);
+            neural.Reset("start");
+        }
         _levels.LayoutLoaded += RestoreInteractions;
     }
 

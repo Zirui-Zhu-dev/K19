@@ -20,11 +20,13 @@ Key = "同样在六舱待过……我活了下来，还能站在雨里看他们�
 script = ExtResource("action")
 Kind = 6
 Key = "burial.rain"
+Seconds = 4
 
 [sub_resource type="Resource" id="enter2"]
 script = ExtResource("action")
 Kind = 6
 Key = "burial.end"
+Seconds = 8
 
 [sub_resource type="Resource" id="react0Act0"]
 script = ExtResource("action")

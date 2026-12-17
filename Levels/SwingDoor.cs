@@ -35,6 +35,8 @@ public partial class SwingDoor : Node3D
         _margin = _playerRadius + box.Size.Z / 2 + 0.02f;
         var trigger = GetNode<Interactable>("Interactable");
         trigger.Id = id;
+        // 生活舱出口需走到手轮前。球形交互区还会叠加玩家胶囊的 0.32 米半径。
+        if (id == "door.K19-002.K19-003") trigger.Radius = 0.60f;
         trigger.Enabled = true;
     }
 

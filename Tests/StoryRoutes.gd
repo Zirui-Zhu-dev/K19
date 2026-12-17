@@ -51,9 +51,10 @@ func check_left(texture):
 func open_door(room, reverse = false):
     var marker = levels.get_node("RuntimeRoot/" + room + "/Exit")
     var move = "move_back" if reverse else "move_forward"
+    var reach = 0.8 if story.CurrentId == "K19-002" else 1.58
     Input.action_press(move)
     for i in 250:
-        if abs(marker.to_local(player.global_position).z) < 1.58: break
+        if abs(marker.to_local(player.global_position).z) < reach: break
         await physics_frame
     Input.action_release(move)
     await frames(4)

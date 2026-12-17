@@ -38,6 +38,7 @@ Actions = Array[ExtResource("action")]([ExtResource("blue_fire"), SubResource("r
 script = ExtResource("action")
 Kind = 9
 HandTexture = ExtResource("palm")
+Seconds = 2
 
 [sub_resource type="Resource" id="lookAtHand"]
 script = ExtResource("rule")

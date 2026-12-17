@@ -22,6 +22,7 @@ Key = "值班轮机员　主循环泵掉压！冷却管爆了！
 script = ExtResource("action")
 Kind = 6
 Key = "reactor.breach"
+Seconds = 4
 
 [sub_resource type="Resource" id="go0"]
 script = ExtResource("rule")
