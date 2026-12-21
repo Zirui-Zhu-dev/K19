@@ -1,60 +1,58 @@
-# K19 | 病房与生活舱
+# K19 · 临终回溯
 
-Godot 管理关卡、剧情、碰撞与交互。可选的 LingBot 画面接入覆盖 K19-001 和 K19-002 的初始布局。其余房间使用原生三维场景。目录中的 `ward.bank`、`cabin.bank` 是本项目的标定视频块，均不含模型权重。
+Godot 4.7.1 .NET 负责碰撞、物品、门锁和 22 个剧情节点。LingBot 画面按相机位置与剧情状态读取。四个结局均有离线画面，正常试玩无需实验室账号或显卡。
 
-## 先玩三维版本
+[操作与四条路线](Docs/Play.md) · [定稿剧情图](Docs/StoryGraph.md) · [剧本](Docs/Story.md) · [AI 使用记录](AI_Usage_Log.md)
 
-安装 Godot 4.7.1 .NET 和 .NET 8 SDK。以下 PowerShell 命令在仓库根目录执行，`godot` 指向 .NET 版可执行文件。首次构建会还原 NuGet 依赖。
+## 从源码试玩
+
+以下命令在仓库根目录运行。Windows 下若 Godot 导入时把 SDK 路径显示成问号，建议使用安装在纯英文路径下的 .NET 8 SDK。使用 .NET 8 SDK、Godot 4.7.1 .NET 和 Python 3.11 或 3.12。将 Godot 可执行文件加入 PATH 并命名为 godot，或在 PowerShell 中把 $env:GODOT 设为它的绝对路径并用 & $env:GODOT 代替 godot。
 
 ```powershell
 dotnet build K19.csproj
 godot --headless --import
-godot
-```
-
-用 WASD 移动，鼠标调整视角。到右侧书桌按 E 阅读病危通知单，再按 E 合上。查看旧照片后退到中间过道。靠近水密门按 E，等门打开后走进生活舱。走过最后一排铺位，在手轮前开门。Esc 释放鼠标，点击画面重新进入。
-
-## 离线复现两间房的写实路线
-
-使用 Python 3.11 或 3.12。先在终端一启动本机服务。服务仅监听本机回环地址。退出服务按 Ctrl+C。
-
-```powershell
 python -m pip install -r requirements.txt
-$env:K19_REPLAY = "1"
-python -B -u LingBot/bridge.py
+python -B -X utf8 LingBot/make_cache.py
 ```
 
-看到 `REPLAY ready` 后，在终端二运行以下命令。两个进程都需要设置回放标志。
+首次运行及视频更新后执行缓存构建。它读取仓库内的四个 .bank 文件，生成 LingBot/ward 下的 13 块病房画面和 LingBot/warm.bank 中的反向光流及预解码帧。生成文件约占 470 MB，可从源视频重建。跳过此步时由服务按需解码，首次取帧较慢。
+
+在第一个终端启动本地回放服务。
 
 ```powershell
 $env:K19_REPLAY = "1"
 $env:K19_LIVE_PORT = "19619"
-godot --resolution 832x464 --disable-vsync --max-fps 90
+python -B -X utf8 -u LingBot/bridge.py
 ```
 
-离线模式按相机位置读取同一路线的模型观测。它复用交互、光流和着色器，不能测量新帧推理速度，也不支持任意视角生成。F2 在三维视图和合成视图之间切换。F3 用于查看已经收到的实时源帧。进入生活舱后沿中间过道走，剧烈转身会偏离可用视角。
-
-## 在线实验
-
-在线模式依赖课程实验室已部署的四卡运行环境。两个终端均取消 `K19_REPLAY`，使用相同的服务端口。启动前先确认资源分配。使用本机已验证的 SSH 主机密钥和登录密钥，在服务终端设置 `K19_HOST`、`K19_USER`、`K19_REMOTE_ROOT`、`K19_CARDS`。最后一个变量是四张已获分配的空闲设备编号，用逗号分隔。也可以指定已有实验室连接器目录 `K19_DEV`。
-
-远端根目录需要 `.venv/bin/python`、`weights/assets`、`player` 和 `experiments/a100_realtime_20261206`。实验目录包含 upstream、live_code、sage2_source、live_session 和定制的注意力分片实现。模型为 [LingBot-World 2.0 Small](https://github.com/robbyant/lingbot-world-v2) 的 1.3B causal-fast 版本。仅安装上游库无法替代课程四卡环境。不要向仓库提交权重、凭据或本地连接配置。
+看到 REPLAY ready 后，在另一个终端运行游戏。
 
 ```powershell
-python -B -u LingBot/bridge.py
+$env:K19_REPLAY = "1"
+$env:K19_LIVE_PORT = "19619"
+godot --resolution 1152x640 --disable-vsync --max-fps 60
 ```
 
-等待 `MODEL ready`，在客户端终端设置 `K19_LIVE_PORT` 并运行 Godot。服务按会话加载模型，远端进程最长运行 30 分钟。
+在没有设置 K19_LIVE_PORT 的终端运行 godot 可单独查看三维版本。写实模式下按 F2 对照三维场景。侧向和背向的视角受源图覆盖范围限制。缓存回放的速度不代表在线推理吞吐量。
 
-## 验证
+## 空间同步与回归测试
 
-在未设置联机环境变量的终端检查故事状态机。
+四结局沿用同一剧情图。房间按可达路线预取，接近水兵时依据行走距离索引模型序列，补偿模型和玩家之间的位移差。反应堆、居住舱、病房、停棺区的门扇朝下一舱打开。舱壁与门使用同一相机投影。
+
+在未设置 K19_LIVE_PORT 的终端检查剧情。Windows 可用下列录制脚本启动独立的本地回放服务和隔离渲染桌面。测试名首字母为结局，每次使用新名称。带 preview 的 B 线从反应堆舱开始，B01 从病房开始。
 
 ```powershell
 godot --headless --fixed-fps 60 --script res://Tests/StorySmoke.gd
 godot --headless --fixed-fps 60 --script res://Tests/StoryRoutes.gd
+$env:K19_DEMO_CLOCK = "30"
+$env:K19_PROBE = "1"
+python -B -X utf8 Tests/record_route.py Bpreview01
 ```
 
-[神经画面、相机矩阵和隔离走查](Docs/NeuralRoute.md) · [故事图](Docs/StoryGraph.md) · [工具使用记录](AI_Usage_Log.md)
+K19_PROBE 在前两道舱门前加入停步、后退与返回。K19_DEMO_CLOCK=30 采用固定时间步长，取消设置后按真实时间记录。录像无音轨。验证/blocks 下的日志分别记录相机到门平面的距离 door_z、铰链角度 leaf_deg、角色坐标 player_z 和真实时间 real_ms。
 
-运行范围仅包括病房到生活舱的写实路线。影像中的水兵与三维占位物位置存在偏差，交互仍由关卡触发区决定。实测中已有缓存的回放与首次推理应分开统计。
+## 版本与实验环境
+
+[首段预提交源码](https://github.com/Zirui-Zhu-dev/K19/tree/314ec86e8908de9f1d6b2a68f63fc2d18fba0eee) 对应病房至生活舱的解说视频和报告。[首段接入记录](Docs/Opening.md) 与 [机位协议](Docs/NeuralRoute.md) 保留了该阶段的实现细节。
+
+在线实验使用课程实验室的模型权重、四卡适配器和本地连接器 door_remote_check。只有分配到物理卡 1、2、3、4 且确认空闲时才运行。在实验室环境设置 K19_DEV 指向连接器目录。K19_ONLINE_B=1 仅用于整条 B 线的在线采集。将完整的 70 块采集目录作为 make_cache.py 的参数会更新仓库内的对应视频，普通试玩无需传入参数。

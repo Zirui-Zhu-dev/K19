@@ -36,8 +36,10 @@ internal sealed class WardCache(HttpClient http)
     {
         var key = (track,n);
         if (window.ContainsKey(key)) return;
-        // 初始布局只有 5 个床头块、2 个桌面块、3 个门口块。
-        window.Add(key,ReadBlock($"ward/{track}/{n}"));
+        // 初始布局只有 5 个床头块、3 个桌面块、5 个门口块。
+        // 本地病房帧直接异步读盘，避免与四卡推理请求争用连接。
+        var file=ProjectSettings.GlobalizePath($"res://LingBot/ward/{track}{n}.bin");
+        window.Add(key,System.IO.File.Exists(file) ? System.IO.File.ReadAllBytesAsync(file) : ReadBlock($"ward/{track}/{n}"));
     }
 
     public void Clear() => window.Clear();
@@ -103,4 +105,3 @@ internal sealed class WardCache(HttpClient http)
         return true;
     }
 }
-

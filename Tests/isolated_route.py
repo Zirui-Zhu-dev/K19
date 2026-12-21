@@ -17,16 +17,20 @@ def run(engine,folder,options):
     try:
         startup=win32process.STARTUPINFO()
         startup.lpDesktop=name
-        limits=['--max-fps','60'] if '--baseline' in options else ['--disable-vsync','--max-fps','90']
-        cmd=[engine,'--resolution','832x464',*limits,'--log-file',str(folder.with_suffix('.log')),
-             '--script','res://Tests/NeuralRoute.gd','--',*options]
-        env=dict(os.environ,K19_RECORD=str(folder),K19_TRACE=str(folder.parent/'blocks'/(folder.name+'.jsonl')))
+        limits=['--max-fps','60'] if '--baseline' in options else ['--disable-vsync','--max-fps','60']
+        cmd=[engine,'--audio-driver','Dummy','--resolution','1152x640',*limits,'--log-file',str(folder.with_suffix('.log')),
+             '--script','res://Tests/Live.gd','--',*options]
+        if os.getenv('K19_DEMO_CLOCK')=='30':
+            cmd[1:1]=['--fixed-fps','30']
+        if '--check-orders' in options:
+            cmd[1:1]=['--fixed-fps','60','--audio-driver','Dummy']
+        env=dict(os.environ,K19_RECORD=str(folder),K19_TRACE=str(folder.parent/'blocks'/(folder.name+'.csv')))
         folder.mkdir()
         (folder.parent/'blocks').mkdir(exist_ok=True)
         process,thread,_,_=win32process.CreateProcess(engine,subprocess.list2cmdline(cmd),None,None,False,
             0x08000000,env,str(Path(__file__).resolve().parents[1]),startup)
         thread.Close()
-        if win32event.WaitForSingleObject(process,200000)==win32event.WAIT_TIMEOUT:
+        if win32event.WaitForSingleObject(process,1650000)==win32event.WAIT_TIMEOUT:
             win32process.TerminateProcess(process,1)
             raise TimeoutError("隔离走查超时")
         return win32process.GetExitCodeProcess(process)

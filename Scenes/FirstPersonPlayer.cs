@@ -13,6 +13,7 @@ public partial class FirstPersonPlayer : CharacterBody3D
 
 	private Camera3D _camera = null!;
 	private bool _walkingEnabled;
+	internal float BufferedMinZ = float.NegativeInfinity;
 	public bool ScriptedInput { get; set; }
 	public bool Reading { get; set; }
 	internal bool WatchingCard { get; set; }
@@ -77,6 +78,9 @@ public partial class FirstPersonPlayer : CharacterBody3D
 			? Input.GetVector("move_left", "move_right", "move_forward", "move_back")
 			: Vector2.Zero;
 		Vector3 velocity = GlobalBasis * new Vector3(move.X, 0, move.Y) * WalkSpeed;
+		// 只约束向未到达的画面前进，停步、横移和后退不受网络影响。
+		if (velocity.Z < 0)
+			velocity.Z = Mathf.Max(velocity.Z, Mathf.Min(0, BufferedMinZ - GlobalPosition.Z) / (float)delta);
 		if (!IsOnFloor())
 			velocity.Y = Velocity.Y + GetGravity().Y * (float)delta;
 		Velocity = velocity;

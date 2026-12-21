@@ -83,6 +83,8 @@ public partial class NeuralView : CanvasLayer
     public int SentSeq => _seq;
     public string Epoch => _epoch;
     public bool Failed { get; private set; }
+    public int ChunkMs { get; private set; }
+    public int ReceiveMs { get; private set; }
     public bool Showing => _screen.Visible;
     public int TextureWidth => _texture?.GetWidth() ?? 0;
 
@@ -130,6 +132,8 @@ public partial class NeuralView : CanvasLayer
         Layer = 1;
         _camera.AddChild(_screen);
         AddChild(_status);
+        SetupRooms();
+        _status.Visible = OS.GetEnvironment("K19_HUD") != "1";
         _status.AddThemeColorOverride("font_outline_color", Colors.Black);
         _status.AddThemeConstantOverride("outline_size", 5);
         levels.LayoutLoaded += () => Reset("reload");
@@ -137,18 +141,10 @@ public partial class NeuralView : CanvasLayer
             if (id == "hospital.hatch_appeared") Reset(id);
         };
         player.GetNode<InteractionController>("InteractionController").Triggered += area => {
-            // 转动生活舱出口时交还实体画面，避免闭门图遮住已开启的门。
-            if (area.Id == "door.K19-002.K19-003")
-            {
-                _image = null;
-                _screen.Hide();
-                _status.Text = "";
-                return;
-            }
             if (area.Id != Door) return;
             _openDoor = area.GetParent<SwingDoor>();
             // 门由真实铰链驱动，停止继续提交将过期的病房请求。
-            BeginAisle();
+            if (_aisleEpoch==null) BeginAisle();
         };
     }
 
@@ -159,11 +155,13 @@ public partial class NeuralView : CanvasLayer
         _openDoor = null;
         _nextFrame = _lastArrival = 0;
         Prefetched = false;
+        ChunkMs = ReceiveMs = 0;
         ShownSeq = 0;
         ShownFrame = -1;
         _samples.Clear();
         _first = true;
         var level = _levels.Current;
+        BindPassage(level.Id);
         var reference = level.Id switch {
             "K19-001" when _story.HasFlag("hospital.door_changed") => level.ReferenceImages[0],
             "K19-001" or "K19-002" => level.InitialImage,
@@ -171,9 +169,11 @@ public partial class NeuralView : CanvasLayer
         };
         _image = reference?.ResourcePath.GetFile();
         _inside = level.Id == "K19-002";
-        _player.WalkSpeed = _image == null ? _normalSpeed : .7f;
-        _waking = reason == "start" && level.Id == "K19-001";
+        _player.WalkSpeed = .70f;
+        _player.BufferedMinZ=float.NegativeInfinity;
+        _waking = (reason is "start" or "reload") && level.Id == "K19-001" && !_story.HasItem("hospital.medical_notice");
         _rise = 0;
+        _camera.Position = Vector3.Up * 1.65f;
         UpdateBed(0);
         _source = _camera.GlobalTransform;
         _camera.CullMask = _worldLayers;
@@ -186,6 +186,11 @@ public partial class NeuralView : CanvasLayer
         {
             _aisle.Clear();
             _aisleEpoch = null;
+            return;
+        }
+        if (_recordB && !_inside)
+        {
+            if (reason=="start") BeginAisle();
             return;
         }
         if (!_inside)
@@ -366,7 +371,7 @@ public partial class NeuralView : CanvasLayer
         bool reset = request.@event != "" && request.@event != Door;
         bool drift = start.Origin.DistanceTo(_anchorPose.Origin) > 1.6f ||
             start.Basis.GetRotationQuaternion().AngleTo(_anchorPose.Basis.GetRotationQuaternion()) > Mathf.DegToRad(18);
-        if (request.room == "K19-001" && (reset || (drift && _openDoor == null)))
+        if (request.@event!="room.track" && request.room == "K19-001" && (reset || (drift && _openDoor == null)))
         {
             _anchorPose = start;
             BindObjects(_guide);
@@ -409,6 +414,21 @@ public partial class NeuralView : CanvasLayer
     void Enqueue(Block block)
     {
         var h = block.meta;
+        if (!h.cached) { LiveSeq=h.seq; LiveMs=h.ms; Arrival=Time.GetTicksUsec(); }
+        if (block.request.@event == "room.track")
+        {
+            var track = Array.Find(_tracks, t=>t.Epoch==h.epoch);
+            if (track.Frames.Count==0)
+            {
+                Buffer.BlockCopy(block.bytes,block.offset+(h.frames-1)*FrameSize,_pixels,0,FrameSize);
+                using var first=Image.CreateFromData(Width,Height,false,Image.Format.Rgb8,_pixels);
+                track.Entry=ImageTexture.CreateFromImage(first);
+                if (_destination == track) _roomMat.SetShaderParameter("beyond",track.Entry);
+            }
+            for (int i = h.frames==13 ? 12 : 0; i<h.frames; i++)
+                track.Frames.Add(new Frame(block,i,Transform3D.Identity));
+            return;
+        }
         if (h.epoch == _aisleEpoch)
         {
             int count = h.frames == 13 ? 1 : h.frames;
@@ -465,6 +485,7 @@ public partial class NeuralView : CanvasLayer
             _camera.CullMask = _worldLayers;
             _screen.Hide();
             _player.WalkSpeed = _normalSpeed;
+            _player.BufferedMinZ=float.NegativeInfinity;
             _status.Text = "LingBot 连接失败，显示本地场景";
             GD.PushError(ex.ToString());
             Failed = true;
@@ -472,8 +493,8 @@ public partial class NeuralView : CanvasLayer
             return;
         }
         // 全屏机位缓存覆盖时只渲染神经画面。交互、碰撞和独立取景相机保持工作。
-        _camera.CullMask = WardTrack != "" && !_compare ? _screen.Layers : _worldLayers;
-        if (!_replay && _image != null && WardTrack == "" && !_waking && !_inside && _openDoor == null && now - _lastSample >= 16000)
+        _camera.CullMask = (WardTrack != "" || _inside) && !_compare ? _screen.Layers : _worldLayers;
+        if (!_recordB && !_replay && _image != null && WardTrack == "" && !_waking && !_inside && _openDoor == null && now - _lastSample >= 16000)
         {
             if (_first) CaptureEvent("view");
             var sample = ReadCamera();
@@ -487,18 +508,19 @@ public partial class NeuralView : CanvasLayer
         float progress = Mathf.Clamp((EntryZ - _camera.GlobalPosition.Z) / Step, 0, AisleBlocks * 16);
         // 预测 6 秒后的纵向位置。停步不继续扩展，后退直接用已走过的轨迹。
         float lead = Mathf.Max(0, -_player.Velocity.Z) * 6f / Step;
-        float goal = !_inside ? 80 : progress + lead;
+        float goal = _recordB ? AisleBlocks*16 : !_inside ? 80 : Math.Max(112, progress + lead);
         if (_aisleEpoch != null && _requestedBlocks <= AisleBlocks &&
             (_requestedBlocks - 1) * 16 < goal && _events.Count == 0)
             RequestAisle();
         // 最多一块在生成、一块在回传。请求按序消费，慢链路不会累积无限历史。
-        if (_pending.Count < 2 && (_events.Count > 0 ||
+        if (_pending.Count < (_recordB ? 1 : 2) && (_events.Count > 0 ||
             (!_inside && _openDoor == null && _samples.Count >= 12 && now - _lastRequest >= 720000 && Buffered <= 16)))
         {
             var request = _events.Count > 0 ? _events.Dequeue() : Pack("");
             _pending.Enqueue(Fetch(request));
             _lastRequest = now;
         }
+        UpdateRooms(delta);
         if (_image == null) return;
         if (_inside && _aisle.Count > 0)
         {
@@ -545,6 +567,8 @@ public partial class NeuralView : CanvasLayer
         _screen.Visible = !_compare;
         // 起身前的模型帧包含手和被褥，不能再投到床边的地板上。
         _warp.SetShaderParameter("ready", _inside || frame.pose.Origin.Y > 1.55f);
+        ChunkMs = block.meta.ms;
+        ReceiveMs = block.meta.receiveMs;
         ShownSeq = block.meta.seq;
         ShownFrame = frame.index;
         string source = block.meta.cached ? "预热" : $"生成 {block.meta.ms} ms";

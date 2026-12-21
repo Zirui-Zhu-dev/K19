@@ -24,3 +24,10 @@ mono_crash.*.json
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
 *.xml
+
+# 本地预解码结果及测试采集
+/LingBot/ward/
+/LingBot/warm.bank
+/验证/
+__pycache__/
+*.pyc

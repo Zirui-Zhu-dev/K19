@@ -237,7 +237,7 @@ void fragment() {
         // 最后一排铺位之后，按相机射线与实体舱壁的交点校正模型低估的前移量。
         // 仅使用原图远端钢壁和门的区域，不采样左侧水兵。
         vec3 eye=CAMERA_POSITION_WORLD-exit_origin;
-        float end=1.-smoothstep(1.15,3.85,eye.z);
+        float end=1.-smoothstep(1.85,3.85,eye.z);
         vec2 offset=mix(vec2(.13,.26),eye.xy-vec2(0.,1.1),end);
         vec2 wall=offset+ray.xy*eye.z/max(.01,-ray.z);
         vec2 panel=vec2(.502,.507)+wall*vec2(.068,-.113);
