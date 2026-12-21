@@ -48,7 +48,8 @@ public partial class InteractionHud : CanvasLayer
 			_ => new Color(0, 0, 0, 0.18f)
 		};
 		var caption = card.GetNode<Label>("Caption");
-		caption.Text = node.CardText;
+		// 原始资源同时含有转义换行与多行字符串，统一行距，避免挤占重开提示。
+        caption.Text = node.CardText.Replace("\r", "").Replace("\n\n", "\n");
 		caption.Modulate = white ? Colors.Black : Colors.White;
 		card.GetNode<ColorRect>("Shade").Visible = node.Background == StoryNode.Backdrop.Scene;
 		var title = card.GetNode<Label>("Title");

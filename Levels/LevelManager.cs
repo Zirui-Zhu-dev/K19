@@ -178,6 +178,8 @@ public partial class LevelManager : Node3D
 		return exit.FindChildren("*", "Node3D", true, false).OfType<SwingDoor>().Single();
 	}
 
+	public SwingDoor DoorFrom(string id) => _doors[id];
+
 	public void LockDoor(string from, bool locked) => _doors[from].SetLocked(locked);
 
 	/// <summary>原位替换尚未开启的门，保留交互 ID、锁定状态和当前房间的交互权限。</summary>

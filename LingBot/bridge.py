@@ -36,8 +36,13 @@ replay=os.environ.get('K19_REPLAY')=='1'
 
 port = int(os.environ.get('K19_LIVE_PORT','19619'))
 capture = os.environ.get('K19_CAPTURE')
-cards = os.environ.get('K19_CARDS','0,2,3,4')
-images = ('K19-001_01.jpeg','K19-001_02.jpeg','K19-002_01.jpeg')
+cards = os.environ.get('K19_CARDS','1,2,3,4')
+room_grey = None
+last_room = None
+images = ('K19-001_01.jpeg','K19-001_02.jpeg','K19-002_01.jpeg','K19-003_01.png','K19-004_01.jpeg','K19-005_02.jpeg','K19-007_01.png','K19-009_01.jpeg')
+branches = ZipFile(here/'branches.bank')
+branch_images = {f.split('/')[0] for f in branches.namelist()}
+images += tuple(sorted(branch_images))
 identity = uuid4().hex
 # 允许一块在传输时提交下一块。按发送次序独占读取，避免交错读取 SSH 字节流。
 send_lock = threading.Lock()
@@ -77,6 +82,13 @@ def decode(data):
 
 # 标定样本由同一模型在原始病房参考图上生成。只解码当前窗口需要的块。
 ward = ZipFile(here/'ward.bank')
+# 离线缓存与视频一同构建。按块索引读取，保留未提前解码的原始视频。
+warm = ZipFile(here/'warm.bank') if replay and (here/'warm.bank').exists() else None
+def prepared(name,data):
+    pixels=name+'.rgb'
+    rgb=warm.read(pixels) if pixels in warm.NameToInfo else decode(data)
+    return rgb,warm.read(name+'.flow')
+
 tracks = {name:json.loads(ward.read(name+'.json')) for name in ('bed','desk','gate')}
 
 @lru_cache(maxsize=6)
@@ -112,6 +124,8 @@ class Handler(BaseHTTPRequestHandler):
             pass
 
     def do_POST(self):
+        # 顺序处理拓展舱室的请求，重传不可将同一位姿推进两次。生活舱按编号独立寻址。
+
         n = int(self.headers['Content-Length'])
         if self.path!='/block' or not 0<n<=1048576 or self.headers.get_content_type()!='application/json':
             return self.send_error(400)
@@ -121,6 +135,11 @@ class Handler(BaseHTTPRequestHandler):
                 or type(q['seq']) is not int):
             return self.send_error(400)
         start = time.monotonic()
+        global last_room
+        key=(q['epoch'],q['seq'])
+        if last_room and key==last_room[0]:
+            self.send_block(*last_room[1:])
+            return
         if q['image'] == images[2]:
             # 只允许已标定的中心线机位。不能把其它机位误报成缓存命中。
             index = q['aisle']
@@ -136,9 +155,24 @@ class Handler(BaseHTTPRequestHandler):
                     not np.allclose(q['k'],header['k'],atol=1e-4)):
                 return self.send_error(400)
             meta = dict(header,epoch=q['epoch'],seq=q['seq'],event=q['event'],cached=replay or index<5)
+        elif replay or (q['image'] in branch_images and os.getenv('K19_ONLINE_B')!='1'):
+            # 分支使用已标定的独立机位，不打断在线主航道的模型状态。
+            views=branches if q['image'] in branch_images else extra_views
+            name=q['image']+'/'+str(q['aisle'])
+            if name+'.json' not in views.namelist(): return self.send_error(409,'Uncached view')
+            entry=json.loads(views.read(name+'.json'))
+            if not np.allclose(entry['request']['poses'],q['poses'],atol=1e-5):
+                return self.send_error(409,'Pose mismatch')
+            data=views.read(name+'.mp4')
+            meta=dict(entry['reply'],epoch=q['epoch'],seq=q['seq'],cached=True)
         else:
-            if replay: return self.send_error(409, 'Uncached view')
             request = dict(q,epoch=identity+q['epoch'])
+            if q['image'] in images[3:] and q['aisle']==0:
+                with av.open(str(here.parent/'img'/q['image'])) as clip:
+                    frame=next(clip.decode(video=0)).reformat(576,320,format='rgb24')
+                    picture=io.BytesIO()
+                    frame.to_image().save(picture,format='JPEG',quality=96)
+                request['anchor']=base64.b64encode(picture.getvalue()).decode()
             with send_lock:
                 channel.sendall(json.dumps(request).encode()+b'\n')
                 read_lock.acquire()
@@ -152,9 +186,14 @@ class Handler(BaseHTTPRequestHandler):
             finally:
                 read_lock.release()
         meta['receiveMs']=round(1000*(time.monotonic()-start))
-        if q['image'] != images[2]:
+        if warm and q['image'] != images[2]:
+            rgb,fields=prepared(name,data)
+        elif q['image'] != images[2]:
             rgb = decode(data)
             fields = b''
+            if q['image'] in images[3:]:
+                global room_grey
+                fields,room_grey=motion(rgb,room_grey if q['aisle'] else None)
         assert meta['frames'] in (13,16)
         assert len(rgb)==meta['frames']*576*320*3
         meta['decodeMs']=round(1000*(time.monotonic()-start))-meta['receiveMs']
@@ -163,6 +202,11 @@ class Handler(BaseHTTPRequestHandler):
             path.with_suffix('.mp4').write_bytes(data)
             path.with_suffix('.json').write_text(json.dumps(dict(request=q,reply=meta)),encoding='utf8')
         print(q['image'],q['seq'],q['event'],meta['frames'],meta['ms'],meta['receiveMs'],flush=True)
+        if q['image'] in images[3:]:
+            last_room=(key,meta,rgb,fields)
+        self.send_block(meta,rgb,fields)
+
+    def send_block(self,meta,rgb,fields):
         header = json.dumps(meta,separators=(',',':')).encode()
         try:
             self.send_response(200)
@@ -190,14 +234,19 @@ if __name__=='__main__':
     if replay:
         # 按空间索引读取已有观测。与在线模式共用位姿检查、视频解码和反向光流。
         aisle=[]
+        extra_views=ZipFile(here/'extensions.bank')
         with ZipFile(here/'cabin.bank') as cache:
             index=json.loads(cache.read('index.json'))
             assert len(index)==11
             for i,header in enumerate(index):
                 data=cache.read(f'{i}.mp4')
                 assert header['aisle']==i and len(data)==header['size']
-                rgb=decode(data)
-                fields,grey=motion(rgb,aisle[-1][-1] if aisle else None)
+                if warm:
+                    rgb,fields=prepared(f'cabin/{i}',data)
+                    grey=None
+                else:
+                    rgb=decode(data)
+                    fields,grey=motion(rgb,aisle[-1][-1] if aisle else None)
                 aisle.append((header,data,rgb,fields,grey))
         print('REPLAY ready',port,flush=True)
         try:
@@ -209,6 +258,11 @@ if __name__=='__main__':
         sys.exit(0)
     t,root=connect()
     try:
+        from door_remote_check import run
+        rc,usage=run(t,'nvidia-smi -i 1,2,3,4 --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader,nounits')
+        print(usage,flush=True)
+        if rc or cards!='1,2,3,4' or len(usage.strip().splitlines())!=4 or any(any(map(int,line.split(',')[1:])) for line in usage.strip().splitlines()):
+            raise RuntimeError('指定显卡未全部空闲，停止启动')
         t.set_keepalive(15)
         channel=t.open_session(timeout=15)
         channel.settimeout(360)
@@ -229,7 +283,12 @@ if __name__=='__main__':
             print('预热生活舱',index+1,'/ 5',aisle[-1][0]['ms'],'ms',flush=True)
         print('MODEL ready',aisle[0][0]['cards'],'PORT',port,flush=True)
         while not channel.exit_status_ready():
+            if Path(os.getenv('K19_STOP',here.parent.parent/'stop2')).exists():
+                channel.sendall(b'{"stop":true}'+bytes([10]))
+                channel.recv_exit_status()
+                break
             server.handle_request()
     finally:
         server.server_close()
+        print('server closing',channel.exit_status_ready(),flush=True)
         t.close()

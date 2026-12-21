@@ -18,7 +18,7 @@ opt = root/'experiments/a100_realtime_20261206'
 lock = (opt/'k19_session.lock').open('ab')
 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 cards = [int(x) for x in sys.argv[1].split(',')]
-if len(set(cards)) != 4 or len(cards) != 4 or not set(cards) <= {0, 2, 3, 4, 7}:
+if cards != [1, 2, 3, 4]:
     raise ValueError('需要四张获准的显卡')
 ids = []
 for card in cards:
@@ -49,7 +49,7 @@ import imageio_ffmpeg
 
 def encode(frames,path):
     writer=imageio_ffmpeg.write_frames(str(path),size=(576,320),fps=16,codec='libx264',
-        output_params=['-preset','veryfast','-crf','27','-threads','4','-movflags','+faststart'])
+        output_params=['-preset','veryfast','-crf','21','-threads','4','-movflags','+faststart'])
     writer.send(None)
     try:
         for frame in frames:
@@ -59,6 +59,26 @@ def encode(frames,path):
 
 W, H = 576, 320
 prompts = {
+    'K19-008_01.jpeg':'Fixed camera, crew in blue overalls opening the hatch on a damaged reactor. Cold blue light, white steam, steady framing.',
+    'K19-008_02.jpeg':'Fixed camera, crew at a blue-lit reactor hatch, steady lights, steam escaping from a pipe.',
+    'K19-008_03.jpeg':'Fixed camera, worker in yellow suit climbs out through the reactor hatch, drifting steam.',
+    'K19-008_04.png':'Slow move forward toward one standing submariner in a yellow protective suit, facing the camera, faint blue light around his shoulders, steel railings and steam.',
+    'K19-011_02.png':'Still camera. A tired sailor in a yellow suit looks directly into the camera, faint blue fire flickering on his shoulders, steam curls up.',
+    'K19-012_02.jpeg':'First person slow walk down the bunk aisle towards a single motionless sailor wreathed in cold blue flames.',
+    'K19-014-D.jpeg':'Fixed view of a sealed steel submarine bulkhead, condensation and a faint blue light at the porthole. No people.',
+    'K19-013_01.jpeg':'Walk straight toward a lone sailor in yellow protective clothing, blue flames flicker around him, narrow bunk room, stable face.',
+    'K19-013_02.jpeg':'Stationary camera, a sailor in the bunk room stands perfectly still, cold blue sparks floating up around his shoulders.',
+    'K19-015_02.jpeg':'Fixed view from a hospital bed. A lone apparition in a yellow suit stands by a sunlit window. Faint blue sparks drift upward.',
+    'K19-015_01.jpeg':'Move slowly towards a wooden door in an empty hospital ward, white bedding and daylight.',
+    'K19-016_01.jpeg':'Slow forward tracking shot towards the central sealed vault door. A solitary still sailor in yellow stands beside lead coffins. Rainwater drips from the ceiling, flickering blue light.',
+    'K19-017_01.png':'Walk forward into an empty submarine control room, metal panels and gauges, a dim red alarm light.',
+    'K19-018_01.jpeg':'Locked camera, a seated exhausted officer in yellow at a submarine launch console. His face stays still. Green and red buttons remain still in foreground.',
+    'K19-021_01.jpeg':'Quiet hospital ward, locked camera looking from bed towards a wooden door and a window. Late afternoon sunlight, subtle movement of bedsheets.',
+    'K19-003_01.png':'First-person slow straight dolly forward through a narrow empty submarine command center, papers on the left table, instruments on both sides and closed watertight hatch in front, steady warm light.',
+    'K19-004_01.jpeg':'First-person forward approach on a straight metal walkway inside a submarine reactor compartment, pipes and turbines, dim green industrial light, small leak, steady geometry.',
+    'K19-005_02.jpeg':'Stationary camera. Steam rises from a ruptured cooling pipe on the left in a submarine reactor room, blue glow, red alarm lights. No people.',
+    'K19-007_01.png':'Walk straight through a deserted submarine radio control room. Steel radio consoles and a chart table. A closed hatch remains centered ahead.',
+    'K19-009_01.jpeg':'Fixed camera in a solemn military court, silent seated officers in navy uniforms, still framing, dim light.',
     'K19-001_01.jpeg': 'First person view, a quiet hospital ward in daylight, bed, window, desk and wooden door. Stable geometry.',
     'K19-001_02.jpeg': 'First person in the same hospital ward. A closed steel submarine hatch with a steady red light.',
     'K19-002_01.jpeg': 'First person camera glides straight down the empty center aisle of a submarine. One lone sailor in navy uniform remains seated motionless on the same left bunk as the camera passes him. All other bunks are empty. Steady warm lamps, steel pipes, closed hatch at the far end.'

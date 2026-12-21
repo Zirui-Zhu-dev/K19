@@ -28,7 +28,7 @@ public partial class InteractionController : Node
         if (_nearby.Count == 0 && _prompt.Length != 0 && IsInsideTree()) UpdatePrompt();
     }
 
-    private Interactable Nearest()
+    internal Interactable Nearest()
     {
         Interactable nearest = null;
         float best = float.PositiveInfinity;

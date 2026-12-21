@@ -1,7 +1,7 @@
 using Godot;
 
 /// <summary>
-/// 控制朝玩家一侧开启的舱门，处理门扇避让、跨门后的临时阻挡和自动关门。
+/// 控制舱门方向、处理门扇避让、跨门后的临时阻挡和自动关门。
 /// </summary>
 public partial class SwingDoor : Node3D
 {
@@ -12,7 +12,7 @@ public partial class SwingDoor : Node3D
     private float _width, _margin, _playerRadius;
     private float _elapsed;
     private float _side = 1;
-    private bool _closing;
+    private bool _closing, _opensAway;
     private const float OpenAngle = -Mathf.Pi / 2;
     private StaticBody3D _stop;
     public bool Locked { get; private set; }
@@ -29,6 +29,9 @@ public partial class SwingDoor : Node3D
     public void ConnectRooms(CharacterBody3D player, string id)
     {
         _player = player;
+        // 单向回忆段的门向下一舱开，避免手轮扫向镜头或把玩家推回去。
+        _opensAway = id is "door.K19-010.K19-013" or "door.K19-013.K19-015"
+            or "door.K19-015.K19-016" or "door.K19-016.K19-017" or "door.K19-012.K19-014";
         var box = (BoxShape3D)_leaf.GetNode<CollisionShape3D>("CollisionShape3D").Shape;
         _width = box.Size.X;
         _playerRadius = ((CapsuleShape3D)player.GetNode<CollisionShape3D>("CollisionShape3D").Shape).Radius;
@@ -90,17 +93,17 @@ public partial class SwingDoor : Node3D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (!_closing && !MakeRoom((float)delta)) return;
+        if (!_closing && !_opensAway && !MakeRoom((float)delta)) return;
         if (_stop != null && _stop.Position.Z > 0)
         {
             // 等玩家完全离开门扇厚度范围，再把挡板移到门槛内侧并开始关门。
-            if (ToLocal(_player.GlobalPosition).Z > -_margin - 0.04f) return;
+            if (ToLocal(_player.GlobalPosition).Z > -_margin - (_opensAway ? _width : 0.04f)) return;
             _stop.Position = new Vector3(0, 1.1f, -0.05f);
         }
 
         float target = _closing ? 0 : Duration;
         _elapsed = Mathf.MoveToward(_elapsed, target, (float)delta);
-        float yaw = _side * OpenAngle * Mathf.SmoothStep(0, 1, _elapsed / Duration);
+        float yaw = (_opensAway ? -_side : _side) * OpenAngle * Mathf.SmoothStep(0, 1, _elapsed / Duration);
         _leaf.Rotation = new Vector3(0, yaw, 0);
         IsOpen = _elapsed == Duration;
         if (_elapsed != target) return;

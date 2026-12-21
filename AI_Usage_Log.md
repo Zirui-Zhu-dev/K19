@@ -23,6 +23,12 @@ These are English summaries of project-specific requests from the shared design 
 - Ward: show a hospital room from the patient's viewpoint. For the standing view, keep the environment and turn the single door into a submarine hatch. Remove the hand and counter from the background.
 - Cabin: place a door at the far end of the crew quarters. Keep the sailors' faces indistinct.
 - Props and gesture studies: use an open right hand extending from a naval uniform sleeve on a transparent background. Explore the left hand holding a Geiger counter. These were design studies, not a list of implemented interactions.
-- Other reference studies covered a command room with radio equipment, a central reactor aisle and a memorial scene. Neural rendering in this integration is limited to the ward and crew quarters.
+- Other reference studies covered a command room with radio equipment, a central reactor aisle and a memorial scene. The first demonstration covered the ward and crew quarters.
 
 The team retained editorial control over the scenario, selected the key interactions and drafted the Godot scenes. The model deployment was carried out by a team member. The integration fixes above involved coding assistance.
+
+## Four-ending extension
+
+LingBot-World generated the subsequent cabin and branch sequences. The camera tracks and scene prompts for the branch clips are in LingBot/branches.py. They cover the returning repair crew, the sailor in the bunk room, the ward, the memorial vault and the launch console. The offline game uses the compressed sequences and computes optical flow locally.
+
+Coding assistance continued during implementation and testing of asynchronous prefetch, movement-based sampling, projection of the hatch and surrounding walls, and the separate projection of the sailor in the vault. Tests included stopping, reversing, returning to the same position and opening a door without displacing the player. Godot still determines the route and the ending.
